@@ -64,6 +64,7 @@ class HSMManager:
         self.strict_policy: bool = False
 
         self._reader: Optional[SerialTRNGReader] = None
+        self._healthy_reader: Optional[SerialTRNGReader] = None
         self._etsi_client = ETSI014Client(self.etsi_url)
         self._active_device_name: str = ""
         self._active_port: str = ""
@@ -133,7 +134,9 @@ class HSMManager:
     def get_snapshot(self) -> HSMStatusSnapshot:
         """Retrieve current real-time snapshot of the hardware security state."""
         report = self.pool.last_report
-        is_hw = bool(self._reader and self._reader.is_connected)
+        # Opening an idle COM port is not evidence of a working entropy source.
+        reader = self._reader
+        is_hw = bool(reader and reader is self._healthy_reader and reader.is_connected)
 
         if is_hw:
             prov = f"Physical Hardware TRNG ({self._active_port}) | NIST SP 800-90B {report.status}"
@@ -178,11 +181,9 @@ class HSMManager:
                 continue
 
             # Ingest from active serial reader if connected
-            if self._reader and self._reader.is_connected:
-                raw_chunk = self._reader.read_entropy(max_bytes=256)
-                if raw_chunk:
-                    self.pool.ingest_hardware_bytes(raw_chunk)
-                    self._notify()
+            reader = self._reader
+            if reader and reader.is_connected:
+                self._poll_reader(reader)
                 time.sleep(0.05)
                 continue
 
@@ -192,6 +193,13 @@ class HSMManager:
                 self._attempt_connection()
 
             time.sleep(0.2)
+
+    def _poll_reader(self, reader: SerialTRNGReader) -> None:
+        raw_chunk = reader.read_entropy(max_bytes=256)
+        if raw_chunk and reader is self._reader:
+            report = self.pool.ingest_hardware_bytes(raw_chunk)
+            self._healthy_reader = reader if report.status == "PASSED" else None
+            self._notify()
 
     def _attempt_connection(self) -> None:
         """Attempt to discover and connect to a hardware TRNG or ETSI KME."""
@@ -204,7 +212,7 @@ class HSMManager:
                     self._reader = reader
                     self._active_port = p.device
                     self._active_device_name = p.description
-                    logger.info(f"Auto-detected hardware TRNG on {p.device}")
+                    logger.info(f"Opened candidate TRNG port {p.device}")
                     self._notify()
                     break
 
