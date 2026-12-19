@@ -4,8 +4,14 @@ All notable changes to QuMail are documented here using the [Keep a Changelog](h
 
 ## [Unreleased]
 
+### Fixed
+
+- An idle serial port no longer counts as active TRNG hardware. The current reader must supply a sample that passes the health checks.
+- Directory requests no longer retry outside the redirect policy. Model downloads reject insecure redirects, and proof reports use defusedxml.
+
 ### Changed
 
+- Rust dependencies now receive monthly manual review. Contributor instructions cover the review and Python lock regeneration.
 - Windows CI builds and verifies both providers before running the full desktop suite on Python 3.12.
 - Security checks distinguish reviewed lockfile advisories from new findings. Dependabot groups weekly minor and patch updates and leaves major and cryptographic upgrades for manual review.
 
