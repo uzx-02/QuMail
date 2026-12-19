@@ -70,3 +70,20 @@ osv-scanner scan source @locks --format json > "$out/osv.json" 2> "$out/osv.err"
 $report = Get-Content -Raw "$out/osv.json" | ConvertFrom-Json
 ($report.results.packages.vulnerabilities.id | Sort-Object -Unique).Count
 ```
+
+## Semgrep review for PR 11
+
+These are the original locations under `QuMail/` in the failed security run. WARNING and ERROR are scanner severities. A real issue here means a hardening gap, not a demonstrated exploit.
+
+| File and line | Rule ID | Severity | Decision and treatment |
+| --- | --- | --- | --- |
+| core/cloud_directory.py:298 | python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected | WARNING | Real. Removed the POST retry that could bypass the no-redirect opener after a TypeError. |
+| core/cloud_directory.py:343 | python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected | WARNING | Real. Removed the same unsafe fallback for encrypted PUT uploads. |
+| core/key_discovery.py:286 | python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1 | WARNING | False positive. WKD mandates this lookup identifier. Annotated this call only. |
+| core/key_lifecycle.py:680 | python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1 | WARNING | False positive. Legacy ESSCertID specifies the certificate identifier. Annotated this comparison only. |
+| core/key_lifecycle.py:724 | python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1 | WARNING | False positive. Legacy ESSCertIDv2 explicitly selects this identifier. Annotated only this branch, retaining SHA-256 by default. |
+| core/offline_translator.py:454 | python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected | WARNING | Real. The original HTTPS check did not cover redirects. Reject non-HTTPS redirects and embedded credentials before following them. |
+| research/validation/render_fresh_proof.py:8 | python.lang.security.use-defused-xml.use-defused-xml | ERROR | Real. Local proof XML could contain hostile entities. Parse it with defusedxml, now a direct dev dependency. |
+| services/relay/client.py:32 | python.lang.security.audit.httpsconnection-detected.httpsconnection-detected | WARNING | False positive. The fixed loopback endpoint requires certificate and hostname verification. Annotated only that constructor. |
+
+Semgrep 1.190.0 ran `semgrep scan --config p/security-audit --metrics=off --error .` from the root. It reported eight findings before the changes (exit 1) and zero afterwards (exit 0). A temporary standard XML parser import produced one blocking finding (exit 1). The control file was removed.

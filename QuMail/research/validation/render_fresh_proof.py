@@ -5,7 +5,7 @@ import statistics
 import hashlib
 import math
 from collections import Counter
-import xml.etree.ElementTree as ET
+from defusedxml import ElementTree as ET
 from html import escape
 
 root=Path(__file__).parent

@@ -677,7 +677,7 @@ def verify_rfc3161_token_offline(
         first_ess = certs_seq[0]
         # RFC 3161's legacy ESSCertID fixes SHA-1 for certificate identity.
         # It is not used to sign or authenticate QuMail content.
-        expected_cert_hash = hashlib.sha1(tsa_cert_der, usedforsecurity=False).digest()
+        expected_cert_hash = hashlib.sha1(tsa_cert_der, usedforsecurity=False).digest()  # nosemgrep: python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1  # Legacy ESSCertID requires this certificate identifier.
         actual_cert_hash = bytes(first_ess["certHash"])
         if actual_cert_hash != expected_cert_hash:
             return RFC3161VerificationResult(
@@ -721,7 +721,7 @@ def verify_rfc3161_token_offline(
         elif algo_oid == "1.3.14.3.2.26":  # SHA-1
             # ESSCertIDv2 can explicitly carry SHA-1 for legacy TSA tokens.
             # Keep it readable while preferring the SHA-256 default above.
-            expected_cert_hash = hashlib.sha1(tsa_cert_der, usedforsecurity=False).digest()
+            expected_cert_hash = hashlib.sha1(tsa_cert_der, usedforsecurity=False).digest()  # nosemgrep: python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1  # Match the explicit legacy ESSCertIDv2 OID.
         else:
             return RFC3161VerificationResult(
                 is_valid=False,

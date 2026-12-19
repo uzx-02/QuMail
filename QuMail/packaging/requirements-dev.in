@@ -1,5 +1,6 @@
 -r requirements.in
 pytest==9.0.3
+defusedxml==0.7.1
 # Legacy portal characterization only; not a mandatory client backend.
 google-cloud-firestore==2.20.2
 # Research only. Import exclusively through crypto.legacy_provider.

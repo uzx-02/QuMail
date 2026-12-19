@@ -248,6 +248,17 @@ def check_hardware_compatibility(data_dir: Optional[Path] = None) -> Dict[str, A
 # Offline Translator Service
 # ============================================================================
 
+class _HTTPSRedirect(urllib.request.HTTPRedirectHandler):
+    """Allow model CDN redirects only over HTTPS without embedded credentials."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        target = urllib.parse.urlsplit(newurl)
+        if (target.scheme != "https" or not target.hostname or
+                target.username is not None or target.password is not None):
+            raise ValueError("Unsafe translation model redirect.")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
 class OfflineTranslatorService:
     """
     Manages model download, CTranslate2 + SentencePiece inference,
@@ -451,7 +462,8 @@ class OfflineTranslatorService:
 
                 chunk_size = 65536  # 64 KB
                 digest = hashlib.sha256()
-                with urllib.request.urlopen(req, timeout=30) as response, open(part_file, "wb") as out_f:
+                opener = urllib.request.build_opener(_HTTPSRedirect())
+                with opener.open(req, timeout=30) as response, open(part_file, "wb") as out_f:
                     while True:
                         if self._cancel_requested:
                             break

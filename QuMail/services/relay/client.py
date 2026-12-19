@@ -29,7 +29,7 @@ class Client:
     def request(self, lease, budget, path, payload):
         if lease is not self.owner: raise Failure(Code.DENIED)
         budget.check(); self.access.check(lease,budget.deadline)
-        connection = http.client.HTTPSConnection('127.0.0.1',self.port,
+        connection = http.client.HTTPSConnection('127.0.0.1',self.port,  # nosemgrep: python.lang.security.audit.httpsconnection-detected.httpsconnection-detected  # Loopback TLS requires hostname and certificate verification.
             timeout=max(.001,min(5,budget.deadline-time.monotonic())),context=self.context)
         try:
             connection.request('POST',path,json.dumps(payload,separators=(',',':')).encode(),
