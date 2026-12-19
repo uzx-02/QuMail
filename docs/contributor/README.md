@@ -52,3 +52,11 @@ The Rust host test for unified_crypto has no test cases. It cannot verify an ins
 2. Review every changed file. Leave credentials, personal paths, real mail, local databases and scanner output out of Git.
 3. Update guides and check links. Keep existing assertions. See [security evidence](../security/README.md).
 4. Use [private vulnerability reporting](../../SECURITY.md) for security issues. Never attach a working mailbox or a secret.
+
+## Monthly Rust dependency review
+
+Dependabot failed its lockfile validation for getrandom 0.4.3 to 0.4.4 even though Cargo resolved that update in all three crates. The Cargo bot is removed. The Cargo audit and OSV checks remain required.
+
+Once a month, on a review branch, run `cargo update` then `cargo audit` in each of `QuMail/native/crypto_provider`, `QuMail/native/vault_provider` and `QuMail/native/unified_crypto`. Review every lockfile diff and audit result. Run `cargo test --locked` in each crate and rebuild the Windows providers.
+
+From `QuMail`, run `python -m pytest -q tests/test_rfc9980_compliance.py`. Repeat the external rPGP interop experiment in both directions, comparing exact plaintext and verifying signatures. The experiment harness is not bundled. Record the versions and results before merging.
