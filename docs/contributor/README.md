@@ -60,3 +60,20 @@ Dependabot failed its lockfile validation for getrandom 0.4.3 to 0.4.4 even thou
 Once a month, on a review branch, run `cargo update` then `cargo audit` in each of `QuMail/native/crypto_provider`, `QuMail/native/vault_provider` and `QuMail/native/unified_crypto`. Review every lockfile diff and audit result. Run `cargo test --locked` in each crate and rebuild the Windows providers.
 
 From `QuMail`, run `python -m pytest -q tests/test_rfc9980_compliance.py`. Repeat the external rPGP interop experiment in both directions, comparing exact plaintext and verifying signatures. The experiment harness is not bundled. Record the versions and results before merging.
+
+## Regenerate Python locks
+
+Run these commands from `QuMail` with Python 3.12 and uv 0.11.15. Edit the inputs under `packaging` first. Compile runtime first so the development lock uses the same runtime versions.
+
+```powershell
+uv pip compile packaging/requirements.in --python-version 3.12 --universal --generate-hashes --output-file packaging/requirements-runtime.lock
+uv pip compile packaging/requirements-dev.in --python-version 3.12 --universal --generate-hashes --constraint packaging/requirements-runtime.lock --output-file packaging/requirements-dev.lock
+```
+
+The repository stores these two locks with CRLF endings. Normalize the generated files before reviewing the diff with this command from the same directory.
+
+```powershell
+python -c "from pathlib import Path; [p.write_bytes(p.read_text(encoding='utf-8').replace(chr(10),chr(13)+chr(10)).encode()) for p in map(Path, ['packaging/requirements-runtime.lock','packaging/requirements-dev.lock'])]"
+```
+
+Review the pinned versions and hashes, then install with the hashed development lock as described above. Dependabot watches the packaging directory for input changes. Regenerate and commit the applicable locks with each input change.
