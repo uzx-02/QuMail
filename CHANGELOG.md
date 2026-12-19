@@ -4,6 +4,11 @@ All notable changes to QuMail are documented here using the [Keep a Changelog](h
 
 ## [Unreleased]
 
+### Changed
+
+- Windows CI builds and verifies both providers before running the full desktop suite on Python 3.12.
+- Security checks distinguish reviewed lockfile advisories from new findings. Dependabot groups weekly minor and patch updates and leaves major and cryptographic upgrades for manual review.
+
 ### Added
 
 - Desktop OpenPGP key discovery now offers an optional Web Key Directory lookup in Security settings. It is off by default because a lookup tells the recipient's domain which address was requested.
