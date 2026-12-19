@@ -1,0 +1,27 @@
+# Changelog
+
+All notable changes to QuMail are documented here using the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format.
+
+## [Unreleased]
+
+### Added
+
+- Desktop OpenPGP key discovery now offers an optional Web Key Directory lookup in Security settings. It is off by default because a lookup tells the recipient's domain which address was requested.
+- Added dependency scan evidence, automated security checks and CycloneDX inventory tooling.
+
+### Changed
+
+- **Breaking** — Enrollment proofs now cover the complete advertised certificate. Deploy the updated desktop and Android clients together with the Worker. Older enrollment proofs are rejected.
+- Windows installations now require pywin32. Both Python locks include it on Windows.
+- Updated Sequoia, serde_json, Wrangler, pytest and transitive dependencies.
+
+### Removed
+
+- Removed automatic third-party avatar requests, remote font downloads and remote message images. Sender initials are generated locally.
+- Android no longer sends Gmail access tokens to the directory. Google enrollment requires an ID token and rejects requests containing an access token. OAuth scopes are unchanged.
+
+### Security
+
+- New devices for pinned contacts require confirmation before encryption. If the directory cannot confirm saved devices, sending stops. Users can still choose Standard for an individual message.
+- The Worker omits private delivery details from logs and permits mock codes only with an explicit development flag in development.
+- Windows provider preflight rejects failed integrity and mitigation checks.

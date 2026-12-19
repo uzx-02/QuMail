@@ -1,0 +1,3 @@
+PASS legacy no AAD download
+PASS 1 link:file:0 download
+PASS 1 link:file:1 rejected

@@ -1,0 +1,6 @@
+# Frontend dependencies and builds
+node_modules/
+.vite/
+*.local
+
+/dist-test/

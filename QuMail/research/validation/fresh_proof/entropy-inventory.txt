@@ -1,0 +1,5 @@
+firmware\QuMail_TRNG_ESP32\QuMail_TRNG_ESP32.ino
+firmware\QuMail_TRNG_ESP32\QuMail TRNG Demo Report.md
+firmware\QuMail_TRNG_ESP32\hardware_circuit_trng_qumail.jpeg
+core\hsm\entropy_pool.py
+Aavishkar26\resources\hardware\hardware_circuit_trng_qumail.jpeg

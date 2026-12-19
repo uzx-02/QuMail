@@ -1,0 +1,19 @@
+name = "qumail-test-interop-261216"
+main = "src/index.ts"
+compatibility_date = "2024-11-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "qumail-test-interop-261216-db"
+database_id = "REPLACE_WITH_TEST_D1_DATABASE_ID"
+
+[triggers]
+crons = ["0 * * * *"]
+
+[vars]
+DIRECTORY_VERSION = "interop-test"
+ENVIRONMENT = "development"
+DEV_MOCK_OTP = "false"
+MAX_WEBLINK_SIZE_BYTES = 262144

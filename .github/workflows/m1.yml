@@ -1,0 +1,75 @@
+name: QuMail checks
+# Unverified until the first GitHub Actions run.
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    runs-on: windows-2022
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: QuMail
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.14'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '25'
+          package-manager-cache: false
+      - name: Prepare desktop dependencies
+        run: |
+          python -m pip install --require-hashes -r packaging/requirements-dev.lock
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          npm ci --prefix cloud_directory
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $prefix = Join-Path $env:RUNNER_TEMP 'openssl'
+          & "$env:CONDA\Scripts\conda.exe" create -y -p $prefix openssl=3.5.9
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $env:OPENSSL_DIR = "$prefix\Library"
+          $env:LIBCLANG_PATH = "$env:ProgramFiles\LLVM\bin"
+          "$env:OPENSSL_DIR\bin" >> $env:GITHUB_PATH
+          foreach ($name in 'crypto','vault') {
+            $crate = "native/${name}_provider"
+            cargo build --locked --manifest-path "$crate/Cargo.toml"
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            $exe = (Resolve-Path "$crate/target/debug/qumail-$name-provider.exe").Path
+            "QUMAIL_$($name.ToUpperInvariant())_PROVIDER_PATH=$exe" >> $env:GITHUB_ENV
+          }
+      - name: Desktop tests
+        run: |
+          $env:TEMP = $env:TMP = 'C:\Temp'
+          New-Item -ItemType Directory -Force $env:TEMP | Out-Null
+          $env:QUMAIL_DATA_DIR = Join-Path $env:RUNNER_TEMP 'empty-profile'
+          python -m pytest -q
+  javascript:
+    runs-on: windows-2022
+    strategy:
+      matrix:
+        project: [QuMail/frontend, QuMail/cloud_directory, QuMail_App]
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: ${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '25'
+          package-manager-cache: false
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - if: matrix.project == 'QuMail_App'
+        run: node --test tests/*.test.mjs
+      - if: matrix.project == 'QuMail/cloud_directory'
+        run: node --test attachment.test.cjs
+      - if: matrix.project == 'QuMail/cloud_directory'
+        working-directory: QuMail
+        run: node --test tests/android_mail_sync.test.cjs

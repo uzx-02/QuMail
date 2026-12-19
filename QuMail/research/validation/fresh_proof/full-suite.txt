@@ -1,0 +1,475 @@
+.F...................................................................... [ 47%]
+.....................................FF.......F.F..............FF.....F. [ 95%]
+.......                                                                  [100%]
+================================== FAILURES ===================================
+____________________ test_contact_device_set_pinning_tofu _____________________
+
+tmp_path = WindowsPath('C:/Users/USER/Desktop/Aavishkar-26/QuMail/.pytest_cache/run-89a522/cases/test_contact_device_set_pinnin0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000019F6F6F6600>
+
+    def test_contact_device_set_pinning_tofu(tmp_path, monkeypatch):
+        """Verify sender pins full device set on first contact and detects additions/mismatches."""
+        monkeypatch.setenv("QUMAIL_DATA_DIR", str(tmp_path))
+        store = ContactPinningStore()
+    
+        dev1 = {"device_id": "d-1", "fingerprint": "fp-1111", "device_label": "Workstation"}
+        dev2 = {"device_id": "d-2", "fingerprint": "fp-2222", "device_label": "Laptop"}
+    
+        # 1. First interaction: Pinned (TOFU)
+        ok, warn = store.check_and_update_device_set("bob@corporate.org", [dev1, dev2])
+        assert ok is True
+        assert warn == ""
+    
+        # 2. Second interaction: Exact match -> OK
+        ok, warn = store.check_and_update_device_set("bob@corporate.org", [dev1, dev2])
+        assert ok is True
+        assert warn == ""
+    
+        # 3. Third interaction: Bob adds a third device (subset expansion)
+        dev3 = {"device_id": "d-3", "fingerprint": "fp-3333", "device_label": "Tablet"}
+        ok, warn = store.check_and_update_device_set("bob@corporate.org", [dev1, dev2, dev3])
+        assert ok is True
+        assert "added 1 new device" in warn
+    
+        # 4. Fourth interaction: Device 1 key changed unexpectedly (Potential MitM)
+        dev1_tampered = {"device_id": "d-1", "fingerprint": "fp-attacker", "device_label": "Workstation"}
+        ok, warn = store.check_and_update_device_set("bob@corporate.org", [dev1_tampered, dev2, dev3])
+>       assert ok is False
+E       assert True is False
+
+C:\Users\USER\Desktop\Aavishkar-26\QuMail\tests\test_cloud_directory.py:89: AssertionError
+---------------------------- Captured stderr call -----------------------------
+2026-12-11 09:19:31 [INFO] [qumail.cloud_directory] Pinned 2 initial device(s) for contact bob@corporate.org (TOFU)
+2026-12-11 09:19:31 [WARNING] [qumail.cloud_directory] Security Notice: bob@corporate.org has added 1 new device(s).
+2026-12-11 09:19:31 [WARNING] [qumail.cloud_directory] Security Notice: Cryptographic device key for bob@corporate.org was updated/re-enrolled in directory. Previous: ['fp-1111', 'fp-2222', 'fp-3333'], Current: ['fp-2222', 'fp-3333', 'fp-attacker'].
+------------------------------ Captured log call ------------------------------
+INFO     qumail.cloud_directory:cloud_directory.py:161 Pinned 2 initial device(s) for contact bob@corporate.org (TOFU)
+WARNING  qumail.cloud_directory:cloud_directory.py:179 Security Notice: bob@corporate.org has added 1 new device(s).
+WARNING  qumail.cloud_directory:cloud_directory.py:187 Security Notice: Cryptographic device key for bob@corporate.org was updated/re-enrolled in directory. Previous: ['fp-1111', 'fp-2222', 'fp-3333'], Current: ['fp-2222', 'fp-3333', 'fp-attacker'].
+_______________ test_post_quantum_send_and_inbox_decapsulation ________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000019F73F15310>
+
+    def test_post_quantum_send_and_inbox_decapsulation(monkeypatch):
+        """
+        Verify complete post-quantum encapsulation and decapsulation pipeline:
+        1. Maximum Security ('pq') uses AES-256-GCM + ML-KEM metadata and MIME encapsulation.
+        2. Dispatched email over wire contains zero plaintext of body.
+        3. Receiving email in QuMail decapsulates, decrypts, and sets SECURE badge.
+        4. Conventional email is dynamically detected and labeled Standard Inbound TLS (NEUTRAL).
+        """
+        from email.message import EmailMessage
+        from unittest.mock import MagicMock
+        from transport.imap_receiver import InboxMessage
+    
+        dispatched_emails = []
+    
+        def mock_send_email(sender, recipient, py_msg):
+            dispatched_emails.append((sender, recipient, py_msg))
+    
+        monkeypatch.setattr("transport.smtp_sender.send_email", mock_send_email)
+    
+        api = QuMailJsApi()
+        api.loginAccount("alice@qumail.sec", "Alice", "QuMail Security")
+    
+        # Send maximum security post-quantum message
+        secret_body = "TOP SECRET: Project QuMail Post-Quantum Key Exchange Formula"
+        res = api.sendMessage({
+            "recipients": ["bob@qumail.sec"],
+            "subject": "PQ Confidential Clearance",
+            "body": secret_body,
+            "securityMode": "pq",
+            "attachments": [],
+        })
+        assert res["success"] is True
+    
+        # 1. Wire leak check: Ensure dispatched MIME message contains ZERO plaintext
+        assert len(dispatched_emails) == 1
+        sender, recipient, wire_msg = dispatched_emails[0]
+        assert sender == "alice@qumail.sec"
+        assert recipient == "bob@qumail.sec" or recipient == ["bob@qumail.sec"]
+    
+        raw_wire = wire_msg.as_bytes()
+        assert secret_body.encode("utf-8") not in raw_wire, "CRITICAL: Plaintext leaked in SMTP message!"
+        assert wire_msg.get_content_type() == "multipart/encrypted"
+        from core.config import MIME_PROTOCOL
+        assert wire_msg.get_param("protocol") in ("application/pgp-encrypted", MIME_PROTOCOL)
+    
+        # 2. QuMail Inbound Decapsulation: Fetch and decrypt QuMail message
+        fake_item_pq = InboxMessage(
+            uid="1001",
+            sender="alice@qumail.sec",
+            subject="PQ Confidential Clearance",
+            date="2026-11-10",
+            message=wire_msg,
+        )
+    
+        # Conventional email (e.g. from Google or newsletter)
+        conventional_msg = EmailMessage()
+        conventional_msg["From"] = "security@google.com"
+        conventional_msg["To"] = "alice@qumail.sec"
+        conventional_msg["Subject"] = "Security Alert: New Sign-in"
+        conventional_msg.set_content("A new device signed into your Google Account.")
+    
+        fake_item_conventional = InboxMessage(
+            uid="1002",
+            sender="security@google.com",
+            subject="Security Alert: New Sign-in",
+            date="2026-11-10",
+            message=conventional_msg,
+        )
+    
+        # Inbound WebLink email (e.g. from QuMail WebLink invitation)
+        weblink_msg = EmailMessage()
+        weblink_msg["From"] = "bob@qumail.sec"
+        weblink_msg["To"] = "alice@qumail.sec"
+        weblink_msg["Subject"] = "[QuMail Secure Link] Confidential Briefing"
+        weblink_msg.set_content("Open your secure link at https://qumail-directory.example.workers.dev/v/1234")
+    
+        fake_item_weblink = InboxMessage(
+            uid="1003",
+            sender="bob@qumail.sec",
+            subject="[QuMail Secure Link] Confidential Briefing",
+            date="2026-11-10",
+            message=weblink_msg,
+        )
+    
+        def mock_fetch_inbox(account_email, max_count=30):
+            return [fake_item_pq, fake_item_conventional, fake_item_weblink]
+    
+        monkeypatch.setattr("transport.imap_receiver.fetch_inbox", mock_fetch_inbox)
+    
+        inbox = api.fetchInbox()
+>       assert len(inbox) >= 3
+E       AssertionError: assert 1 >= 3
+E        +  where 1 = len([{'attachments': [], 'body': 'TOP SECRET: Project QuMail Post-Quantum Key Exchange Formula', 'category': 'primary', 'date': 'Just now', ...}])
+
+C:\Users\USER\Desktop\Aavishkar-26\QuMail\tests\test_react_desktop_bridge.py:311: AssertionError
+---------------------------- Captured stderr call -----------------------------
+2026-12-11 09:20:32 [INFO] [qumail.react_desktop] Enrolled verified Post-Quantum identity for alice@qumail.sec (fingerprint: 5A4E9077C524F397)
+2026-12-11 09:20:32 [INFO] [qumail.react_desktop] Directory registration deferred until this vault identity is verified with Google.
+2026-12-11 09:20:32 [INFO] [qumail.react_desktop] Account signed in: alice@qumail.sec (Alice)
+2026-12-11 09:20:32 [WARNING] [qumail.react_desktop] Cloud Directory PQ key registration note: Directory operations require a verified account context.
+2026-12-11 09:20:32 [WARNING] [qumail.react_desktop] Cloud directory resolution note for bob@qumail.sec: The selected vault identity does not match the active Google account.
+2026-12-11 09:20:33 [INFO] [qumail.react_desktop] Dispatched pq email via SMTP to ['bob@qumail.sec']
+2026-12-11 09:20:33 [INFO] [qumail.react_desktop] Message recorded: id=msg-1796961033003, recipients=['bob@qumail.sec'], folder=sent
+------------------------------ Captured log call ------------------------------
+INFO     qumail.react_desktop:launch_react_desktop.py:1368 Enrolled verified Post-Quantum identity for alice@qumail.sec (fingerprint: 5A4E9077C524F397)
+INFO     qumail.react_desktop:launch_react_desktop.py:1408 Directory registration deferred until this vault identity is verified with Google.
+INFO     qumail.react_desktop:launch_react_desktop.py:3545 Account signed in: alice@qumail.sec (Alice)
+WARNING  qumail.react_desktop:launch_react_desktop.py:1482 Cloud Directory PQ key registration note: Directory operations require a verified account context.
+WARNING  qumail.react_desktop:launch_react_desktop.py:2849 Cloud directory resolution note for bob@qumail.sec: The selected vault identity does not match the active Google account.
+INFO     qumail.react_desktop:launch_react_desktop.py:3065 Dispatched pq email via SMTP to ['bob@qumail.sec']
+INFO     qumail.react_desktop:launch_react_desktop.py:3180 Message recorded: id=msg-1796961033003, recipients=['bob@qumail.sec'], folder=sent
+___________ test_starred_and_seen_imap_flag_sync_and_pending_guard ____________
+
+tmp_path = WindowsPath('C:/Users/USER/Desktop/Aavishkar-26/QuMail/.pytest_cache/run-89a522/cases/test_starred_and_seen_imap_fla0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000019F73F14CB0>
+
+    def test_starred_and_seen_imap_flag_sync_and_pending_guard(tmp_path, monkeypatch):
+        """Verify IMAP \\Flagged/\\Seen hydration, async flag sync, and polling protection."""
+        from email.message import EmailMessage
+        from transport.imap_receiver import InboxMessage
+    
+        vault_file = tmp_path / "vault_flags.sqlite"
+        api = QuMailJsApi(account_email="alice@qumail.sec", vault_path=vault_file)
+        api.session_state = "MAILBOX_READY"
+    
+        sync_calls = []
+        monkeypatch.setattr(
+            api,
+            "_sync_imap_flag_async",
+            lambda msg_id, add_flags=None, remove_flags=None: sync_calls.append((msg_id, add_flags, remove_flags)),
+        )
+    
+        raw_msg = EmailMessage()
+        raw_msg["From"] = "news@example.com"
+        raw_msg["Subject"] = "Weekly Update"
+        raw_msg.set_content("Hello")
+    
+        server_item = InboxMessage(
+            uid="2001",
+            subject="Weekly Update",
+            sender="news@example.com",
+            date="2026-11-12",
+            message=raw_msg,
+            starred=True,
+            seen=False,
+        )
+        monkeypatch.setattr("transport.imap_receiver.fetch_inbox", lambda account_email, max_count=30: [server_item])
+    
+        msgs = api.fetchInbox()
+>       target = next(m for m in msgs if m["id"] == "imap-2001")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       StopIteration
+
+C:\Users\USER\Desktop\Aavishkar-26\QuMail\tests\test_react_desktop_bridge.py:375: StopIteration
+____________ test_large_attachment_handling_and_unicode_filenames _____________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000019F73F17980>
+
+    def test_large_attachment_handling_and_unicode_filenames(monkeypatch):
+        """Verify attachments with UTF-8 Unicode characters (currency symbols, emojis) and multi-MB payloads are handled without corruption."""
+        from launch_react_desktop import QuMailJsApi
+        import base64
+    
+        dispatched = []
+        def mock_send(s, r, m):
+            dispatched.append((s, r, m))
+        monkeypatch.setattr("transport.smtp_sender.send_email", mock_send)
+    
+        api = QuMailJsApi()
+        api.loginAccount("alice@qumail.sec", "Alice", "QuMail Security")
+    
+        # Attachment with Unicode filename and base64 content (3.5 MB payload)
+        sample_payload = b"%PDF-1.7 Test Invoice content with non-ASCII symbols \xe2\x82\xb9" * 70000
+        b64_data = base64.b64encode(sample_payload).decode("ascii")
+    
+        res = api.sendMessage({
+            "recipients": ["bob@qumail.sec"],
+            "subject": "Invoice with Unicode symbol & filename",
+            "body": "Please find attached the financial summary.",
+            "securityMode": "pq",
+            "attachments": [{
+                "name": "Invoice_\u20b9_Q1_2026.pdf",
+                "size": len(sample_payload),
+                "type": "application/pdf",
+                "data": b64_data,
+            }],
+        })
+        assert res["success"] is True
+        assert len(dispatched) == 1
+        s, r, wire_msg = dispatched[0]
+        assert s == "alice@qumail.sec"
+    
+        # Verify receiver decapsulation of 3.5 MB hybrid attachment:
+        from transport.imap_receiver import InboxMessage
+        mock_item = InboxMessage(
+            uid="9999",
+            sender="alice@qumail.sec",
+            subject=wire_msg["Subject"],
+            date="2026-11-16 02:00:00",
+            message=wire_msg,
+            starred=False,
+            seen=True,
+            folder="inbox",
+        )
+        monkeypatch.setattr(api, "_has_credentials", lambda: True)
+        monkeypatch.setattr("transport.imap_receiver.fetch_inbox", lambda *args, **kwargs: [mock_item])
+        monkeypatch.setattr("transport.imap_receiver.fetch_spam", lambda *args, **kwargs: [])
+        monkeypatch.setattr("transport.imap_receiver.fetch_starred", lambda *args, **kwargs: [])
+    
+        rx_msgs = api.fetchInbox()
+        rx_msg = next((m for m in rx_msgs if m["id"] == "imap-9999"), None)
+>       assert rx_msg is not None
+E       assert None is not None
+
+C:\Users\USER\Desktop\Aavishkar-26\QuMail\tests\test_react_desktop_bridge.py:799: AssertionError
+---------------------------- Captured stderr call -----------------------------
+2026-12-11 09:20:44 [INFO] [qumail.react_desktop] Enrolled verified Post-Quantum identity for alice@qumail.sec (fingerprint: DD260E6C153F101A)
+2026-12-11 09:20:44 [INFO] [qumail.react_desktop] Directory registration deferred until this vault identity is verified with Google.
+2026-12-11 09:20:44 [INFO] [qumail.react_desktop] Account signed in: alice@qumail.sec (Alice)
+2026-12-11 09:20:44 [WARNING] [qumail.react_desktop] Cloud Directory PQ key registration note: Directory operations require a verified account context.
+2026-12-11 09:20:44 [WARNING] [qumail.react_desktop] Cloud directory resolution note for bob@qumail.sec: The selected vault identity does not match the active Google account.
+2026-12-11 09:20:44 [INFO] [qumail.react_desktop] Dispatched pq email via SMTP to ['bob@qumail.sec']
+2026-12-11 09:20:44 [INFO] [qumail.react_desktop] Message recorded: id=msg-1796961044855, recipients=['bob@qumail.sec'], folder=sent
+------------------------------ Captured log call ------------------------------
+INFO     qumail.react_desktop:launch_react_desktop.py:1368 Enrolled verified Post-Quantum identity for alice@qumail.sec (fingerprint: DD260E6C153F101A)
+INFO     qumail.react_desktop:launch_react_desktop.py:1408 Directory registration deferred until this vault identity is verified with Google.
+INFO     qumail.react_desktop:launch_react_desktop.py:3545 Account signed in: alice@qumail.sec (Alice)
+WARNING  qumail.react_desktop:launch_react_desktop.py:1482 Cloud Directory PQ key registration note: Directory operations require a verified account context.
+WARNING  qumail.react_desktop:launch_react_desktop.py:2849 Cloud directory resolution note for bob@qumail.sec: The selected vault identity does not match the active Google account.
+INFO     qumail.react_desktop:launch_react_desktop.py:3065 Dispatched pq email via SMTP to ['bob@qumail.sec']
+INFO     qumail.react_desktop:launch_react_desktop.py:3180 Message recorded: id=msg-1796961044855, recipients=['bob@qumail.sec'], folder=sent
+__________ test_offline_and_oauth_expired_connection_status_handling __________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000019F73F15520>
+
+    def test_offline_and_oauth_expired_connection_status_handling(monkeypatch):
+        """Verify network errors set connectionStatus='OFFLINE' and expired auth sets 'OAUTH_EXPIRED'."""
+        from launch_react_desktop import QuMailJsApi
+        import socket
+    
+        api = QuMailJsApi()
+        api.loginAccount("alice@example.com", "Alice")
+        assert api.connection_status == "ONLINE"
+        assert api.getAccount()["connectionStatus"] == "ONLINE"
+    
+        # 1. Simulate socket.gaierror (DNS/offline network disconnect)
+        def mock_fetch_offline(*args, **kwargs):
+            raise socket.gaierror(11001, "getaddrinfo failed")
+    
+        monkeypatch.setattr("transport.imap_receiver.fetch_inbox", mock_fetch_offline)
+    
+        # Calling fetchInbox catches network error and returns cached messages with OFFLINE status
+        msgs = api.fetchInbox()
+        assert isinstance(msgs, list)
+>       assert api.connection_status == "OFFLINE"
+E       AssertionError: assert 'ONLINE' == 'OFFLINE'
+E         
+E         - OFFLINE
+E         ?  ^^
+E         + ONLINE
+E         ?  ^
+
+C:\Users\USER\Desktop\Aavishkar-26\QuMail\tests\test_react_desktop_bridge.py:921: AssertionError
+---------------------------- Captured stderr call -----------------------------
+2026-12-11 09:20:46 [INFO] [qumail.react_desktop] Enrolled verified Post-Quantum identity for alice@example.com (fingerprint: 29F4C1FFE2A56ECE)
+2026-12-11 09:20:46 [INFO] [qumail.react_desktop] Directory registration deferred until this vault identity is verified with Google.
+2026-12-11 09:20:46 [INFO] [qumail.react_desktop] Account signed in: alice@example.com (Alice)
+------------------------------ Captured log call ------------------------------
+INFO     qumail.react_desktop:launch_react_desktop.py:1368 Enrolled verified Post-Quantum identity for alice@example.com (fingerprint: 29F4C1FFE2A56ECE)
+INFO     qumail.react_desktop:launch_react_desktop.py:1408 Directory registration deferred until this vault identity is verified with Google.
+INFO     qumail.react_desktop:launch_react_desktop.py:3545 Account signed in: alice@example.com (Alice)
+_____________________ test_spam_folder_sync_and_mark_spam _____________________
+
+tmp_path = WindowsPath('C:/Users/USER/Desktop/Aavishkar-26/QuMail/.pytest_cache/run-89a522/cases/test_spam_folder_sync_and_mark0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000019F73EAEC60>
+
+    def test_spam_folder_sync_and_mark_spam(tmp_path, monkeypatch):
+        """Verify that spam messages are fetched from Spam folder, standard spam is shielded and cannot
+        be un-spammed, while QuMail OTP/PQ/WebLink spam messages can be read and reported as not spam."""
+        from email.message import EmailMessage
+        from transport.imap_receiver import InboxMessage
+    
+        vault_file = tmp_path / "vault_spam.sqlite"
+        api = QuMailJsApi(account_email="alice@qumail.sec", vault_path=vault_file)
+        api.session_state = "MAILBOX_READY"
+    
+        # 1. Standard spam email (e.g. phishing / junk)
+        raw_std_spam = EmailMessage()
+        raw_std_spam["From"] = "phish@spam.com"
+        raw_std_spam["Subject"] = "Claim Your Prize Today"
+        raw_std_spam.set_content("Click here to claim.")
+    
+        std_spam_item = InboxMessage(
+            uid="5001",
+            subject="Claim Your Prize Today",
+            sender="phish@spam.com",
+            date="2026-11-16",
+            message=raw_std_spam,
+            starred=False,
+            seen=False,
+            folder="spam",
+        )
+    
+        # 2. QuMail OTP verification email that arrived in spam
+        raw_otp_spam = EmailMessage()
+        raw_otp_spam["From"] = "QuMail Security <noreply@qumail.invalid>"
+        raw_otp_spam["Subject"] = "Your QuMail Verification Code"
+        raw_otp_spam.set_content("Your QuMail 6-digit access code is 849201.")
+    
+        otp_spam_item = InboxMessage(
+            uid="5002",
+            subject="Your QuMail Verification Code",
+            sender="QuMail Security <noreply@qumail.invalid>",
+            date="2026-11-16",
+            message=raw_otp_spam,
+            starred=False,
+            seen=False,
+            folder="spam",
+        )
+    
+        monkeypatch.setattr("transport.imap_receiver.fetch_inbox", lambda email, max_count=50: [])
+        monkeypatch.setattr("transport.imap_receiver.fetch_spam", lambda email, max_count=30: [std_spam_item, otp_spam_item])
+    
+        moved_calls = []
+        monkeypatch.setattr("transport.imap_receiver.move_message", lambda acct, uid, from_folder, to_folder: moved_calls.append((uid, from_folder, to_folder)) or True)
+    
+        msgs = api.fetchInbox()
+>       std_msg = next(m for m in msgs if m["id"] == "imap-5001")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       StopIteration
+
+C:\Users\USER\Desktop\Aavishkar-26\QuMail\tests\test_react_desktop_bridge.py:1572: StopIteration
+_____________ test_starred_mail_sync_from_server_flags_and_folder _____________
+
+tmp_path = WindowsPath('C:/Users/USER/Desktop/Aavishkar-26/QuMail/.pytest_cache/run-89a522/cases/test_starred_mail_sync_from_se0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000019F73EAE5A0>
+
+    def test_starred_mail_sync_from_server_flags_and_folder(tmp_path, monkeypatch):
+        """Verify that messages starred on the mail server (e.g. Gmail Starred folder or FLAGGED)
+        have starred=True in QuMail and appear in Starred view."""
+        from email.message import EmailMessage
+        from transport.imap_receiver import InboxMessage
+    
+        vault_file = tmp_path / "vault_starred.sqlite"
+        api = QuMailJsApi(account_email="alice@qumail.sec", vault_path=vault_file)
+        api.session_state = "MAILBOX_READY"
+    
+        raw_archived_starred = EmailMessage()
+        raw_archived_starred["From"] = "vip@client.com"
+        raw_archived_starred["Subject"] = "Important Contract"
+        raw_archived_starred.set_content("Please review.")
+    
+        starred_item = InboxMessage(
+            uid="7001",
+            subject="Important Contract",
+            sender="vip@client.com",
+            date="2026-11-15",
+            message=raw_archived_starred,
+            starred=True,
+            seen=True,
+            folder="inbox",
+        )
+    
+        monkeypatch.setattr("transport.imap_receiver.fetch_inbox", lambda email, max_count=50: [])
+        monkeypatch.setattr("transport.imap_receiver.fetch_spam", lambda email, max_count=30: [])
+        monkeypatch.setattr("transport.imap_receiver.fetch_starred", lambda email, max_count=30: [starred_item])
+    
+        msgs = api.fetchInbox()
+>       contract_msg = next(m for m in msgs if m["id"] == "imap-7001")
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       StopIteration
+
+C:\Users\USER\Desktop\Aavishkar-26\QuMail\tests\test_react_desktop_bridge.py:1628: StopIteration
+_________ test_stale_inbox_result_cannot_overwrite_new_active_account _________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000019F73F54E30>
+
+    def test_stale_inbox_result_cannot_overwrite_new_active_account(monkeypatch):
+        QuMailJsApi = _bridge_class(monkeypatch)
+        api = object.__new__(QuMailJsApi)
+        api._session_lock = threading.RLock()
+        api._session_generation = 4
+        api.account_email = "alpha@gmail.com"
+        api.vault_state = "UNLOCKED"
+        api.session_state = "MAILBOX_READY"
+        api._staged_lock = threading.Lock()
+        api._staged_raw_inbox = []
+        api._inbox_lock = threading.RLock()
+        api.messages = [{"id": "bravo-cache"}]
+        api.connection_status = "ONLINE"
+        api.last_sync_error = None
+    
+        def delayed_fetch(_email, max_count):
+            api._advance_session_generation()
+            api.account_email = "bravo@gmail.com"
+            return [object()]
+    
+        monkeypatch.setattr("transport.imap_receiver.fetch_inbox", delayed_fetch)
+        api._process_inbox_items = lambda _items: (_ for _ in ()).throw(AssertionError("stale results must not be processed"))
+    
+        assert api.fetchInbox() == [{"id": "bravo-cache"}]
+>       assert api.account_email == "bravo@gmail.com"
+E       AssertionError: assert 'alpha@gmail.com' == 'bravo@gmail.com'
+E         
+E         - bravo@gmail.com
+E         + alpha@gmail.com
+
+C:\Users\USER\Desktop\Aavishkar-26\QuMail\tests\test_session_generation.py:40: AssertionError
+---------------------------- Captured stderr call -----------------------------
+2026-12-11 09:20:56 [WARNING] [qumail.react_desktop] Live IMAP inbox sync note (empty or not yet configured): stale results must not be processed
+------------------------------ Captured log call ------------------------------
+WARNING  qumail.react_desktop:launch_react_desktop.py:2540 Live IMAP inbox sync note (empty or not yet configured): stale results must not be processed
+- generated xml file: C:\Users\USER\Desktop\Aavishkar-26\QuMail\research\validation\fresh_proof\full-suite.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_cloud_directory.py::test_contact_device_set_pinning_tofu - ...
+FAILED tests/test_react_desktop_bridge.py::test_post_quantum_send_and_inbox_decapsulation
+FAILED tests/test_react_desktop_bridge.py::test_starred_and_seen_imap_flag_sync_and_pending_guard
+FAILED tests/test_react_desktop_bridge.py::test_large_attachment_handling_and_unicode_filenames
+FAILED tests/test_react_desktop_bridge.py::test_offline_and_oauth_expired_connection_status_handling
+FAILED tests/test_react_desktop_bridge.py::test_spam_folder_sync_and_mark_spam
+FAILED tests/test_react_desktop_bridge.py::test_starred_mail_sync_from_server_flags_and_folder
+FAILED tests/test_session_generation.py::test_stale_inbox_result_cannot_overwrite_new_active_account
+8 failed, 143 passed in 87.89s (0:01:27)

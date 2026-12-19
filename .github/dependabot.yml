@@ -1,0 +1,14 @@
+version: 2
+updates:
+  - package-ecosystem: pip
+    directories: ["/QuMail", "/QuMail/packaging"]
+    schedule: { interval: weekly }
+  - package-ecosystem: npm
+    directories: ["/QuMail_App", "/QuMail/frontend", "/QuMail/cloud_directory"]
+    schedule: { interval: weekly }
+  - package-ecosystem: cargo
+    directories: ["/QuMail/native/crypto_provider", "/QuMail/native/vault_provider", "/QuMail/native/unified_crypto"]
+    schedule: { interval: weekly }
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule: { interval: weekly }

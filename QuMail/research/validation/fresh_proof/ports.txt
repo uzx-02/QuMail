@@ -1,0 +1,8 @@
+
+DeviceID Name
+-------- ----
+COM3     Standard Serial over Bluetooth link (COM3)
+COM4     Standard Serial over Bluetooth link (COM4)
+COM5     Silicon Labs CP210x USB to UART Bridge (COM5)
+
+

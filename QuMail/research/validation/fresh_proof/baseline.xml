@@ -1,0 +1,530 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="11" skipped="0" tests="151" time="89.055" timestamp="2026-12-11T09:19:17.051769+05:30" hostname="HOST"><testcase classname="tests.test_cloud_directory" name="test_email_normalization_domain_rules" time="0.025" /><testcase classname="tests.test_cloud_directory" name="test_contact_device_set_pinning_tofu" time="0.009"><failure message="assert True is False">tmp_path = WindowsPath('C:/Users/USER/Desktop/Aavishkar-26/QuMail/.pytest_cache/base-f438a3/isolated-tmp/test_contact_device_set_pinnin0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000002173DCA07A0&gt;
+
+    def test_contact_device_set_pinning_tofu(tmp_path, monkeypatch):
+        """Verify sender pins full device set on first contact and detects additions/mismatches."""
+        monkeypatch.setenv("QUMAIL_DATA_DIR", str(tmp_path))
+        store = ContactPinningStore()
+    
+        dev1 = {"device_id": "d-1", "fingerprint": "fp-1111", "device_label": "Workstation"}
+        dev2 = {"device_id": "d-2", "fingerprint": "fp-2222", "device_label": "Laptop"}
+    
+        # 1. First interaction: Pinned (TOFU)
+        ok, warn = store.check_and_update_device_set("bob@corporate.org", [dev1, dev2])
+        assert ok is True
+        assert warn == ""
+    
+        # 2. Second interaction: Exact match -&gt; OK
+        ok, warn = store.check_and_update_device_set("bob@corporate.org", [dev1, dev2])
+        assert ok is True
+        assert warn == ""
+    
+        # 3. Third interaction: Bob adds a third device (subset expansion)
+        dev3 = {"device_id": "d-3", "fingerprint": "fp-3333", "device_label": "Tablet"}
+        ok, warn = store.check_and_update_device_set("bob@corporate.org", [dev1, dev2, dev3])
+        assert ok is True
+        assert "added 1 new device" in warn
+    
+        # 4. Fourth interaction: Device 1 key changed unexpectedly (Potential MitM)
+        dev1_tampered = {"device_id": "d-1", "fingerprint": "fp-attacker", "device_label": "Workstation"}
+        ok, warn = store.check_and_update_device_set("bob@corporate.org", [dev1_tampered, dev2, dev3])
+&gt;       assert ok is False
+E       assert True is False
+
+C:\Users\USER\Desktop\Aavishkar-26\QuMail\.pytest_cache\base-f438a3\tests\test_cloud_directory.py:89: AssertionError</failure></testcase><testcase classname="tests.test_cloud_directory" name="test_directory_client_lookup_post_body" time="0.025" /><testcase classname="tests.test_cloud_directory" name="test_directory_session_is_loaded_only_from_its_verified_account" time="0.010" /><testcase classname="tests.test_cloud_directory" name="test_directory_request_without_owned_session_fails_without_google_fallback" time="0.005" /><testcase classname="tests.test_cloud_directory" name="test_rejected_directory_session_requires_reconnect_without_google_token_fallback" time="0.015" /><testcase classname="tests.test_cloud_directory" name="test_client_weblink_creation_and_fragment_key_delivery" time="0.028" /><testcase classname="tests.test_cloud_directory" name="test_client_weblink_attachment_uploads_ciphertext_only" time="0.027" /><testcase classname="tests.test_cloud_directory" name="test_qumail_bridge_check_recipient" time="0.063" /><testcase classname="tests.test_cloud_directory" name="test_burn_after_read_single_access_and_rejection" time="0.016" /><testcase classname="tests.test_cryptographic_roundtrip" name="test_full_native_encrypted_roundtrip" time="1.492" /><testcase classname="tests.test_cryptographic_roundtrip" name="test_wrong_recipient_key_rejection" time="1.081" /><testcase classname="tests.test_cryptographic_roundtrip" name="test_missing_private_key_rejection" time="1.016" /><testcase classname="tests.test_cryptographic_roundtrip" name="test_tampered_ciphertext_rejection" time="0.982" /><testcase classname="tests.test_cryptographic_roundtrip" name="test_invalid_sender_signature_rejection" time="1.101" /><testcase classname="tests.test_cryptographic_roundtrip" name="test_corrupted_mime_fails_cleanly" time="0.726" /><testcase classname="tests.test_cryptographic_roundtrip" name="test_malformed_openpgp_armor_rejected" time="1.003" /><testcase classname="tests.test_cryptographic_roundtrip" name="test_duplicate_message_replay_detection" time="1.245" /><testcase classname="tests.test_cryptographic_roundtrip" name="test_replay_persistence_across_vault_restart" time="1.260" /><testcase classname="tests.test_cryptographic_roundtrip" name="test_attachment_filename_traversal_defense" time="0.007" /><testcase classname="tests.test_cryptographic_roundtrip" name="test_attachment_size_limit_enforced" time="0.698" /><testcase classname="tests.test_cryptographic_roundtrip" name="test_unverified_recipient_blocks_preparation" time="0.739" /><testcase classname="tests.test_cryptographic_roundtrip" name="test_workflows_service_full_integration" time="1.607" /><testcase classname="tests.test_cryptographic_roundtrip" name="test_sender_trust_model_enforcement" time="1.288" /><testcase classname="tests.test_cryptographic_roundtrip" name="test_live_mta_trace_headers_accepted" time="1.161" /><testcase classname="tests.test_email_client_fixes" name="test_account_name_fallback_uses_full_email_when_display_name_matches_local_part" time="0.042" /><testcase classname="tests.test_email_client_fixes" name="test_account_name_fallback_when_display_name_empty" time="0.042" /><testcase classname="tests.test_email_client_fixes" name="test_account_name_preserves_genuine_google_display_name" time="0.041" /><testcase classname="tests.test_email_client_fixes" name="test_oauth2_get_stored_account_info_fallback" time="0.004" /><testcase classname="tests.test_email_client_fixes" name="test_login_account_sets_full_email_when_display_name_is_local_part" time="1.454" /><testcase classname="tests.test_email_client_fixes" name="test_multiple_recipients_from_chips_are_trimmed_and_dispatched" time="1.473" /><testcase classname="tests.test_email_client_fixes" name="test_weblink_send_invokes_directory_session_and_dispatches_invitation" time="1.449" /><testcase classname="tests.test_email_client_fixes" name="test_quantum_private_mail_full_lifecycle_success" time="1.665" /><testcase classname="tests.test_email_client_fixes" name="test_quantum_private_mail_smtp_failure_persists_in_outbox_for_retry" time="1.668" /><testcase classname="tests.test_email_client_fixes" name="test_quantum_private_mail_fails_closed_on_unregistered_recipients" time="1.461" /><testcase classname="tests.test_email_client_fixes" name="test_oauth_master_key_is_dpapi_wrapped_on_disk" time="0.025" /><testcase classname="tests.test_email_client_fixes" name="test_legacy_plaintext_master_key_migrates_to_dpapi" time="0.027" /><testcase classname="tests.test_logging_config" name="test_sensitive_values_are_scrubbed_from_log_text" time="0.004" /><testcase classname="tests.test_network_url_validation" name="test_directory_accepts_direct_https_urls[https://directory.example.test/api/v1]" time="0.004" /><testcase classname="tests.test_network_url_validation" name="test_directory_accepts_direct_https_urls[https://directory.example.test/api/v1?mode=test]" time="0.004" /><testcase classname="tests.test_network_url_validation" name="test_directory_rejects_untrusted_url_forms[http://directory.example.test/api/v1]" time="0.004" /><testcase classname="tests.test_network_url_validation" name="test_directory_rejects_untrusted_url_forms[file:///etc/passwd]" time="0.004" /><testcase classname="tests.test_network_url_validation" name="test_directory_rejects_untrusted_url_forms[ftp://directory.example.test/a]" time="0.005" /><testcase classname="tests.test_network_url_validation" name="test_directory_rejects_untrusted_url_forms[https:///missing-host]" time="0.004" /><testcase classname="tests.test_network_url_validation" name="test_directory_rejects_untrusted_url_forms[https://user:pass@directory.example.test/a]" time="0.004" /><testcase classname="tests.test_network_url_validation" name="test_qkd_allows_only_explicit_loopback_http_simulator" time="0.004" /><testcase classname="tests.test_oauth_integration_hardening" name="test_verified_google_claim_validation_rejects_security_failures[changes0-google_token_audience_mismatch]" time="0.004" /><testcase classname="tests.test_oauth_integration_hardening" name="test_verified_google_claim_validation_rejects_security_failures[changes1-google_token_nonce_mismatch]" time="0.004" /><testcase classname="tests.test_oauth_integration_hardening" name="test_verified_google_claim_validation_rejects_security_failures[changes2-google_token_authority_or_claims_invalid]" time="0.004" /><testcase classname="tests.test_oauth_integration_hardening" name="test_verified_google_claim_validation_rejects_security_failures[changes3-google_token_authority_or_claims_invalid]" time="0.004" /><testcase classname="tests.test_oauth_integration_hardening" name="test_verified_google_claim_validation_rejects_security_failures[changes4-google_token_authority_or_claims_invalid]" time="0.004" /><testcase classname="tests.test_oauth_integration_hardening" name="test_verified_google_claim_validation_rejects_security_failures[changes5-google_token_authority_or_claims_invalid]" time="0.004" /><testcase classname="tests.test_oauth_integration_hardening" name="test_loopback_callback_rejects_wrong_state_and_replay_without_network" time="0.004" /><testcase classname="tests.test_oauth_integration_hardening" name="test_parallel_refresh_for_one_account_is_serialized" time="0.097"><failure message="AssertionError: assert [] == ['fresh-token', 'fresh-token']&#10;  &#10;  Right contains 2 more items, first extra item: 'fresh-token'&#10;  Use -v to get more diff">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000002173F747E60&gt;
+
+    def test_parallel_refresh_for_one_account_is_serialized(monkeypatch):
+        """Two transport operations share one account lock and issue only one refresh."""
+        from transport.oauth2_gmail import _save_credentials, get_access_token
+    
+        _save_credentials(
+            _expired_credentials(),
+            {
+                "email": "parallel@gmail.com",
+                "id_token": "fixture-id-token",
+                "directory_session_token": "owned-directory-session",
+            },
+            email="parallel@gmail.com",
+        )
+        calls = []
+        calls_lock = threading.Lock()
+    
+        class Response:
+            status_code = 200
+    
+            @staticmethod
+            def json():
+                return {"access_token": "fresh-token", "expires_in": 3600}
+    
+        def post(*_args, **_kwargs):
+            with calls_lock:
+                calls.append(1)
+            time.sleep(0.05)
+            return Response()
+    
+        monkeypatch.setattr("requests.post", post)
+        results = []
+        workers = [threading.Thread(target=lambda: results.append(get_access_token("parallel@gmail.com", interactive=False))) for _ in range(2)]
+        for worker in workers:
+            worker.start()
+        for worker in workers:
+            worker.join()
+    
+&gt;       assert results == ["fresh-token", "fresh-token"]
+E       AssertionError: assert [] == ['fresh-token', 'fresh-token']
+E         
+E         Right contains 2 more items, first extra item: 'fresh-token'
+E         Use -v to get more diff
+
+C:\Users\USER\Desktop\Aavishkar-26\QuMail\.pytest_cache\base-f438a3\tests\test_oauth_integration_hardening.py:144: AssertionError</failure></testcase><testcase classname="tests.test_oauth_integration_hardening" name="test_failed_atomic_credential_replacement_preserves_previous_record" time="0.089" /><testcase classname="tests.test_oauth_public_client" name="test_pkce_s256_matches_rfc_7636_example" time="0.004" /><testcase classname="tests.test_oauth_public_client" name="test_desktop_client_config_does_not_require_client_secret" time="0.004" /><testcase classname="tests.test_oauth_public_client" name="test_bundled_oauth_config_is_used_when_no_user_override" time="0.009" /><testcase classname="tests.test_oauth_public_client" name="test_per_account_token_records_do_not_fall_back_to_a_different_account" time="0.139" /><testcase classname="tests.test_oauth_public_client" name="test_background_token_lookup_never_starts_interactive_authorization" time="0.012" /><testcase classname="tests.test_oauth_public_client" name="test_callback_wait_honours_cancellation_before_processing_requests" time="0.006" /><testcase classname="tests.test_oauth_public_client" name="test_public_client_refresh_does_not_require_or_send_a_client_secret" time="0.083"><failure message="transport.oauth2_gmail.GmailAuthError: Google authentication is required. Reconnect this account to continue.">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000002173F096420&gt;
+
+    def test_public_client_refresh_does_not_require_or_send_a_client_secret(monkeypatch):
+        from transport.oauth2_gmail import _save_credentials, get_access_token
+    
+        credential = _credentials("expired-token")
+        credential.expiry = datetime.now(timezone.utc) - timedelta(minutes=5)
+        _save_credentials(credential, {"email": "refresh@gmail.com"}, email="refresh@gmail.com")
+        observed = {}
+    
+        class Response:
+            status_code = 200
+    
+            @staticmethod
+            def json():
+                return {"access_token": "refreshed-token", "expires_in": 3600}
+    
+        def post(*args, **kwargs):
+            observed["url"] = args[0]
+            observed.update(kwargs)
+            return Response()
+    
+        monkeypatch.setattr("requests.post", post)
+&gt;       access_token = get_access_token("refresh@gmail.com", interactive=False)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\USER\Desktop\Aavishkar-26\QuMail\.pytest_cache\base-f438a3\tests\test_oauth_public_client.py:130: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+email = 'refresh@gmail.com'
+
+    def get_access_token(email: str = "", *, interactive: bool = False) -&gt; str:
+        """
+        Return a valid Gmail OAuth2 access token for the specified email.
+    
+        Mail transport and background work must passively refresh or report a
+        reconnect requirement; only a deliberate UI connection may set
+        ``interactive=True`` and launch a browser.
+        """
+        clean_email = email.strip().lower() if email else ""
+        with _account_lock(clean_email):
+            creds, token_data = _load_credentials(clean_email)
+    
+            # 1. Valid cached credentials: return immediately
+            if creds and creds.valid:
+                return creds.token
+    
+            # 2. Expired credentials with refresh token: refresh silently.
+            if creds and creds.expired and creds.refresh_token:
+                try:
+                    # Fetch an optional secret only from the local client config;
+                    # it is intentionally absent from persisted token records.
+                    config = _load_client_config()["installed"]
+                    configured_secret = ""
+                    if config.get("client_id") == creds.client_id:
+                        configured_secret = str(config.get("client_secret") or "")
+                    _refresh_public_client_credentials(creds, configured_secret)
+                    if getattr(creds, "id_token", None):
+                        token_data["id_token"] = creds.id_token
+                    if getattr(creds, "refresh_token", None):
+                        token_data["refresh_token"] = creds.refresh_token
+                    _save_credentials(creds, extra=token_data, email=clean_email)
+                    return creds.token
+                except Exception as refresh_exc:
+                    logger.warning("Silent token refresh failed for %s: %s", clean_email or "default", type(refresh_exc).__name__)
+    
+        # Never allow a scheduled receive/send/avatar operation to open a browser.
+        if not interactive:
+&gt;           raise GmailAuthError(
+                "Google authentication is required. Reconnect this account to continue.",
+                code="AUTH_REQUIRED",
+            )
+E           transport.oauth2_gmail.GmailAuthError: Google authentication is required. Reconnect this account to continue.
+
+C:\Users\USER\Desktop\Aavishkar-26\QuMail\.pytest_cache\base-f438a3\transport\oauth2_gmail.py:939: GmailAuthError</failure></testcase><testcase classname="tests.test_oauth_public_client" name="test_public_client_authorization_exchange_omits_client_secret" time="0.005" /><testcase classname="tests.test_oauth_public_client" name="test_authorization_uses_optional_local_secret_but_does_not_persist_it" time="0.005" /><testcase classname="tests.test_oauth_public_client" name="test_refresh_optionally_sends_configured_desktop_secret" time="0.005" /><testcase classname="tests.test_offline_translator" name="test_hardware_compatibility_scanner" time="0.006" /><testcase classname="tests.test_offline_translator" name="test_dpapi_encryption_roundtrip" time="0.005" /><testcase classname="tests.test_offline_translator" name="test_script_detection" time="0.004" /><testcase classname="tests.test_offline_translator" name="test_translation_vault_crud" time="0.022" /><testcase classname="tests.test_offline_translator" name="test_translation_status_uninstalled" time="0.005" /><testcase classname="tests.test_offline_translator" name="test_translation_model_auto_unload" time="0.032" /><testcase classname="tests.test_offline_translator" name="test_cancel_translation_in_mid_progress" time="0.006" /><testcase classname="tests.test_offline_translator" name="test_status_reporting_clears_is_downloading_when_installed" time="0.005" /><testcase classname="tests.test_offline_translator" name="test_model_integrity_rejects_tampered_artifact" time="0.011" /><testcase classname="tests.test_outbox_and_reconciliation" name="test_outbox_state_machine_happy_path" time="1.097" /><testcase classname="tests.test_outbox_and_reconciliation" name="test_outbox_state_machine_definitive_rejection" time="1.112" /><testcase classname="tests.test_outbox_and_reconciliation" name="test_outbox_state_machine_in_flight_ambiguous_unknown" time="1.055" /><testcase classname="tests.test_outbox_and_reconciliation" name="test_crash_recovery_transitions_submitting_to_unknown" time="1.025" /><testcase classname="tests.test_outbox_and_reconciliation" name="test_mandatory_invariant_zero_automatic_retry_of_unknown" time="1.366" /><testcase classname="tests.test_outbox_and_reconciliation" name="test_retry_unknown_requires_duplicate_risk_acknowledgment" time="1.155" /><testcase classname="tests.test_outbox_and_reconciliation" name="test_exact_ciphertext_and_digest_preserved_on_retry" time="1.199" /><testcase classname="tests.test_outbox_and_reconciliation" name="test_max_attempts_limit_enforced" time="1.463" /><testcase classname="tests.test_outbox_and_reconciliation" name="test_concurrent_submission_of_same_operation_blocked" time="1.533" /><testcase classname="tests.test_outbox_and_reconciliation" name="test_outbox_capacity_supports_50_plus_operations" time="3.778" /><testcase classname="tests.test_outbox_and_reconciliation" name="test_fifo_pruning_of_accepted_records_never_touches_pending" time="3.477" /><testcase classname="tests.test_outbox_and_reconciliation" name="test_reconciliation_conclusive_match_in_sent_folder" time="1.284" /><testcase classname="tests.test_outbox_and_reconciliation" name="test_reconciliation_absence_from_sent_retains_unknown_and_never_auto_retries" time="1.143" /><testcase classname="tests.test_outbox_and_reconciliation" name="test_reconciliation_delayed_appearance_workflow" time="1.182" /><testcase classname="tests.test_outbox_and_reconciliation" name="test_reconciliation_conflicting_candidates_retains_unknown" time="1.104" /><testcase classname="tests.test_outbox_and_reconciliation" name="test_reconciliation_header_mismatches_rejected" time="1.108" /><testcase classname="tests.test_outbox_and_reconciliation" name="test_reconciliation_scheduler_background_resolution" time="1.228" /><testcase classname="tests.test_outbox_and_reconciliation" name="test_reconciliation_scheduler_clean_cancellation" time="1.060" /><testcase classname="tests.test_outbox_and_reconciliation" name="test_transient_submission_retry_for_pre_submission_errors" time="0.650" /><testcase classname="tests.test_outbox_and_reconciliation" name="test_transient_retry_never_retries_unknown_outcome" time="0.005" /><testcase classname="tests.test_outbox_and_reconciliation" name="test_outbox_items_presentation_scrubs_sensitive_secrets" time="1.122" /><testcase classname="tests.test_proof_adversarial" name="test_replay_classification" time="1.303" /><testcase classname="tests.test_proof_adversarial" name="test_ciphertext_bit" time="0.317" /><testcase classname="tests.test_proof_adversarial" name="test_other_signer" time="0.196" /><testcase classname="tests.test_proof_adversarial" name="test_seal_bounds[5-64]" time="0.075" /><testcase classname="tests.test_proof_adversarial" name="test_seal_bounds[1-65537]" time="0.059" /><testcase classname="tests.test_proof_adversarial" name="test_chunk_tag_and_fragment" time="0.006" /><testcase classname="tests.test_react_desktop_bridge" name="test_frontend_dist_bundle_exists" time="0.020" /><testcase classname="tests.test_react_desktop_bridge" name="test_http_request_handler_mime_types" time="0.004" /><testcase classname="tests.test_react_desktop_bridge" name="test_qumail_js_api_messages_roundtrip" time="1.718" /><testcase classname="tests.test_react_desktop_bridge" name="test_qumail_js_api_hsm_and_entropy" time="0.023" /><testcase classname="tests.test_react_desktop_bridge" name="test_qumail_js_api_ping_and_ports" time="0.045"><failure message="assert False is True">tmp_path = WindowsPath('C:/Users/USER/Desktop/Aavishkar-26/QuMail/.pytest_cache/base-f438a3/isolated-tmp/test_qumail_js_api_ping_and_po0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000002173EFF2EA0&gt;
+
+    def test_qumail_js_api_ping_and_ports(tmp_path, monkeypatch):
+        """Verify ping readiness, account status, and COM port detection."""
+        monkeypatch.setenv("QUMAIL_DATA_DIR", str(tmp_path))
+    
+        api = QuMailJsApi(account_email="")
+    
+        # Ping handshake test
+        ping_res = api.ping()
+        assert ping_res["pong"] is True
+        assert "timestamp" in ping_res
+        assert ping_res["version"] == "1.0.0"
+    
+        acc = api.getAccount()
+        assert acc["email"] == ""
+        assert acc["isEnrolled"] is False
+        assert acc["kemAlgorithm"] == "ML-KEM-768 (NIST FIPS 203)"
+        assert acc["dsaAlgorithm"] == "ML-DSA-65 (NIST FIPS 204)"
+    
+        # Google OAuth embedded client configuration check
+        cfg = api.checkGoogleConfigured()
+&gt;       assert cfg["configured"] is True
+E       assert False is True
+
+C:\Users\USER\Desktop\Aavishkar-26\QuMail\.pytest_cache\base-f438a3\tests\test_react_desktop_bridge.py:132: AssertionError</failure></testcase><testcase classname="tests.test_react_desktop_bridge" name="test_oauth_token_retrieval_safety_when_unauthenticated" time="0.008" /><testcase classname="tests.test_react_desktop_bridge" name="test_custom_mailbox_authentication_and_host_inference" time="0.070" /><testcase classname="tests.test_react_desktop_bridge" name="test_google_oauth_authorized_user_credentials" time="0.080" /><testcase classname="tests.test_react_desktop_bridge" name="test_post_quantum_send_and_inbox_decapsulation" time="1.745"><failure message="AssertionError: assert 1 &gt;= 3&#10; +  where 1 = len([{'attachments': [], 'body': 'TOP SECRET: Project QuMail Post-Quantum Key Exchange Formula', 'category': 'primary', 'date': 'Just now', ...}])">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000002173F021100&gt;
+
+    def test_post_quantum_send_and_inbox_decapsulation(monkeypatch):
+        """
+        Verify complete post-quantum encapsulation and decapsulation pipeline:
+        1. Maximum Security ('pq') uses AES-256-GCM + ML-KEM metadata and MIME encapsulation.
+        2. Dispatched email over wire contains zero plaintext of body.
+        3. Receiving email in QuMail decapsulates, decrypts, and sets SECURE badge.
+        4. Conventional email is dynamically detected and labeled Standard Inbound TLS (NEUTRAL).
+        """
+        from email.message import EmailMessage
+        from unittest.mock import MagicMock
+        from transport.imap_receiver import InboxMessage
+    
+        dispatched_emails = []
+    
+        def mock_send_email(sender, recipient, py_msg):
+            dispatched_emails.append((sender, recipient, py_msg))
+    
+        monkeypatch.setattr("transport.smtp_sender.send_email", mock_send_email)
+    
+        api = QuMailJsApi()
+        api.loginAccount("alice@qumail.sec", "Alice", "QuMail Security")
+    
+        # Send maximum security post-quantum message
+        secret_body = "TOP SECRET: Project QuMail Post-Quantum Key Exchange Formula"
+        res = api.sendMessage({
+            "recipients": ["bob@qumail.sec"],
+            "subject": "PQ Confidential Clearance",
+            "body": secret_body,
+            "securityMode": "pq",
+            "attachments": [],
+        })
+        assert res["success"] is True
+    
+        # 1. Wire leak check: Ensure dispatched MIME message contains ZERO plaintext
+        assert len(dispatched_emails) == 1
+        sender, recipient, wire_msg = dispatched_emails[0]
+        assert sender == "alice@qumail.sec"
+        assert recipient == "bob@qumail.sec" or recipient == ["bob@qumail.sec"]
+    
+        raw_wire = wire_msg.as_bytes()
+        assert secret_body.encode("utf-8") not in raw_wire, "CRITICAL: Plaintext leaked in SMTP message!"
+        assert wire_msg.get_content_type() == "multipart/encrypted"
+        from core.config import MIME_PROTOCOL
+        assert wire_msg.get_param("protocol") in ("application/pgp-encrypted", MIME_PROTOCOL)
+    
+        # 2. QuMail Inbound Decapsulation: Fetch and decrypt QuMail message
+        fake_item_pq = InboxMessage(
+            uid="1001",
+            sender="alice@qumail.sec",
+            subject="PQ Confidential Clearance",
+            date="2026-11-10",
+            message=wire_msg,
+        )
+    
+        # Conventional email (e.g. from Google or newsletter)
+        conventional_msg = EmailMessage()
+        conventional_msg["From"] = "security@google.com"
+        conventional_msg["To"] = "alice@qumail.sec"
+        conventional_msg["Subject"] = "Security Alert: New Sign-in"
+        conventional_msg.set_content("A new device signed into your Google Account.")
+    
+        fake_item_conventional = InboxMessage(
+            uid="1002",
+            sender="security@google.com",
+            subject="Security Alert: New Sign-in",
+            date="2026-11-10",
+            message=conventional_msg,
+        )
+    
+        # Inbound WebLink email (e.g. from QuMail WebLink invitation)
+        weblink_msg = EmailMessage()
+        weblink_msg["From"] = "bob@qumail.sec"
+        weblink_msg["To"] = "alice@qumail.sec"
+        weblink_msg["Subject"] = "[QuMail Secure Link] Confidential Briefing"
+        weblink_msg.set_content("Open your secure link at https://qumail-directory.example.workers.dev/v/1234")
+    
+        fake_item_weblink = InboxMessage(
+            uid="1003",
+            sender="bob@qumail.sec",
+            subject="[QuMail Secure Link] Confidential Briefing",
+            date="2026-11-10",
+            message=weblink_msg,
+        )
+    
+        def mock_fetch_inbox(account_email, max_count=30):
+            return [fake_item_pq, fake_item_conventional, fake_item_weblink]
+    
+        monkeypatch.setattr("transport.imap_receiver.fetch_inbox", mock_fetch_inbox)
+    
+        inbox = api.fetchInbox()
+&gt;       assert len(inbox) &gt;= 3
+E       AssertionError: assert 1 &gt;= 3
+E        +  where 1 = len([{'attachments': [], 'body': 'TOP SECRET: Project QuMail Post-Quantum Key Exchange Formula', 'category': 'primary', 'date': 'Just now', ...}])
+
+C:\Users\USER\Desktop\Aavishkar-26\QuMail\.pytest_cache\base-f438a3\tests\test_react_desktop_bridge.py:311: AssertionError</failure></testcase><testcase classname="tests.test_react_desktop_bridge" name="test_starred_and_seen_imap_flag_sync_and_pending_guard" time="0.040"><failure message="StopIteration">tmp_path = WindowsPath('C:/Users/USER/Desktop/Aavishkar-26/QuMail/.pytest_cache/base-f438a3/isolated-tmp/test_starred_and_seen_imap_fla0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000002173F023380&gt;
+
+    def test_starred_and_seen_imap_flag_sync_and_pending_guard(tmp_path, monkeypatch):
+        """Verify IMAP \\Flagged/\\Seen hydration, async flag sync, and polling protection."""
+        from email.message import EmailMessage
+        from transport.imap_receiver import InboxMessage
+    
+        vault_file = tmp_path / "vault_flags.sqlite"
+        api = QuMailJsApi(account_email="alice@qumail.sec", vault_path=vault_file)
+        api.session_state = "MAILBOX_READY"
+    
+        sync_calls = []
+        monkeypatch.setattr(
+            api,
+            "_sync_imap_flag_async",
+            lambda msg_id, add_flags=None, remove_flags=None: sync_calls.append((msg_id, add_flags, remove_flags)),
+        )
+    
+        raw_msg = EmailMessage()
+        raw_msg["From"] = "news@example.com"
+        raw_msg["Subject"] = "Weekly Update"
+        raw_msg.set_content("Hello")
+    
+        server_item = InboxMessage(
+            uid="2001",
+            subject="Weekly Update",
+            sender="news@example.com",
+            date="2026-11-12",
+            message=raw_msg,
+            starred=True,
+            seen=False,
+        )
+        monkeypatch.setattr("transport.imap_receiver.fetch_inbox", lambda account_email, max_count=30: [server_item])
+    
+        msgs = api.fetchInbox()
+&gt;       target = next(m for m in msgs if m["id"] == "imap-2001")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       StopIteration
+
+C:\Users\USER\Desktop\Aavishkar-26\QuMail\.pytest_cache\base-f438a3\tests\test_react_desktop_bridge.py:375: StopIteration</failure></testcase><testcase classname="tests.test_react_desktop_bridge" name="test_draft_lifecycle_and_outbox_retry" time="0.056" /><testcase classname="tests.test_react_desktop_bridge" name="test_export_identity_file" time="0.028" /><testcase classname="tests.test_react_desktop_bridge" name="test_security_pin_lifecycle_and_vault_enforcement" time="3.604" /><testcase classname="tests.test_react_desktop_bridge" name="test_security_pin_startup_enforcement_and_rejection" time="2.023" /><testcase classname="tests.test_react_desktop_bridge" name="test_settings_disk_persistence_and_backend_roundtrip" time="0.064" /><testcase classname="tests.test_react_desktop_bridge" name="test_security_pin_lockout_persistence_across_restarts" time="1.201" /><testcase classname="tests.test_react_desktop_bridge" name="test_multi_recipient_mixed_group_rejection_and_resolution" time="1.678" /><testcase classname="tests.test_react_desktop_bridge" name="test_large_attachment_handling_and_unicode_filenames" time="2.054"><failure message="assert None is not None">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000002173F2D6390&gt;
+
+    def test_large_attachment_handling_and_unicode_filenames(monkeypatch):
+        """Verify attachments with UTF-8 Unicode characters (currency symbols, emojis) and multi-MB payloads are handled without corruption."""
+        from launch_react_desktop import QuMailJsApi
+        import base64
+    
+        dispatched = []
+        def mock_send(s, r, m):
+            dispatched.append((s, r, m))
+        monkeypatch.setattr("transport.smtp_sender.send_email", mock_send)
+    
+        api = QuMailJsApi()
+        api.loginAccount("alice@qumail.sec", "Alice", "QuMail Security")
+    
+        # Attachment with Unicode filename and base64 content (3.5 MB payload)
+        sample_payload = b"%PDF-1.7 Test Invoice content with non-ASCII symbols \xe2\x82\xb9" * 70000
+        b64_data = base64.b64encode(sample_payload).decode("ascii")
+    
+        res = api.sendMessage({
+            "recipients": ["bob@qumail.sec"],
+            "subject": "Invoice with Unicode symbol &amp; filename",
+            "body": "Please find attached the financial summary.",
+            "securityMode": "pq",
+            "attachments": [{
+                "name": "Invoice_₹_Q1_2026.pdf",
+                "size": len(sample_payload),
+                "type": "application/pdf",
+                "data": b64_data,
+            }],
+        })
+        assert res["success"] is True
+        assert len(dispatched) == 1
+        s, r, wire_msg = dispatched[0]
+        assert s == "alice@qumail.sec"
+    
+        # Verify receiver decapsulation of 3.5 MB hybrid attachment:
+        from transport.imap_receiver import InboxMessage
+        mock_item = InboxMessage(
+            uid="9999",
+            sender="alice@qumail.sec",
+            subject=wire_msg["Subject"],
+            date="2026-11-16 02:00:00",
+            message=wire_msg,
+            starred=False,
+            seen=True,
+            folder="inbox",
+        )
+        monkeypatch.setattr(api, "_has_credentials", lambda: True)
+        monkeypatch.setattr("transport.imap_receiver.fetch_inbox", lambda *args, **kwargs: [mock_item])
+        monkeypatch.setattr("transport.imap_receiver.fetch_spam", lambda *args, **kwargs: [])
+        monkeypatch.setattr("transport.imap_receiver.fetch_starred", lambda *args, **kwargs: [])
+    
+        rx_msgs = api.fetchInbox()
+        rx_msg = next((m for m in rx_msgs if m["id"] == "imap-9999"), None)
+&gt;       assert rx_msg is not None
+E       assert None is not None
+
+C:\Users\USER\Desktop\Aavishkar-26\QuMail\.pytest_cache\base-f438a3\tests\test_react_desktop_bridge.py:799: AssertionError</failure></testcase><testcase classname="tests.test_react_desktop_bridge" name="test_attachment_binary_save_desktop_bridge" time="0.048" /><testcase classname="tests.test_react_desktop_bridge" name="test_offline_and_oauth_expired_connection_status_handling" time="2.095"><failure message="AssertionError: assert 'ONLINE' == 'OFFLINE'&#10;  &#10;  - OFFLINE&#10;  ?  ^^&#10;  + ONLINE&#10;  ?  ^">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000002173F021B80&gt;
+
+    def test_offline_and_oauth_expired_connection_status_handling(monkeypatch):
+        """Verify network errors set connectionStatus='OFFLINE' and expired auth sets 'OAUTH_EXPIRED'."""
+        from launch_react_desktop import QuMailJsApi
+        import socket
+    
+        api = QuMailJsApi()
+        api.loginAccount("alice@example.com", "Alice")
+        assert api.connection_status == "ONLINE"
+        assert api.getAccount()["connectionStatus"] == "ONLINE"
+    
+        # 1. Simulate socket.gaierror (DNS/offline network disconnect)
+        def mock_fetch_offline(*args, **kwargs):
+            raise socket.gaierror(11001, "getaddrinfo failed")
+    
+        monkeypatch.setattr("transport.imap_receiver.fetch_inbox", mock_fetch_offline)
+    
+        # Calling fetchInbox catches network error and returns cached messages with OFFLINE status
+        msgs = api.fetchInbox()
+        assert isinstance(msgs, list)
+&gt;       assert api.connection_status == "OFFLINE"
+E       AssertionError: assert 'ONLINE' == 'OFFLINE'
+E         
+E         - OFFLINE
+E         ?  ^^
+E         + ONLINE
+E         ?  ^
+
+C:\Users\USER\Desktop\Aavishkar-26\QuMail\.pytest_cache\base-f438a3\tests\test_react_desktop_bridge.py:921: AssertionError</failure></testcase><testcase classname="tests.test_react_desktop_bridge" name="test_conversation_thread_continuity_and_headers" time="2.705" /><testcase classname="tests.test_react_desktop_bridge" name="test_multi_account_vault_unlock_and_decapsulation_mapping" time="2.456" /><testcase classname="tests.test_react_desktop_bridge" name="test_sent_folder_cross_account_isolation" time="1.628" /><testcase classname="tests.test_react_desktop_bridge" name="test_background_prefetch_while_locked_and_instant_unlock_decapsulation" time="2.920" /><testcase classname="tests.test_react_desktop_bridge" name="test_bridge_offline_translation_lock_enforcement" time="0.022" /><testcase classname="tests.test_react_desktop_bridge" name="test_bridge_offline_translation_roundtrip_with_cache" time="0.040" /><testcase classname="tests.test_react_desktop_bridge" name="test_bridge_unload_translation_model" time="0.049" /><testcase classname="tests.test_react_desktop_bridge" name="test_bridge_standard_email_translation_support" time="0.022" /><testcase classname="tests.test_react_desktop_bridge" name="test_account_avatar_isolation_and_switching" time="1.912" /><testcase classname="tests.test_react_desktop_bridge" name="test_fetch_standard_email_body_on_demand" time="0.037" /><testcase classname="tests.test_react_desktop_bridge" name="test_parse_rfc2047_sender_decoding" time="0.006" /><testcase classname="tests.test_react_desktop_bridge" name="test_clean_html_to_text_strips_css_and_preserves_void_tags" time="0.005" /><testcase classname="tests.test_react_desktop_bridge" name="test_extract_email_body_and_subject_multipart_fallback" time="0.006" /><testcase classname="tests.test_react_desktop_bridge" name="test_bridge_get_cached_translation_and_non_blocking_status" time="0.022" /><testcase classname="tests.test_react_desktop_bridge" name="test_spam_folder_sync_and_mark_spam" time="0.038"><failure message="StopIteration">tmp_path = WindowsPath('C:/Users/USER/Desktop/Aavishkar-26/QuMail/.pytest_cache/base-f438a3/isolated-tmp/test_spam_folder_sync_and_mark0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000002173EFF14C0&gt;
+
+    def test_spam_folder_sync_and_mark_spam(tmp_path, monkeypatch):
+        """Verify that spam messages are fetched from Spam folder, standard spam is shielded and cannot
+        be un-spammed, while QuMail OTP/PQ/WebLink spam messages can be read and reported as not spam."""
+        from email.message import EmailMessage
+        from transport.imap_receiver import InboxMessage
+    
+        vault_file = tmp_path / "vault_spam.sqlite"
+        api = QuMailJsApi(account_email="alice@qumail.sec", vault_path=vault_file)
+        api.session_state = "MAILBOX_READY"
+    
+        # 1. Standard spam email (e.g. phishing / junk)
+        raw_std_spam = EmailMessage()
+        raw_std_spam["From"] = "phish@spam.com"
+        raw_std_spam["Subject"] = "Claim Your Prize Today"
+        raw_std_spam.set_content("Click here to claim.")
+    
+        std_spam_item = InboxMessage(
+            uid="5001",
+            subject="Claim Your Prize Today",
+            sender="phish@spam.com",
+            date="2026-11-16",
+            message=raw_std_spam,
+            starred=False,
+            seen=False,
+            folder="spam",
+        )
+    
+        # 2. QuMail OTP verification email that arrived in spam
+        raw_otp_spam = EmailMessage()
+        raw_otp_spam["From"] = "QuMail Security &lt;noreply@qumail.invalid&gt;"
+        raw_otp_spam["Subject"] = "Your QuMail Verification Code"
+        raw_otp_spam.set_content("Your QuMail 6-digit access code is 849201.")
+    
+        otp_spam_item = InboxMessage(
+            uid="5002",
+            subject="Your QuMail Verification Code",
+            sender="QuMail Security &lt;noreply@qumail.invalid&gt;",
+            date="2026-11-16",
+            message=raw_otp_spam,
+            starred=False,
+            seen=False,
+            folder="spam",
+        )
+    
+        monkeypatch.setattr("transport.imap_receiver.fetch_inbox", lambda email, max_count=50: [])
+        monkeypatch.setattr("transport.imap_receiver.fetch_spam", lambda email, max_count=30: [std_spam_item, otp_spam_item])
+    
+        moved_calls = []
+        monkeypatch.setattr("transport.imap_receiver.move_message", lambda acct, uid, from_folder, to_folder: moved_calls.append((uid, from_folder, to_folder)) or True)
+    
+        msgs = api.fetchInbox()
+&gt;       std_msg = next(m for m in msgs if m["id"] == "imap-5001")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       StopIteration
+
+C:\Users\USER\Desktop\Aavishkar-26\QuMail\.pytest_cache\base-f438a3\tests\test_react_desktop_bridge.py:1572: StopIteration</failure></testcase><testcase classname="tests.test_react_desktop_bridge" name="test_starred_mail_sync_from_server_flags_and_folder" time="0.041"><failure message="StopIteration">tmp_path = WindowsPath('C:/Users/USER/Desktop/Aavishkar-26/QuMail/.pytest_cache/base-f438a3/isolated-tmp/test_starred_mail_sync_from_se0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000002173F021EB0&gt;
+
+    def test_starred_mail_sync_from_server_flags_and_folder(tmp_path, monkeypatch):
+        """Verify that messages starred on the mail server (e.g. Gmail Starred folder or FLAGGED)
+        have starred=True in QuMail and appear in Starred view."""
+        from email.message import EmailMessage
+        from transport.imap_receiver import InboxMessage
+    
+        vault_file = tmp_path / "vault_starred.sqlite"
+        api = QuMailJsApi(account_email="alice@qumail.sec", vault_path=vault_file)
+        api.session_state = "MAILBOX_READY"
+    
+        raw_archived_starred = EmailMessage()
+        raw_archived_starred["From"] = "vip@client.com"
+        raw_archived_starred["Subject"] = "Important Contract"
+        raw_archived_starred.set_content("Please review.")
+    
+        starred_item = InboxMessage(
+            uid="7001",
+            subject="Important Contract",
+            sender="vip@client.com",
+            date="2026-11-15",
+            message=raw_archived_starred,
+            starred=True,
+            seen=True,
+            folder="inbox",
+        )
+    
+        monkeypatch.setattr("transport.imap_receiver.fetch_inbox", lambda email, max_count=50: [])
+        monkeypatch.setattr("transport.imap_receiver.fetch_spam", lambda email, max_count=30: [])
+        monkeypatch.setattr("transport.imap_receiver.fetch_starred", lambda email, max_count=30: [starred_item])
+    
+        msgs = api.fetchInbox()
+&gt;       contract_msg = next(m for m in msgs if m["id"] == "imap-7001")
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       StopIteration
+
+C:\Users\USER\Desktop\Aavishkar-26\QuMail\.pytest_cache\base-f438a3\tests\test_react_desktop_bridge.py:1628: StopIteration</failure></testcase><testcase classname="tests.test_rfc9980_compliance" name="test_rfc9980_appendix_a3_public_key_inspection" time="0.060" /><testcase classname="tests.test_rfc9980_compliance" name="test_rfc9980_appendix_a3_message_decryption_sequoia" time="0.052" /><testcase classname="tests.test_rfc9980_compliance" name="test_rfc9980_appendix_a3_message_decryption_rpgp" time="0.048" /><testcase classname="tests.test_rfc9980_compliance" name="test_rfc9980_dual_engine_cross_seal_and_open" time="0.142" /><testcase classname="tests.test_rfc9980_compliance" name="test_fresh_generated_pqc_keypair_roundtrip" time="0.212" /><testcase classname="tests.test_session_generation" name="test_stale_inbox_result_cannot_overwrite_new_active_account" time="0.022"><failure message="AssertionError: assert 'alpha@gmail.com' == 'bravo@gmail.com'&#10;  &#10;  - bravo@gmail.com&#10;  + alpha@gmail.com">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000002173F2486B0&gt;
+
+    def test_stale_inbox_result_cannot_overwrite_new_active_account(monkeypatch):
+        QuMailJsApi = _bridge_class(monkeypatch)
+        api = object.__new__(QuMailJsApi)
+        api._session_lock = threading.RLock()
+        api._session_generation = 4
+        api.account_email = "alpha@gmail.com"
+        api.vault_state = "UNLOCKED"
+        api.session_state = "MAILBOX_READY"
+        api._staged_lock = threading.Lock()
+        api._staged_raw_inbox = []
+        api._inbox_lock = threading.RLock()
+        api.messages = [{"id": "bravo-cache"}]
+        api.connection_status = "ONLINE"
+        api.last_sync_error = None
+    
+        def delayed_fetch(_email, max_count):
+            api._advance_session_generation()
+            api.account_email = "bravo@gmail.com"
+            return [object()]
+    
+        monkeypatch.setattr("transport.imap_receiver.fetch_inbox", delayed_fetch)
+        api._process_inbox_items = lambda _items: (_ for _ in ()).throw(AssertionError("stale results must not be processed"))
+    
+        assert api.fetchInbox() == [{"id": "bravo-cache"}]
+&gt;       assert api.account_email == "bravo@gmail.com"
+E       AssertionError: assert 'alpha@gmail.com' == 'bravo@gmail.com'
+E         
+E         - bravo@gmail.com
+E         + alpha@gmail.com
+
+C:\Users\USER\Desktop\Aavishkar-26\QuMail\.pytest_cache\base-f438a3\tests\test_session_generation.py:40: AssertionError</failure></testcase><testcase classname="tests.test_session_generation" name="test_verified_google_binding_claims_legacy_row_without_regenerating_keys" time="1.611" /><testcase classname="tests.test_startup" name="test_default_startup_routes_to_react_desktop" time="0.023" /><testcase classname="tests.test_startup" name="test_dev_mode_flag_passes_to_launcher" time="0.008" /><testcase classname="tests.test_startup" name="test_custom_vault_flag_passes_to_launcher" time="0.006" /><testcase classname="tests.test_startup" name="test_check_provider_flag_exits_zero" time="0.006" /><testcase classname="tests.test_startup" name="test_missing_provider_fails_safely" time="0.006" /><testcase classname="tests.test_vault_identity_binding" name="test_binding_verified_subject_preserves_existing_key_material" time="0.169" /><testcase classname="tests.test_vault_identity_binding" name="test_binding_rejects_subject_already_owned_by_another_row" time="0.229" /></testsuite></testsuites>

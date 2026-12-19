@@ -1,0 +1,1905 @@
+Project or lockfile	Dependency	Version	Declared license
+QuMail/cloud_directory	@cloudflare/kv-asset-handler	0.3.4	MIT OR Apache-2.0
+QuMail/cloud_directory	@cloudflare/unenv-preset	2.0.2	MIT OR Apache-2.0
+QuMail/cloud_directory	@cloudflare/workerd-darwin-64	1.20250718.0	Apache-2.0
+QuMail/cloud_directory	@cloudflare/workerd-darwin-arm64	1.20250718.0	Apache-2.0
+QuMail/cloud_directory	@cloudflare/workerd-linux-64	1.20250718.0	Apache-2.0
+QuMail/cloud_directory	@cloudflare/workerd-linux-arm64	1.20250718.0	Apache-2.0
+QuMail/cloud_directory	@cloudflare/workerd-windows-64	1.20250718.0	Apache-2.0
+QuMail/cloud_directory	@cloudflare/workers-types	4.20260702.1	MIT OR Apache-2.0
+QuMail/cloud_directory	@cspotcode/source-map-support	0.8.1	MIT
+QuMail/cloud_directory	@emnapi/runtime	1.11.3	MIT
+QuMail/cloud_directory	@esbuild-plugins/node-globals-polyfill	0.2.3	ISC
+QuMail/cloud_directory	@esbuild-plugins/node-modules-polyfill	0.2.2	ISC
+QuMail/cloud_directory	@esbuild/android-arm	0.17.19	MIT
+QuMail/cloud_directory	@esbuild/android-arm64	0.17.19	MIT
+QuMail/cloud_directory	@esbuild/android-x64	0.17.19	MIT
+QuMail/cloud_directory	@esbuild/darwin-arm64	0.17.19	MIT
+QuMail/cloud_directory	@esbuild/darwin-x64	0.17.19	MIT
+QuMail/cloud_directory	@esbuild/freebsd-arm64	0.17.19	MIT
+QuMail/cloud_directory	@esbuild/freebsd-x64	0.17.19	MIT
+QuMail/cloud_directory	@esbuild/linux-arm	0.17.19	MIT
+QuMail/cloud_directory	@esbuild/linux-arm64	0.17.19	MIT
+QuMail/cloud_directory	@esbuild/linux-ia32	0.17.19	MIT
+QuMail/cloud_directory	@esbuild/linux-loong64	0.17.19	MIT
+QuMail/cloud_directory	@esbuild/linux-mips64el	0.17.19	MIT
+QuMail/cloud_directory	@esbuild/linux-ppc64	0.17.19	MIT
+QuMail/cloud_directory	@esbuild/linux-riscv64	0.17.19	MIT
+QuMail/cloud_directory	@esbuild/linux-s390x	0.17.19	MIT
+QuMail/cloud_directory	@esbuild/linux-x64	0.17.19	MIT
+QuMail/cloud_directory	@esbuild/netbsd-x64	0.17.19	MIT
+QuMail/cloud_directory	@esbuild/openbsd-x64	0.17.19	MIT
+QuMail/cloud_directory	@esbuild/sunos-x64	0.17.19	MIT
+QuMail/cloud_directory	@esbuild/win32-arm64	0.17.19	MIT
+QuMail/cloud_directory	@esbuild/win32-ia32	0.17.19	MIT
+QuMail/cloud_directory	@esbuild/win32-x64	0.17.19	MIT
+QuMail/cloud_directory	@fastify/busboy	2.1.1	MIT
+QuMail/cloud_directory	@img/sharp-darwin-arm64	0.33.5	Apache-2.0
+QuMail/cloud_directory	@img/sharp-darwin-x64	0.33.5	Apache-2.0
+QuMail/cloud_directory	@img/sharp-libvips-darwin-arm64	1.0.4	LGPL-3.0-or-later
+QuMail/cloud_directory	@img/sharp-libvips-darwin-x64	1.0.4	LGPL-3.0-or-later
+QuMail/cloud_directory	@img/sharp-libvips-linux-arm	1.0.5	LGPL-3.0-or-later
+QuMail/cloud_directory	@img/sharp-libvips-linux-arm64	1.0.4	LGPL-3.0-or-later
+QuMail/cloud_directory	@img/sharp-libvips-linux-s390x	1.0.4	LGPL-3.0-or-later
+QuMail/cloud_directory	@img/sharp-libvips-linux-x64	1.0.4	LGPL-3.0-or-later
+QuMail/cloud_directory	@img/sharp-libvips-linuxmusl-arm64	1.0.4	LGPL-3.0-or-later
+QuMail/cloud_directory	@img/sharp-libvips-linuxmusl-x64	1.0.4	LGPL-3.0-or-later
+QuMail/cloud_directory	@img/sharp-linux-arm	0.33.5	Apache-2.0
+QuMail/cloud_directory	@img/sharp-linux-arm64	0.33.5	Apache-2.0
+QuMail/cloud_directory	@img/sharp-linux-s390x	0.33.5	Apache-2.0
+QuMail/cloud_directory	@img/sharp-linux-x64	0.33.5	Apache-2.0
+QuMail/cloud_directory	@img/sharp-linuxmusl-arm64	0.33.5	Apache-2.0
+QuMail/cloud_directory	@img/sharp-linuxmusl-x64	0.33.5	Apache-2.0
+QuMail/cloud_directory	@img/sharp-wasm32	0.33.5	Apache-2.0 AND LGPL-3.0-or-later AND MIT
+QuMail/cloud_directory	@img/sharp-win32-ia32	0.33.5	Apache-2.0 AND LGPL-3.0-or-later
+QuMail/cloud_directory	@img/sharp-win32-x64	0.33.5	Apache-2.0 AND LGPL-3.0-or-later
+QuMail/cloud_directory	@jridgewell/resolve-uri	3.1.2	MIT
+QuMail/cloud_directory	@jridgewell/sourcemap-codec	1.6.0	MIT
+QuMail/cloud_directory	@jridgewell/trace-mapping	0.3.9	MIT
+QuMail/cloud_directory	@noble/hashes	1.6.0	MIT
+QuMail/cloud_directory	@noble/post-quantum	0.2.1	MIT
+QuMail/cloud_directory	acorn	8.14.0	MIT
+QuMail/cloud_directory	acorn-walk	8.3.2	MIT
+QuMail/cloud_directory	as-table	1.0.55	MIT
+QuMail/cloud_directory	blake3-wasm	2.1.5	MIT
+QuMail/cloud_directory	color	4.2.3	MIT
+QuMail/cloud_directory	color-convert	2.0.1	MIT
+QuMail/cloud_directory	color-name	1.1.4	MIT
+QuMail/cloud_directory	color-string	1.9.1	MIT
+QuMail/cloud_directory	cookie	0.7.2	MIT
+QuMail/cloud_directory	data-uri-to-buffer	2.0.2	MIT
+QuMail/cloud_directory	defu	6.1.7	MIT
+QuMail/cloud_directory	detect-libc	2.1.2	Apache-2.0
+QuMail/cloud_directory	esbuild	0.17.19	MIT
+QuMail/cloud_directory	escape-string-regexp	4.0.0	MIT
+QuMail/cloud_directory	estree-walker	0.6.1	MIT
+QuMail/cloud_directory	exit-hook	2.2.1	MIT
+QuMail/cloud_directory	exsolve	1.2.0	MIT
+QuMail/cloud_directory	fsevents	2.3.3	MIT
+QuMail/cloud_directory	get-source	2.0.12	Unlicense
+QuMail/cloud_directory	glob-to-regexp	0.4.1	BSD-2-Clause
+QuMail/cloud_directory	is-arrayish	0.3.4	MIT
+QuMail/cloud_directory	jose	5.10.0	MIT
+QuMail/cloud_directory	magic-string	0.25.9	MIT
+QuMail/cloud_directory	mime	3.0.0	MIT
+QuMail/cloud_directory	miniflare	3.20250718.3	MIT
+QuMail/cloud_directory	mustache	4.2.0	MIT
+QuMail/cloud_directory	ohash	2.0.12	MIT
+QuMail/cloud_directory	path-to-regexp	6.3.0	MIT
+QuMail/cloud_directory	pathe	2.0.3	MIT
+QuMail/cloud_directory	printable-characters	1.0.42	Unlicense
+QuMail/cloud_directory	rollup-plugin-inject	3.0.2	MIT
+QuMail/cloud_directory	rollup-plugin-node-polyfills	0.2.1	MIT
+QuMail/cloud_directory	rollup-pluginutils	2.8.2	MIT
+QuMail/cloud_directory	semver	7.8.6	ISC
+QuMail/cloud_directory	sharp	0.33.5	Apache-2.0
+QuMail/cloud_directory	simple-swizzle	0.2.4	MIT
+QuMail/cloud_directory	source-map	0.6.1	BSD-3-Clause
+QuMail/cloud_directory	sourcemap-codec	1.4.8	MIT
+QuMail/cloud_directory	stacktracey	2.2.0	Unlicense
+QuMail/cloud_directory	stoppable	1.1.0	MIT
+QuMail/cloud_directory	tslib	2.9.1	0BSD
+QuMail/cloud_directory	typescript	5.9.3	Apache-2.0
+QuMail/cloud_directory	ufo	1.6.4	MIT
+QuMail/cloud_directory	undici	5.29.0	MIT
+QuMail/cloud_directory	unenv	2.0.0-rc.14	MIT
+QuMail/cloud_directory	workerd	1.20250718.0	Apache-2.0
+QuMail/cloud_directory	wrangler	3.114.17	MIT OR Apache-2.0
+QuMail/cloud_directory	ws	8.18.0	MIT
+QuMail/cloud_directory	youch	3.3.4	MIT
+QuMail/cloud_directory	zod	3.22.3	MIT
+QuMail/frontend	@alloc/quick-lru	5.3.0	MIT
+QuMail/frontend	@babel/code-frame	7.29.7	MIT
+QuMail/frontend	@babel/compat-data	7.29.7	MIT
+QuMail/frontend	@babel/core	7.29.13	MIT
+QuMail/frontend	@babel/generator	7.29.13	MIT
+QuMail/frontend	@babel/helper-compilation-targets	7.29.13	MIT
+QuMail/frontend	@babel/helper-globals	7.29.7	MIT
+QuMail/frontend	@babel/helper-module-imports	7.29.7	MIT
+QuMail/frontend	@babel/helper-module-transforms	7.29.13	MIT
+QuMail/frontend	@babel/helper-plugin-utils	7.29.7	MIT
+QuMail/frontend	@babel/helper-string-parser	7.29.13	MIT
+QuMail/frontend	@babel/helper-validator-identifier	7.29.7	MIT
+QuMail/frontend	@babel/helper-validator-option	7.29.7	MIT
+QuMail/frontend	@babel/helpers	7.29.13	MIT
+QuMail/frontend	@babel/parser	7.29.13	MIT
+QuMail/frontend	@babel/plugin-transform-react-jsx-self	7.29.7	MIT
+QuMail/frontend	@babel/plugin-transform-react-jsx-source	7.29.7	MIT
+QuMail/frontend	@babel/template	7.29.7	MIT
+QuMail/frontend	@babel/traverse	7.29.13	MIT
+QuMail/frontend	@babel/types	7.29.11	MIT
+QuMail/frontend	@esbuild/aix-ppc64	0.25.12	MIT
+QuMail/frontend	@esbuild/android-arm	0.25.12	MIT
+QuMail/frontend	@esbuild/android-arm64	0.25.12	MIT
+QuMail/frontend	@esbuild/android-x64	0.25.12	MIT
+QuMail/frontend	@esbuild/darwin-arm64	0.25.12	MIT
+QuMail/frontend	@esbuild/darwin-x64	0.25.12	MIT
+QuMail/frontend	@esbuild/freebsd-arm64	0.25.12	MIT
+QuMail/frontend	@esbuild/freebsd-x64	0.25.12	MIT
+QuMail/frontend	@esbuild/linux-arm	0.25.12	MIT
+QuMail/frontend	@esbuild/linux-arm64	0.25.12	MIT
+QuMail/frontend	@esbuild/linux-ia32	0.25.12	MIT
+QuMail/frontend	@esbuild/linux-loong64	0.25.12	MIT
+QuMail/frontend	@esbuild/linux-mips64el	0.25.12	MIT
+QuMail/frontend	@esbuild/linux-ppc64	0.25.12	MIT
+QuMail/frontend	@esbuild/linux-riscv64	0.25.12	MIT
+QuMail/frontend	@esbuild/linux-s390x	0.25.12	MIT
+QuMail/frontend	@esbuild/linux-x64	0.25.12	MIT
+QuMail/frontend	@esbuild/netbsd-arm64	0.25.12	MIT
+QuMail/frontend	@esbuild/netbsd-x64	0.25.12	MIT
+QuMail/frontend	@esbuild/openbsd-arm64	0.25.12	MIT
+QuMail/frontend	@esbuild/openbsd-x64	0.25.12	MIT
+QuMail/frontend	@esbuild/openharmony-arm64	0.25.12	MIT
+QuMail/frontend	@esbuild/sunos-x64	0.25.12	MIT
+QuMail/frontend	@esbuild/win32-arm64	0.25.12	MIT
+QuMail/frontend	@esbuild/win32-ia32	0.25.12	MIT
+QuMail/frontend	@esbuild/win32-x64	0.25.12	MIT
+QuMail/frontend	@jridgewell/gen-mapping	0.3.13	MIT
+QuMail/frontend	@jridgewell/remapping	2.3.5	MIT
+QuMail/frontend	@jridgewell/resolve-uri	3.1.2	MIT
+QuMail/frontend	@jridgewell/sourcemap-codec	1.6.0	MIT
+QuMail/frontend	@jridgewell/trace-mapping	0.3.31	MIT
+QuMail/frontend	@nodelib/fs.scandir	2.1.5	MIT
+QuMail/frontend	@nodelib/fs.stat	2.0.5	MIT
+QuMail/frontend	@nodelib/fs.walk	1.2.8	MIT
+QuMail/frontend	@rolldown/pluginutils	1.0.0-beta.27	MIT
+QuMail/frontend	@rollup/rollup-android-arm-eabi	4.68.2	MIT
+QuMail/frontend	@rollup/rollup-android-arm64	4.68.2	MIT
+QuMail/frontend	@rollup/rollup-android-x64	4.68.2	MIT
+QuMail/frontend	@rollup/rollup-darwin-arm64	4.68.2	MIT
+QuMail/frontend	@rollup/rollup-darwin-x64	4.68.2	MIT
+QuMail/frontend	@rollup/rollup-freebsd-arm64	4.68.2	MIT
+QuMail/frontend	@rollup/rollup-freebsd-x64	4.68.2	MIT
+QuMail/frontend	@rollup/rollup-linux-arm-gnueabihf	4.68.2	MIT
+QuMail/frontend	@rollup/rollup-linux-arm-musleabihf	4.68.2	MIT
+QuMail/frontend	@rollup/rollup-linux-arm64-gnu	4.68.2	MIT
+QuMail/frontend	@rollup/rollup-linux-arm64-musl	4.68.2	MIT
+QuMail/frontend	@rollup/rollup-linux-loong64-gnu	4.68.2	MIT
+QuMail/frontend	@rollup/rollup-linux-loong64-musl	4.68.2	MIT
+QuMail/frontend	@rollup/rollup-linux-ppc64-gnu	4.68.2	MIT
+QuMail/frontend	@rollup/rollup-linux-ppc64-musl	4.68.2	MIT
+QuMail/frontend	@rollup/rollup-linux-riscv64-gnu	4.68.2	MIT
+QuMail/frontend	@rollup/rollup-linux-riscv64-musl	4.68.2	MIT
+QuMail/frontend	@rollup/rollup-linux-s390x-gnu	4.68.2	MIT
+QuMail/frontend	@rollup/rollup-linux-x64-gnu	4.68.2	MIT
+QuMail/frontend	@rollup/rollup-linux-x64-musl	4.68.2	MIT
+QuMail/frontend	@rollup/rollup-openbsd-x64	4.68.2	MIT
+QuMail/frontend	@rollup/rollup-openharmony-arm64	4.68.2	MIT
+QuMail/frontend	@rollup/rollup-win32-arm64-msvc	4.68.2	MIT
+QuMail/frontend	@rollup/rollup-win32-ia32-msvc	4.68.2	MIT
+QuMail/frontend	@rollup/rollup-win32-x64-gnu	4.68.2	MIT
+QuMail/frontend	@rollup/rollup-win32-x64-msvc	4.68.2	MIT
+QuMail/frontend	@types/babel__core	7.20.5	MIT
+QuMail/frontend	@types/babel__generator	7.27.0	MIT
+QuMail/frontend	@types/babel__template	7.4.4	MIT
+QuMail/frontend	@types/babel__traverse	7.28.0	MIT
+QuMail/frontend	@types/estree	1.0.10	MIT
+QuMail/frontend	@types/node	22.20.5	MIT
+QuMail/frontend	@types/react	19.3.0	MIT
+QuMail/frontend	@types/react-dom	19.3.0	MIT
+QuMail/frontend	@vitejs/plugin-react	4.7.0	MIT
+QuMail/frontend	any-promise	1.3.0	MIT
+QuMail/frontend	anymatch	3.1.3	ISC
+QuMail/frontend	arg	5.0.2	MIT
+QuMail/frontend	autoprefixer	10.6.2	MIT
+QuMail/frontend	baseline-browser-mapping	2.11.35	Apache-2.0
+QuMail/frontend	binary-extensions	2.3.0	MIT
+QuMail/frontend	braces	3.0.3	MIT
+QuMail/frontend	browserslist	4.29.5	MIT
+QuMail/frontend	camelcase-css	2.0.1	MIT
+QuMail/frontend	caniuse-lite	1.0.30001823	CC-BY-4.0
+QuMail/frontend	chokidar	3.6.0	MIT
+QuMail/frontend	clsx	2.1.1	MIT
+QuMail/frontend	commander	4.1.1	MIT
+QuMail/frontend	convert-source-map	2.0.0	MIT
+QuMail/frontend	csstype	3.2.3	MIT
+QuMail/frontend	debug	4.4.3	MIT
+QuMail/frontend	didyoumean	1.2.2	Apache-2.0
+QuMail/frontend	dlv	1.1.3	MIT
+QuMail/frontend	electron-to-chromium	1.5.479	ISC
+QuMail/frontend	es-errors	1.3.0	MIT
+QuMail/frontend	esbuild	0.25.12	MIT
+QuMail/frontend	escalade	3.2.0	MIT
+QuMail/frontend	fast-glob	3.3.3	MIT
+QuMail/frontend	fastq	1.20.3	ISC
+QuMail/frontend	fdir	6.5.0	MIT
+QuMail/frontend	fdir	6.5.0	MIT
+QuMail/frontend	fill-range	7.1.1	MIT
+QuMail/frontend	fraction.js	5.3.4	MIT
+QuMail/frontend	framer-motion	12.43.0	MIT
+QuMail/frontend	fsevents	2.3.3	MIT
+QuMail/frontend	function-bind	1.1.2	MIT
+QuMail/frontend	gensync	1.0.0-beta.2	MIT
+QuMail/frontend	glob-parent	5.1.2	ISC
+QuMail/frontend	glob-parent	5.1.2	ISC
+QuMail/frontend	glob-parent	6.0.2	ISC
+QuMail/frontend	hasown	2.0.4	MIT
+QuMail/frontend	is-binary-path	2.1.0	MIT
+QuMail/frontend	is-core-module	2.18.0	MIT
+QuMail/frontend	is-extglob	2.1.1	MIT
+QuMail/frontend	is-glob	4.0.3	MIT
+QuMail/frontend	is-number	7.0.0	MIT
+QuMail/frontend	jiti	1.21.7	MIT
+QuMail/frontend	js-tokens	4.0.0	MIT
+QuMail/frontend	jsesc	3.1.0	MIT
+QuMail/frontend	json5	2.2.3	MIT
+QuMail/frontend	lilconfig	3.1.5	MIT
+QuMail/frontend	lines-and-columns	1.2.4	MIT
+QuMail/frontend	lru-cache	5.1.1	ISC
+QuMail/frontend	lucide-react	0.475.0	ISC
+QuMail/frontend	merge2	1.4.1	MIT
+QuMail/frontend	micromatch	4.0.8	MIT
+QuMail/frontend	motion-dom	12.43.0	MIT
+QuMail/frontend	motion-utils	12.39.0	MIT
+QuMail/frontend	ms	2.1.3	MIT
+QuMail/frontend	mz	2.7.0	MIT
+QuMail/frontend	nanoid	3.3.20	MIT
+QuMail/frontend	node-releases	2.0.63	MIT
+QuMail/frontend	normalize-path	3.0.0	MIT
+QuMail/frontend	object-assign	4.1.1	MIT
+QuMail/frontend	object-hash	3.0.0	MIT
+QuMail/frontend	path-parse	1.0.7	MIT
+QuMail/frontend	picocolors	1.1.1	ISC
+QuMail/frontend	picomatch	2.3.2	MIT
+QuMail/frontend	picomatch	4.0.7	MIT
+QuMail/frontend	picomatch	4.0.7	MIT
+QuMail/frontend	pirates	4.0.7	MIT
+QuMail/frontend	postcss	8.5.32	MIT
+QuMail/frontend	postcss-import	15.1.0	MIT
+QuMail/frontend	postcss-js	4.1.0	MIT
+QuMail/frontend	postcss-load-config	6.0.1	MIT
+QuMail/frontend	postcss-nested	6.2.0	MIT
+QuMail/frontend	postcss-selector-parser	6.1.6	MIT
+QuMail/frontend	postcss-value-parser	4.2.0	MIT
+QuMail/frontend	queue-microtask	1.2.3	MIT
+QuMail/frontend	react	19.3.1	MIT
+QuMail/frontend	react-dom	19.3.1	MIT
+QuMail/frontend	react-refresh	0.17.0	MIT
+QuMail/frontend	react-useanimations	3.1.1	MIT
+QuMail/frontend	read-cache	1.0.2	MIT
+QuMail/frontend	readdirp	3.6.0	MIT
+QuMail/frontend	resolve	1.22.14	MIT
+QuMail/frontend	reusify	1.1.0	MIT
+QuMail/frontend	rollup	4.68.2	MIT
+QuMail/frontend	run-parallel	1.2.0	MIT
+QuMail/frontend	scheduler	0.28.0	MIT
+QuMail/frontend	semver	6.3.2	ISC
+QuMail/frontend	source-map-js	1.2.2	BSD-3-Clause
+QuMail/frontend	sucrase	3.35.1	MIT
+QuMail/frontend	supports-preserve-symlinks-flag	1.0.0	MIT
+QuMail/frontend	tailwind-merge	3.7.0	MIT
+QuMail/frontend	tailwindcss	3.4.19	MIT
+QuMail/frontend	thenify	3.3.1	MIT
+QuMail/frontend	thenify-all	1.6.0	MIT
+QuMail/frontend	tinyglobby	0.2.17	MIT
+QuMail/frontend	to-regex-range	5.0.1	MIT
+QuMail/frontend	ts-interface-checker	0.1.13	Apache-2.0
+QuMail/frontend	tslib	2.9.1	0BSD
+QuMail/frontend	typescript	5.9.3	Apache-2.0
+QuMail/frontend	undici-types	6.21.0	MIT
+QuMail/frontend	update-browserslist-db	1.3.4	MIT
+QuMail/frontend	util-deprecate	1.0.2	MIT
+QuMail/frontend	vite	6.4.6	MIT
+QuMail/frontend	yallist	3.1.1	ISC
+QuMail/native/crypto_provider/Cargo.lock	aho-corasick	1.1.5	Unlicense OR MIT
+QuMail/native/crypto_provider/Cargo.lock	android_system_properties	0.1.6	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	annotate-snippets	0.11.5	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	anstyle	1.0.14	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	anyhow	1.0.103	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	argon2	0.5.3	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	ascii-canvas	4.0.0	Apache-2.0/MIT
+QuMail/native/crypto_provider/Cargo.lock	autocfg	1.5.1	Apache-2.0 OR MIT
+QuMail/native/crypto_provider/Cargo.lock	base16ct	1.0.0	Apache-2.0 OR MIT
+QuMail/native/crypto_provider/Cargo.lock	base64	0.22.1	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	base64ct	1.8.3	Apache-2.0 OR MIT
+QuMail/native/crypto_provider/Cargo.lock	bindgen	0.72.1	BSD-3-Clause
+QuMail/native/crypto_provider/Cargo.lock	bit-set	0.9.1	Apache-2.0 OR MIT
+QuMail/native/crypto_provider/Cargo.lock	bit-vec	0.9.1	Apache-2.0 OR MIT
+QuMail/native/crypto_provider/Cargo.lock	bitflags	2.13.2	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	blake2	0.10.6	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	block-buffer	0.10.4	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	block-buffer	0.12.1	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	buffered-reader	1.4.1	LGPL-2.0-or-later
+QuMail/native/crypto_provider/Cargo.lock	bumpalo	3.20.3	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	cc	1.6.0	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	cexpr	0.6.0	Apache-2.0/MIT
+QuMail/native/crypto_provider/Cargo.lock	cfg-if	1.0.5	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	charset	0.1.5	Apache-2.0 OR MIT
+QuMail/native/crypto_provider/Cargo.lock	chrono	0.4.45	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	clang-sys	1.9.1	Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	cmov	0.5.4	Apache-2.0 OR MIT
+QuMail/native/crypto_provider/Cargo.lock	const-oid	0.10.3	Apache-2.0 OR MIT
+QuMail/native/crypto_provider/Cargo.lock	core-foundation-sys	0.8.7	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	core_detect	1.0.0	MIT/Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	cpubits	0.1.1	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	cpufeatures	0.2.17	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	cpufeatures	0.3.1	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	crypto-bigint	0.7.11	Apache-2.0 OR MIT
+QuMail/native/crypto_provider/Cargo.lock	crypto-common	0.1.7	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	crypto-common	0.2.2	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	crypto-primes	0.7.2	Apache-2.0 OR MIT
+QuMail/native/crypto_provider/Cargo.lock	ctor	1.0.13	Apache-2.0 OR MIT
+QuMail/native/crypto_provider/Cargo.lock	ctutils	0.4.8	Apache-2.0 OR MIT
+QuMail/native/crypto_provider/Cargo.lock	data-encoding	2.11.1	MIT
+QuMail/native/crypto_provider/Cargo.lock	der	0.8.3	Apache-2.0 OR MIT
+QuMail/native/crypto_provider/Cargo.lock	digest	0.10.7	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	digest	0.11.3	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	displaydoc	0.2.7	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	dyn-clone	1.0.20	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	either	1.18.0	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	ena	0.14.4	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	encoding_rs	0.8.42	(Apache-2.0 OR MIT) AND BSD-3-Clause
+QuMail/native/crypto_provider/Cargo.lock	equivalent	1.0.2	Apache-2.0 OR MIT
+QuMail/native/crypto_provider/Cargo.lock	find-msvc-tools	0.1.14	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	fixedbitset	0.5.7	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	foldhash	0.1.5	Zlib
+QuMail/native/crypto_provider/Cargo.lock	futures-core	0.3.34	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	futures-task	0.3.34	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	futures-util	0.3.34	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	generic-array	0.14.7	MIT
+QuMail/native/crypto_provider/Cargo.lock	generic-array	1.4.5	MIT
+QuMail/native/crypto_provider/Cargo.lock	getrandom	0.2.17	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	getrandom	0.4.3	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	glob	0.3.4	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	hashbrown	0.15.5	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	hashbrown	0.17.1	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	hmac	0.13.0	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	hybrid-array	0.4.15	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	iana-time-zone	0.1.65	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	iana-time-zone-haiku	0.1.2	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	icu_collections	2.3.0	Unicode-3.0
+QuMail/native/crypto_provider/Cargo.lock	icu_locale_core	2.3.0	Unicode-3.0
+QuMail/native/crypto_provider/Cargo.lock	icu_normalizer	2.3.0	Unicode-3.0
+QuMail/native/crypto_provider/Cargo.lock	icu_normalizer_data	2.3.0	Unicode-3.0
+QuMail/native/crypto_provider/Cargo.lock	icu_properties	2.3.0	Unicode-3.0
+QuMail/native/crypto_provider/Cargo.lock	icu_properties_data	2.3.0	Unicode-3.0
+QuMail/native/crypto_provider/Cargo.lock	icu_provider	2.3.1	Unicode-3.0
+QuMail/native/crypto_provider/Cargo.lock	idna	1.1.0	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	idna_adapter	1.2.2	Apache-2.0 OR MIT
+QuMail/native/crypto_provider/Cargo.lock	indexmap	2.14.2	Apache-2.0 OR MIT
+QuMail/native/crypto_provider/Cargo.lock	itertools	0.13.0	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	itertools	0.14.0	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	itoa	1.0.18	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	js-sys	0.3.106	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	keccak	0.1.6	Apache-2.0 OR MIT
+QuMail/native/crypto_provider/Cargo.lock	keccak	0.2.2	Apache-2.0 OR MIT
+QuMail/native/crypto_provider/Cargo.lock	lalrpop	0.23.1	Apache-2.0 OR MIT
+QuMail/native/crypto_provider/Cargo.lock	lalrpop-util	0.23.1	Apache-2.0 OR MIT
+QuMail/native/crypto_provider/Cargo.lock	libc	0.2.190	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	libloading	0.8.9	ISC
+QuMail/native/crypto_provider/Cargo.lock	link-section	0.19.3	Apache-2.0 OR MIT
+QuMail/native/crypto_provider/Cargo.lock	linktime-proc-macro	0.2.3	Apache-2.0 OR MIT
+QuMail/native/crypto_provider/Cargo.lock	litemap	0.8.3	Unicode-3.0
+QuMail/native/crypto_provider/Cargo.lock	lock_api	0.4.14	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	log	0.4.34	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	mailparse	0.17.0	0BSD
+QuMail/native/crypto_provider/Cargo.lock	memchr	2.8.3	Unlicense OR MIT
+QuMail/native/crypto_provider/Cargo.lock	memsec	0.7.0	MIT
+QuMail/native/crypto_provider/Cargo.lock	minimal-lexical	0.2.1	MIT/Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	ml-dsa	0.1.2	Apache-2.0 OR MIT
+QuMail/native/crypto_provider/Cargo.lock	module-lattice	0.2.4	Apache-2.0 OR MIT
+QuMail/native/crypto_provider/Cargo.lock	multiversion_no_op	1.0.0	Apache-2.0 OR MIT
+QuMail/native/crypto_provider/Cargo.lock	new_debug_unreachable	1.0.6	MIT
+QuMail/native/crypto_provider/Cargo.lock	nom	7.1.3	MIT
+QuMail/native/crypto_provider/Cargo.lock	num-traits	0.2.19	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	once_cell	1.21.4	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	openssl-sys	0.9.117	MIT
+QuMail/native/crypto_provider/Cargo.lock	ossl	1.5.3	Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	parking_lot	0.12.5	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	parking_lot_core	0.9.12	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	password-hash	0.5.0	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	pem-rfc7468	1.0.0	Apache-2.0 OR MIT
+QuMail/native/crypto_provider/Cargo.lock	petgraph	0.8.3	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	phf_shared	0.13.1	MIT
+QuMail/native/crypto_provider/Cargo.lock	pin-project-lite	0.2.17	Apache-2.0 OR MIT
+QuMail/native/crypto_provider/Cargo.lock	pkcs1	0.8.0	Apache-2.0 OR MIT
+QuMail/native/crypto_provider/Cargo.lock	pkcs8	0.11.0	Apache-2.0 OR MIT
+QuMail/native/crypto_provider/Cargo.lock	pkg-config	0.3.34	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	potential_utf	0.1.6	Unicode-3.0
+QuMail/native/crypto_provider/Cargo.lock	ppv-lite86	0.2.21	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	precomputed-hash	0.1.1	MIT
+QuMail/native/crypto_provider/Cargo.lock	prettyplease	0.2.37	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	proc-macro2	1.0.107	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	quote	1.0.47	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	quoted_printable	0.5.2	0BSD
+QuMail/native/crypto_provider/Cargo.lock	r-efi	6.0.0	MIT OR Apache-2.0 OR LGPL-2.1-or-later
+QuMail/native/crypto_provider/Cargo.lock	rand	0.8.8	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	rand_chacha	0.3.1	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	rand_core	0.10.1	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	rand_core	0.6.4	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	redox_syscall	0.5.18	MIT
+QuMail/native/crypto_provider/Cargo.lock	regex	1.13.1	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	regex-automata	0.4.18	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	regex-syntax	0.8.11	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	rsa	0.10.0	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	rustc-hash	2.1.3	Apache-2.0 OR MIT
+QuMail/native/crypto_provider/Cargo.lock	rustversion	1.0.23	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	same-file	1.0.6	Unlicense/MIT
+QuMail/native/crypto_provider/Cargo.lock	scopeguard	1.2.0	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	sequoia-openpgp	2.4.1	LGPL-2.0-or-later
+QuMail/native/crypto_provider/Cargo.lock	serde	1.0.229	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	serde_core	1.0.229	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	serde_derive	1.0.229	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	serde_json	1.0.151	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	serdect	0.4.3	Apache-2.0 OR MIT
+QuMail/native/crypto_provider/Cargo.lock	sha1collisiondetection	0.3.4	MIT
+QuMail/native/crypto_provider/Cargo.lock	sha2	0.11.1	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	sha3	0.10.9	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	shake	0.1.0	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	shlex	1.3.0	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	shlex	2.0.1	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	signature	3.0.0	Apache-2.0 OR MIT
+QuMail/native/crypto_provider/Cargo.lock	simdutf8	0.1.5	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	siphasher	1.0.4	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	slab	0.4.12	MIT
+QuMail/native/crypto_provider/Cargo.lock	smallvec	1.16.2	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	spki	0.8.1	Apache-2.0 OR MIT
+QuMail/native/crypto_provider/Cargo.lock	sponge-cursor	0.1.0	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	stable_deref_trait	1.2.1	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	string_cache	0.9.0	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	subtle	2.6.1	BSD-3-Clause
+QuMail/native/crypto_provider/Cargo.lock	syn	2.0.119	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	syn	3.0.6	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	synstructure	0.14.0	MIT
+QuMail/native/crypto_provider/Cargo.lock	term	1.2.1	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	thiserror	2.0.21	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	thiserror-impl	2.0.21	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	tinystr	0.8.4	Unicode-3.0
+QuMail/native/crypto_provider/Cargo.lock	typenum	1.20.1	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	unicode-ident	1.0.26	(MIT OR Apache-2.0) AND Unicode-3.0
+QuMail/native/crypto_provider/Cargo.lock	unicode-width	0.2.2	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	unicode-xid	0.2.6	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	utf8_iter	1.0.4	Apache-2.0 OR MIT
+QuMail/native/crypto_provider/Cargo.lock	vcpkg	0.2.15	MIT/Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	version_check	0.9.5	MIT/Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	walkdir	2.5.0	Unlicense/MIT
+QuMail/native/crypto_provider/Cargo.lock	wasi	0.11.1+wasi-snapshot-preview1	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
+QuMail/native/crypto_provider/Cargo.lock	wasm-bindgen	0.2.129	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	wasm-bindgen-macro	0.2.129	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	wasm-bindgen-macro-support	0.2.129	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	wasm-bindgen-shared	0.2.129	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	winapi-util	0.1.11	Unlicense OR MIT
+QuMail/native/crypto_provider/Cargo.lock	windows-core	0.62.2	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	windows-implement	0.60.2	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	windows-interface	0.59.3	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	windows-link	0.2.1	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	windows-result	0.4.1	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	windows-strings	0.5.1	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	windows-sys	0.61.2	MIT OR Apache-2.0
+QuMail/native/crypto_provider/Cargo.lock	writeable	0.6.4	Unicode-3.0
+QuMail/native/crypto_provider/Cargo.lock	xxhash-rust	0.8.19	BSL-1.0
+QuMail/native/crypto_provider/Cargo.lock	yoke	0.8.3	Unicode-3.0
+QuMail/native/crypto_provider/Cargo.lock	yoke-derive	0.8.4	Unicode-3.0
+QuMail/native/crypto_provider/Cargo.lock	zerocopy	0.8.59	BSD-2-Clause OR Apache-2.0 OR MIT
+QuMail/native/crypto_provider/Cargo.lock	zerocopy-derive	0.8.59	BSD-2-Clause OR Apache-2.0 OR MIT
+QuMail/native/crypto_provider/Cargo.lock	zerofrom	0.1.8	Unicode-3.0
+QuMail/native/crypto_provider/Cargo.lock	zerofrom-derive	0.1.8	Unicode-3.0
+QuMail/native/crypto_provider/Cargo.lock	zeroize	1.9.0	Apache-2.0 OR MIT
+QuMail/native/crypto_provider/Cargo.lock	zerotrie	0.2.5	Unicode-3.0
+QuMail/native/crypto_provider/Cargo.lock	zerovec	0.11.8	Unicode-3.0
+QuMail/native/crypto_provider/Cargo.lock	zerovec-derive	0.11.6	Unicode-3.0
+QuMail/native/crypto_provider/Cargo.lock	zmij	1.0.23	MIT
+QuMail/native/unified_crypto/Cargo.lock	aead	0.5.2	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	aes	0.8.4	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	aes-gcm	0.10.3	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	aho-corasick	1.1.5	Unlicense OR MIT
+QuMail/native/unified_crypto/Cargo.lock	android_system_properties	0.1.6	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	anyhow	1.0.103	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	argon2	0.5.3	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	ascii-canvas	4.0.0	Apache-2.0/MIT
+QuMail/native/unified_crypto/Cargo.lock	autocfg	1.5.1	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	base16ct	0.2.0	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	base16ct	1.0.0	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	base64	0.22.1	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	base64ct	1.8.3	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	bit-set	0.11.1	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	bit-vec	0.10.2	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	bitflags	2.13.2	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	bitvec	1.1.1	MIT
+QuMail/native/unified_crypto/Cargo.lock	blake2	0.10.6	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	block-buffer	0.10.4	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	block-buffer	0.12.1	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	block-padding	0.3.3	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	blowfish	0.9.1	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	buffered-reader	1.4.1	LGPL-2.0-or-later
+QuMail/native/unified_crypto/Cargo.lock	bumpalo	3.20.4	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	byteorder	1.5.0	Unlicense OR MIT
+QuMail/native/unified_crypto/Cargo.lock	bytes	1.12.1	MIT
+QuMail/native/unified_crypto/Cargo.lock	camellia	0.1.0	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	cast5	0.11.1	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	cbc	0.1.2	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	cc	1.11.2	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	cesu8	1.1.0	Apache-2.0/MIT
+QuMail/native/unified_crypto/Cargo.lock	cfb-mode	0.8.2	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	cfg-if	1.0.5	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	charset	0.1.5	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	chrono	0.4.45	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	cipher	0.4.4	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	cmac	0.7.2	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	cmov	0.5.4	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	combine	4.6.9	MIT
+QuMail/native/unified_crypto/Cargo.lock	const-oid	0.10.3	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	const-oid	0.9.6	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	core-foundation-sys	0.8.7	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	core_detect	1.0.0	MIT/Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	cpubits	0.1.1	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	cpufeatures	0.2.17	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	cpufeatures	0.3.1	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	crypto-bigint	0.5.5	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	crypto-bigint	0.7.11	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	crypto-common	0.1.7	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	crypto-common	0.2.2	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	crypto-primes	0.7.2	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	ctr	0.9.2	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	ctutils	0.4.8	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	curve25519-dalek	4.1.3	BSD-3-Clause
+QuMail/native/unified_crypto/Cargo.lock	curve25519-dalek-derive	0.1.1	MIT/Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	cx448	0.1.1	BSD-3-Clause
+QuMail/native/unified_crypto/Cargo.lock	data-encoding	2.11.1	MIT
+QuMail/native/unified_crypto/Cargo.lock	dbl	0.3.2	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	der	0.7.10	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	der	0.8.3	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	des	0.8.1	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	digest	0.10.7	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	digest	0.11.3	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	displaydoc	0.2.7	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	dsa	0.6.3	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	dyn-clone	1.0.20	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	eax	0.5.0	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	ecb	0.1.2	MIT
+QuMail/native/unified_crypto/Cargo.lock	ecdsa	0.16.9	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	ed25519	2.2.3	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	ed25519-dalek	2.2.0	BSD-3-Clause
+QuMail/native/unified_crypto/Cargo.lock	either	1.19.0	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	elliptic-curve	0.13.8	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	ena	0.14.4	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	encoding_rs	0.8.44	(Apache-2.0 OR MIT) AND BSD-3-Clause
+QuMail/native/unified_crypto/Cargo.lock	equivalent	1.0.3	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	ff	0.13.1	MIT/Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	fiat-crypto	0.2.9	MIT OR Apache-2.0 OR BSD-1-Clause
+QuMail/native/unified_crypto/Cargo.lock	find-msvc-tools	0.1.15	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	fixedbitset	0.5.9	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	foldhash	0.1.5	Zlib
+QuMail/native/unified_crypto/Cargo.lock	funty	2.0.0	MIT
+QuMail/native/unified_crypto/Cargo.lock	futures-core	0.3.34	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	futures-task	0.3.34	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	futures-util	0.3.34	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	generic-array	0.14.7	MIT
+QuMail/native/unified_crypto/Cargo.lock	generic-array	1.4.5	MIT
+QuMail/native/unified_crypto/Cargo.lock	getrandom	0.2.17	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	getrandom	0.3.4	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	getrandom	0.4.3	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	ghash	0.5.1	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	group	0.13.0	MIT/Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	hashbrown	0.15.5	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	hashbrown	0.17.1	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	hkdf	0.12.4	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	hmac	0.12.1	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	hmac	0.13.0	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	hybrid-array	0.3.1	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	hybrid-array	0.4.15	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	iana-time-zone	0.1.65	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	iana-time-zone-haiku	0.1.2	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	icu_collections	2.4.0	Unicode-3.0
+QuMail/native/unified_crypto/Cargo.lock	icu_locale_core	2.4.0	Unicode-3.0
+QuMail/native/unified_crypto/Cargo.lock	icu_normalizer	2.4.0	Unicode-3.0
+QuMail/native/unified_crypto/Cargo.lock	icu_normalizer_data	2.4.0	Unicode-3.0
+QuMail/native/unified_crypto/Cargo.lock	icu_properties	2.4.0	Unicode-3.0
+QuMail/native/unified_crypto/Cargo.lock	icu_properties_data	2.4.0	Unicode-3.0
+QuMail/native/unified_crypto/Cargo.lock	icu_provider	2.4.0	Unicode-3.0
+QuMail/native/unified_crypto/Cargo.lock	idea	0.5.1	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	idna	1.1.0	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	idna_adapter	1.2.2	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	indexmap	2.14.2	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	inout	0.1.4	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	itertools	0.15.0	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	itoa	1.0.19	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	jni	0.21.1	MIT/Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	jni-sys	0.3.1	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	jni-sys	0.4.1	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	jni-sys-macros	0.4.1	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	js-sys	0.3.107	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	keccak	0.1.6	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	keccak	0.2.2	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	kem	0.3.0	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	lalrpop	0.23.2	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	lalrpop-util	0.23.2	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	lazy_static	1.5.1	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	libc	0.2.191	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	libm	0.2.16	MIT
+QuMail/native/unified_crypto/Cargo.lock	litemap	0.8.3	Unicode-3.0
+QuMail/native/unified_crypto/Cargo.lock	lock_api	0.4.14	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	log	0.4.35	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	mailparse	0.17.0	0BSD
+QuMail/native/unified_crypto/Cargo.lock	md-5	0.10.6	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	memchr	2.8.3	Unlicense OR MIT
+QuMail/native/unified_crypto/Cargo.lock	memsec	0.7.0	MIT
+QuMail/native/unified_crypto/Cargo.lock	ml-dsa	0.1.2	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	ml-kem	0.3.4	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	module-lattice	0.2.4	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	multiversion_no_op	1.0.0	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	new_debug_unreachable	1.0.6	MIT
+QuMail/native/unified_crypto/Cargo.lock	num-bigint-dig	0.8.6	MIT/Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	num-integer	0.1.47	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	num-iter	0.1.46	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	num-traits	0.2.19	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	ocb3	0.1.0	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	opaque-debug	0.3.1	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	p256	0.13.2	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	p384	0.13.1	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	p521	0.13.3	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	parking_lot	0.12.5	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	parking_lot_core	0.9.12	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	password-hash	0.5.0	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	pem-rfc7468	0.7.0	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	pem-rfc7468	1.0.0	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	petgraph	0.8.3	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	phf_shared	0.14.0	MIT
+QuMail/native/unified_crypto/Cargo.lock	pin-project-lite	0.2.17	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	pkcs1	0.7.5	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	pkcs1	0.8.0	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	pkcs8	0.10.2	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	pkcs8	0.11.0	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	polyval	0.6.2	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	potential_utf	0.1.6	Unicode-3.0
+QuMail/native/unified_crypto/Cargo.lock	ppv-lite86	0.2.21	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	precomputed-hash	0.1.1	MIT
+QuMail/native/unified_crypto/Cargo.lock	primeorder	0.13.6	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	proc-macro2	1.0.107	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	quote	1.0.47	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	quoted_printable	0.5.2	0BSD
+QuMail/native/unified_crypto/Cargo.lock	r-efi	5.3.0	MIT OR Apache-2.0 OR LGPL-2.1-or-later
+QuMail/native/unified_crypto/Cargo.lock	r-efi	6.0.0	MIT OR Apache-2.0 OR LGPL-2.1-or-later
+QuMail/native/unified_crypto/Cargo.lock	radium	0.7.0	MIT
+QuMail/native/unified_crypto/Cargo.lock	rand	0.8.8	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	rand	0.9.5	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	rand_chacha	0.3.1	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	rand_core	0.10.1	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	rand_core	0.6.4	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	rand_core	0.9.5	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	redox_syscall	0.5.18	MIT
+QuMail/native/unified_crypto/Cargo.lock	regex	1.13.1	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	regex-automata	0.4.18	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	regex-syntax	0.8.11	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	rfc6979	0.4.0	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	ripemd	0.1.3	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	rsa	0.10.0	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	rsa	0.9.10	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	rustc_version	0.4.1	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	rustversion	1.0.23	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	same-file	1.0.6	Unlicense/MIT
+QuMail/native/unified_crypto/Cargo.lock	scopeguard	1.2.0	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	sec1	0.7.3	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	semver	1.0.28	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	sequoia-openpgp	2.4.1	LGPL-2.0-or-later
+QuMail/native/unified_crypto/Cargo.lock	serde	1.0.229	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	serde_core	1.0.229	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	serde_derive	1.0.229	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	serde_json	1.0.151	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	serdect	0.2.0	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	serdect	0.4.3	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	sha1collisiondetection	0.3.4	MIT
+QuMail/native/unified_crypto/Cargo.lock	sha2	0.10.9	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	sha2	0.11.1	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	sha3	0.10.9	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	sha3	0.12.0	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	shake	0.1.0	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	shlex	2.0.1	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	signature	2.2.0	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	signature	3.0.0	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	simdutf8	0.1.5	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	siphasher	1.0.4	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	slab	0.4.12	MIT
+QuMail/native/unified_crypto/Cargo.lock	slh-dsa	0.0.3	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	smallvec	1.16.5	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	spin	0.9.9	MIT
+QuMail/native/unified_crypto/Cargo.lock	spki	0.7.3	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	spki	0.8.1	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	sponge-cursor	0.1.0	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	stable_deref_trait	1.2.1	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	string_cache	0.11.0	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	subtle	2.6.1	BSD-3-Clause
+QuMail/native/unified_crypto/Cargo.lock	syn	2.0.119	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	syn	3.0.10	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	synstructure	0.14.0	MIT
+QuMail/native/unified_crypto/Cargo.lock	tap	1.0.1	MIT
+QuMail/native/unified_crypto/Cargo.lock	term	1.2.1	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	thiserror	1.0.69	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	thiserror	2.0.21	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	thiserror-impl	1.0.69	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	thiserror-impl	2.0.21	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	tinystr	0.8.5	Unicode-3.0
+QuMail/native/unified_crypto/Cargo.lock	twofish	0.7.1	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	typenum	1.20.1	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	unicode-ident	1.0.27	(MIT OR Apache-2.0) AND Unicode-3.0
+QuMail/native/unified_crypto/Cargo.lock	unicode-xid	0.2.6	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	universal-hash	0.5.1	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	utf8_iter	1.1.0	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	utf_types	1.0.0	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	version_check	0.9.5	MIT/Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	walkdir	2.5.0	Unlicense/MIT
+QuMail/native/unified_crypto/Cargo.lock	wasi	0.11.1+wasi-snapshot-preview1	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	wasip2	1.0.4+wasi-0.2.12	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	wasm-bindgen	0.2.130	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	wasm-bindgen-macro	0.2.130	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	wasm-bindgen-macro-support	0.2.130	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	wasm-bindgen-shared	0.2.130	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	winapi-util	0.1.11	Unlicense OR MIT
+QuMail/native/unified_crypto/Cargo.lock	windows-core	0.62.2	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	windows-implement	0.60.2	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	windows-interface	0.59.3	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	windows-link	0.2.1	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	windows-result	0.4.1	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	windows-strings	0.5.1	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	windows-sys	0.45.0	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	windows-sys	0.61.2	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	windows-targets	0.42.2	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	windows_aarch64_gnullvm	0.42.2	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	windows_aarch64_msvc	0.42.2	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	windows_i686_gnu	0.42.2	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	windows_i686_msvc	0.42.2	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	windows_x86_64_gnu	0.42.2	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	windows_x86_64_gnullvm	0.42.2	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	windows_x86_64_msvc	0.42.2	MIT OR Apache-2.0
+QuMail/native/unified_crypto/Cargo.lock	wit-bindgen	0.57.1	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	writeable	0.6.4	Unicode-3.0
+QuMail/native/unified_crypto/Cargo.lock	wyz	0.5.1	MIT
+QuMail/native/unified_crypto/Cargo.lock	x25519-dalek	2.0.1	BSD-3-Clause
+QuMail/native/unified_crypto/Cargo.lock	xxhash-rust	0.8.21	BSL-1.0
+QuMail/native/unified_crypto/Cargo.lock	yoke	0.8.4	Unicode-3.0
+QuMail/native/unified_crypto/Cargo.lock	yoke-derive	0.8.4	Unicode-3.0
+QuMail/native/unified_crypto/Cargo.lock	zerocopy	0.7.35	BSD-2-Clause OR Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	zerocopy	0.8.63	BSD-2-Clause OR Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	zerocopy-derive	0.7.35	BSD-2-Clause OR Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	zerocopy-derive	0.8.63	BSD-2-Clause OR Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	zerofrom	0.1.8	Unicode-3.0
+QuMail/native/unified_crypto/Cargo.lock	zerofrom-derive	0.1.8	Unicode-3.0
+QuMail/native/unified_crypto/Cargo.lock	zeroize	1.9.0	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	zeroize_derive	1.5.0	Apache-2.0 OR MIT
+QuMail/native/unified_crypto/Cargo.lock	zerotrie	0.2.5	Unicode-3.0
+QuMail/native/unified_crypto/Cargo.lock	zerovec	0.11.9	Unicode-3.0
+QuMail/native/unified_crypto/Cargo.lock	zerovec-derive	0.11.7	Unicode-3.0
+QuMail/native/unified_crypto/Cargo.lock	zmij	1.0.23	MIT
+QuMail/native/vault_provider/Cargo.lock	aho-corasick	1.1.5	Unlicense OR MIT
+QuMail/native/vault_provider/Cargo.lock	android_system_properties	0.1.6	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	annotate-snippets	0.11.5	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	anstyle	1.0.14	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	anyhow	1.0.103	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	argon2	0.5.3	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	ascii-canvas	4.0.0	Apache-2.0/MIT
+QuMail/native/vault_provider/Cargo.lock	autocfg	1.5.1	Apache-2.0 OR MIT
+QuMail/native/vault_provider/Cargo.lock	base16ct	1.0.0	Apache-2.0 OR MIT
+QuMail/native/vault_provider/Cargo.lock	base64	0.22.1	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	base64ct	1.8.3	Apache-2.0 OR MIT
+QuMail/native/vault_provider/Cargo.lock	bindgen	0.72.1	BSD-3-Clause
+QuMail/native/vault_provider/Cargo.lock	bit-set	0.9.1	Apache-2.0 OR MIT
+QuMail/native/vault_provider/Cargo.lock	bit-vec	0.9.1	Apache-2.0 OR MIT
+QuMail/native/vault_provider/Cargo.lock	bitflags	2.13.2	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	blake2	0.10.6	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	block-buffer	0.10.4	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	block-buffer	0.12.1	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	buffered-reader	1.4.1	LGPL-2.0-or-later
+QuMail/native/vault_provider/Cargo.lock	bumpalo	3.20.3	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	cc	1.6.0	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	cexpr	0.6.0	Apache-2.0/MIT
+QuMail/native/vault_provider/Cargo.lock	cfg-if	1.0.5	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	charset	0.1.5	Apache-2.0 OR MIT
+QuMail/native/vault_provider/Cargo.lock	chrono	0.4.45	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	clang-sys	1.9.1	Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	cmov	0.5.4	Apache-2.0 OR MIT
+QuMail/native/vault_provider/Cargo.lock	const-oid	0.10.3	Apache-2.0 OR MIT
+QuMail/native/vault_provider/Cargo.lock	core-foundation-sys	0.8.7	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	core_detect	1.0.0	MIT/Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	cpubits	0.1.1	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	cpufeatures	0.2.17	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	cpufeatures	0.3.1	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	crypto-bigint	0.7.11	Apache-2.0 OR MIT
+QuMail/native/vault_provider/Cargo.lock	crypto-common	0.1.7	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	crypto-common	0.2.2	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	crypto-primes	0.7.2	Apache-2.0 OR MIT
+QuMail/native/vault_provider/Cargo.lock	ctor	1.0.13	Apache-2.0 OR MIT
+QuMail/native/vault_provider/Cargo.lock	ctutils	0.4.8	Apache-2.0 OR MIT
+QuMail/native/vault_provider/Cargo.lock	data-encoding	2.11.1	MIT
+QuMail/native/vault_provider/Cargo.lock	der	0.8.3	Apache-2.0 OR MIT
+QuMail/native/vault_provider/Cargo.lock	digest	0.10.7	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	digest	0.11.3	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	displaydoc	0.2.7	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	dyn-clone	1.0.20	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	either	1.18.0	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	ena	0.14.4	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	encoding_rs	0.8.42	(Apache-2.0 OR MIT) AND BSD-3-Clause
+QuMail/native/vault_provider/Cargo.lock	equivalent	1.0.2	Apache-2.0 OR MIT
+QuMail/native/vault_provider/Cargo.lock	find-msvc-tools	0.1.14	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	fixedbitset	0.5.7	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	foldhash	0.1.5	Zlib
+QuMail/native/vault_provider/Cargo.lock	futures-core	0.3.34	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	futures-task	0.3.34	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	futures-util	0.3.34	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	generic-array	0.14.7	MIT
+QuMail/native/vault_provider/Cargo.lock	generic-array	1.4.5	MIT
+QuMail/native/vault_provider/Cargo.lock	getrandom	0.2.17	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	getrandom	0.4.3	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	glob	0.3.4	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	hashbrown	0.15.5	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	hashbrown	0.17.1	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	hmac	0.13.0	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	hybrid-array	0.4.15	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	iana-time-zone	0.1.65	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	iana-time-zone-haiku	0.1.2	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	icu_collections	2.3.0	Unicode-3.0
+QuMail/native/vault_provider/Cargo.lock	icu_locale_core	2.3.0	Unicode-3.0
+QuMail/native/vault_provider/Cargo.lock	icu_normalizer	2.3.0	Unicode-3.0
+QuMail/native/vault_provider/Cargo.lock	icu_normalizer_data	2.3.0	Unicode-3.0
+QuMail/native/vault_provider/Cargo.lock	icu_properties	2.3.0	Unicode-3.0
+QuMail/native/vault_provider/Cargo.lock	icu_properties_data	2.3.0	Unicode-3.0
+QuMail/native/vault_provider/Cargo.lock	icu_provider	2.3.1	Unicode-3.0
+QuMail/native/vault_provider/Cargo.lock	idna	1.1.0	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	idna_adapter	1.2.2	Apache-2.0 OR MIT
+QuMail/native/vault_provider/Cargo.lock	indexmap	2.14.2	Apache-2.0 OR MIT
+QuMail/native/vault_provider/Cargo.lock	itertools	0.13.0	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	itertools	0.14.0	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	itoa	1.0.18	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	js-sys	0.3.106	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	keccak	0.1.6	Apache-2.0 OR MIT
+QuMail/native/vault_provider/Cargo.lock	keccak	0.2.2	Apache-2.0 OR MIT
+QuMail/native/vault_provider/Cargo.lock	lalrpop	0.23.1	Apache-2.0 OR MIT
+QuMail/native/vault_provider/Cargo.lock	lalrpop-util	0.23.1	Apache-2.0 OR MIT
+QuMail/native/vault_provider/Cargo.lock	libc	0.2.190	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	libloading	0.8.9	ISC
+QuMail/native/vault_provider/Cargo.lock	link-section	0.19.3	Apache-2.0 OR MIT
+QuMail/native/vault_provider/Cargo.lock	linktime-proc-macro	0.2.3	Apache-2.0 OR MIT
+QuMail/native/vault_provider/Cargo.lock	litemap	0.8.3	Unicode-3.0
+QuMail/native/vault_provider/Cargo.lock	lock_api	0.4.14	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	log	0.4.34	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	mailparse	0.17.0	0BSD
+QuMail/native/vault_provider/Cargo.lock	memchr	2.8.3	Unlicense OR MIT
+QuMail/native/vault_provider/Cargo.lock	memsec	0.7.0	MIT
+QuMail/native/vault_provider/Cargo.lock	minimal-lexical	0.2.1	MIT/Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	ml-dsa	0.1.2	Apache-2.0 OR MIT
+QuMail/native/vault_provider/Cargo.lock	module-lattice	0.2.4	Apache-2.0 OR MIT
+QuMail/native/vault_provider/Cargo.lock	multiversion_no_op	1.0.0	Apache-2.0 OR MIT
+QuMail/native/vault_provider/Cargo.lock	new_debug_unreachable	1.0.6	MIT
+QuMail/native/vault_provider/Cargo.lock	nom	7.1.3	MIT
+QuMail/native/vault_provider/Cargo.lock	num-traits	0.2.19	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	once_cell	1.21.4	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	openssl-sys	0.9.117	MIT
+QuMail/native/vault_provider/Cargo.lock	ossl	1.5.3	Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	parking_lot	0.12.5	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	parking_lot_core	0.9.12	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	password-hash	0.5.0	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	pem-rfc7468	1.0.0	Apache-2.0 OR MIT
+QuMail/native/vault_provider/Cargo.lock	petgraph	0.8.3	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	phf_shared	0.13.1	MIT
+QuMail/native/vault_provider/Cargo.lock	pin-project-lite	0.2.17	Apache-2.0 OR MIT
+QuMail/native/vault_provider/Cargo.lock	pkcs1	0.8.0	Apache-2.0 OR MIT
+QuMail/native/vault_provider/Cargo.lock	pkcs8	0.11.0	Apache-2.0 OR MIT
+QuMail/native/vault_provider/Cargo.lock	pkg-config	0.3.34	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	potential_utf	0.1.6	Unicode-3.0
+QuMail/native/vault_provider/Cargo.lock	ppv-lite86	0.2.21	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	precomputed-hash	0.1.1	MIT
+QuMail/native/vault_provider/Cargo.lock	prettyplease	0.2.37	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	proc-macro2	1.0.107	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	quote	1.0.47	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	quoted_printable	0.5.2	0BSD
+QuMail/native/vault_provider/Cargo.lock	r-efi	6.0.0	MIT OR Apache-2.0 OR LGPL-2.1-or-later
+QuMail/native/vault_provider/Cargo.lock	rand	0.8.8	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	rand_chacha	0.3.1	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	rand_core	0.10.1	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	rand_core	0.6.4	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	redox_syscall	0.5.18	MIT
+QuMail/native/vault_provider/Cargo.lock	regex	1.13.1	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	regex-automata	0.4.18	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	regex-syntax	0.8.11	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	rsa	0.10.0	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	rustc-hash	2.1.3	Apache-2.0 OR MIT
+QuMail/native/vault_provider/Cargo.lock	rustversion	1.0.23	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	same-file	1.0.6	Unlicense/MIT
+QuMail/native/vault_provider/Cargo.lock	scopeguard	1.2.0	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	sequoia-openpgp	2.4.1	LGPL-2.0-or-later
+QuMail/native/vault_provider/Cargo.lock	serde	1.0.229	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	serde_core	1.0.229	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	serde_derive	1.0.229	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	serde_json	1.0.151	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	serdect	0.4.3	Apache-2.0 OR MIT
+QuMail/native/vault_provider/Cargo.lock	sha1collisiondetection	0.3.4	MIT
+QuMail/native/vault_provider/Cargo.lock	sha2	0.11.1	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	sha3	0.10.9	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	shake	0.1.0	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	shlex	1.3.0	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	shlex	2.0.1	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	signature	3.0.0	Apache-2.0 OR MIT
+QuMail/native/vault_provider/Cargo.lock	simdutf8	0.1.5	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	siphasher	1.0.4	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	slab	0.4.12	MIT
+QuMail/native/vault_provider/Cargo.lock	smallvec	1.16.2	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	spki	0.8.1	Apache-2.0 OR MIT
+QuMail/native/vault_provider/Cargo.lock	sponge-cursor	0.1.0	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	stable_deref_trait	1.2.1	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	string_cache	0.9.0	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	subtle	2.6.1	BSD-3-Clause
+QuMail/native/vault_provider/Cargo.lock	syn	2.0.119	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	syn	3.0.6	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	synstructure	0.14.0	MIT
+QuMail/native/vault_provider/Cargo.lock	term	1.2.1	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	thiserror	2.0.21	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	thiserror-impl	2.0.21	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	tinystr	0.8.4	Unicode-3.0
+QuMail/native/vault_provider/Cargo.lock	typenum	1.20.1	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	unicode-ident	1.0.26	(MIT OR Apache-2.0) AND Unicode-3.0
+QuMail/native/vault_provider/Cargo.lock	unicode-width	0.2.2	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	unicode-xid	0.2.6	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	utf8_iter	1.0.4	Apache-2.0 OR MIT
+QuMail/native/vault_provider/Cargo.lock	vcpkg	0.2.15	MIT/Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	version_check	0.9.5	MIT/Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	walkdir	2.5.0	Unlicense/MIT
+QuMail/native/vault_provider/Cargo.lock	wasi	0.11.1+wasi-snapshot-preview1	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
+QuMail/native/vault_provider/Cargo.lock	wasm-bindgen	0.2.129	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	wasm-bindgen-macro	0.2.129	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	wasm-bindgen-macro-support	0.2.129	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	wasm-bindgen-shared	0.2.129	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	winapi-util	0.1.11	Unlicense OR MIT
+QuMail/native/vault_provider/Cargo.lock	windows-core	0.62.2	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	windows-implement	0.60.2	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	windows-interface	0.59.3	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	windows-link	0.2.1	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	windows-result	0.4.1	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	windows-strings	0.5.1	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	windows-sys	0.61.2	MIT OR Apache-2.0
+QuMail/native/vault_provider/Cargo.lock	writeable	0.6.4	Unicode-3.0
+QuMail/native/vault_provider/Cargo.lock	xxhash-rust	0.8.19	BSL-1.0
+QuMail/native/vault_provider/Cargo.lock	yoke	0.8.3	Unicode-3.0
+QuMail/native/vault_provider/Cargo.lock	yoke-derive	0.8.4	Unicode-3.0
+QuMail/native/vault_provider/Cargo.lock	zerocopy	0.8.59	BSD-2-Clause OR Apache-2.0 OR MIT
+QuMail/native/vault_provider/Cargo.lock	zerocopy-derive	0.8.59	BSD-2-Clause OR Apache-2.0 OR MIT
+QuMail/native/vault_provider/Cargo.lock	zerofrom	0.1.8	Unicode-3.0
+QuMail/native/vault_provider/Cargo.lock	zerofrom-derive	0.1.8	Unicode-3.0
+QuMail/native/vault_provider/Cargo.lock	zeroize	1.9.0	Apache-2.0 OR MIT
+QuMail/native/vault_provider/Cargo.lock	zerotrie	0.2.5	Unicode-3.0
+QuMail/native/vault_provider/Cargo.lock	zerovec	0.11.8	Unicode-3.0
+QuMail/native/vault_provider/Cargo.lock	zerovec-derive	0.11.6	Unicode-3.0
+QuMail/native/vault_provider/Cargo.lock	zmij	1.0.23	MIT
+QuMail/packaging/requirements-dev.lock	blinker	1.9.0	MIT License
+QuMail/packaging/requirements-dev.lock	certifi	2026.7.22	Mozilla Public License 2.0 (MPL 2.0)
+QuMail/packaging/requirements-dev.lock	cffi	2.1.1	MIT-0
+QuMail/packaging/requirements-dev.lock	charset-normalizer	3.5.2	MIT
+QuMail/packaging/requirements-dev.lock	click	8.5.0	BSD-3-Clause
+QuMail/packaging/requirements-dev.lock	cmake	3.31.6	Apache Software License OR BSD License
+QuMail/packaging/requirements-dev.lock	colorama	0.4.6	BSD License
+QuMail/packaging/requirements-dev.lock	cryptography	50.0.2	Apache-2.0 OR BSD-3-Clause
+QuMail/packaging/requirements-dev.lock	defusedxml	0.7.1	Python Software Foundation License
+QuMail/packaging/requirements-dev.lock	flask	3.1.3	BSD-3-Clause
+QuMail/packaging/requirements-dev.lock	fonttools	4.66.1	MIT
+QuMail/packaging/requirements-dev.lock	fpdf2	2.8.4	GNU Lesser General Public License v3 (LGPLv3)
+QuMail/packaging/requirements-dev.lock	google-api-core	2.40.0	Apache Software License
+QuMail/packaging/requirements-dev.lock	google-auth	2.49.1	Apache Software License
+QuMail/packaging/requirements-dev.lock	google-auth-oauthlib	1.3.0	Apache Software License
+QuMail/packaging/requirements-dev.lock	google-cloud-core	2.8.0	Apache Software License
+QuMail/packaging/requirements-dev.lock	google-cloud-firestore	2.20.2	Apache Software License
+QuMail/packaging/requirements-dev.lock	googleapis-common-protos	1.75.5	Apache-2.0
+QuMail/packaging/requirements-dev.lock	grpcio	1.84.0	Apache-2.0
+QuMail/packaging/requirements-dev.lock	grpcio-status	1.84.0	Apache-2.0
+QuMail/packaging/requirements-dev.lock	idna	3.20	BSD-3-Clause
+QuMail/packaging/requirements-dev.lock	iniconfig	2.3.0	MIT
+QuMail/packaging/requirements-dev.lock	itsdangerous	2.2.0	BSD License
+QuMail/packaging/requirements-dev.lock	jinja2	3.1.6	BSD License
+QuMail/packaging/requirements-dev.lock	liboqs-python	0.16.0.1	MIT License
+QuMail/packaging/requirements-dev.lock	markupsafe	3.0.4	BSD-3-Clause
+QuMail/packaging/requirements-dev.lock	ninja	1.11.1.3	Apache Software License OR BSD License
+QuMail/packaging/requirements-dev.lock	oauthlib	4.0.0	BSD-3-Clause
+QuMail/packaging/requirements-dev.lock	opentelemetry-api	1.45.0	Apache-2.0
+QuMail/packaging/requirements-dev.lock	packaging	26.3	Apache-2.0 OR BSD-2-Clause
+QuMail/packaging/requirements-dev.lock	pillow	12.3.0	MIT-CMU
+QuMail/packaging/requirements-dev.lock	pluggy	1.6.0	MIT License
+QuMail/packaging/requirements-dev.lock	proto-plus	1.29.0	Apache Software License
+QuMail/packaging/requirements-dev.lock	protobuf	6.33.6	3-Clause BSD License
+QuMail/packaging/requirements-dev.lock	pyasn1	0.6.4	BSD-2-Clause
+QuMail/packaging/requirements-dev.lock	pyasn1-modules	0.4.2	BSD License
+QuMail/packaging/requirements-dev.lock	pycparser	3.0	BSD-3-Clause
+QuMail/packaging/requirements-dev.lock	pygments	2.21.0	BSD-2-Clause
+QuMail/packaging/requirements-dev.lock	pyqt6	6.10.2	GPL-3.0-only
+QuMail/packaging/requirements-dev.lock	pyqt6-qt6	6.10.2	LGPL v3
+QuMail/packaging/requirements-dev.lock	pyqt6-sip	13.12.0	BSD-2-Clause
+QuMail/packaging/requirements-dev.lock	pytest	8.4.2	MIT License
+QuMail/packaging/requirements-dev.lock	requests	2.33.0	Apache Software License
+QuMail/packaging/requirements-dev.lock	requests-oauthlib	2.0.0	BSD License
+QuMail/packaging/requirements-dev.lock	typing-extensions	4.16.0	PSF-2.0
+QuMail/packaging/requirements-dev.lock	urllib3	2.8.0	MIT
+QuMail/packaging/requirements-dev.lock	werkzeug	3.1.9	BSD-3-Clause
+QuMail/packaging/requirements-runtime.lock	blinker	1.9.0	MIT License
+QuMail/packaging/requirements-runtime.lock	bottle	0.13.4	MIT License
+QuMail/packaging/requirements-runtime.lock	certifi	2026.10.19	Mozilla Public License 2.0 (MPL 2.0)
+QuMail/packaging/requirements-runtime.lock	cffi	2.1.1	MIT-0
+QuMail/packaging/requirements-runtime.lock	charset-normalizer	3.5.2	MIT
+QuMail/packaging/requirements-runtime.lock	click	8.5.0	BSD-3-Clause
+QuMail/packaging/requirements-runtime.lock	clr-loader	0.3.1	MIT
+QuMail/packaging/requirements-runtime.lock	cryptography	50.0.2	Apache-2.0 OR BSD-3-Clause
+QuMail/packaging/requirements-runtime.lock	ctranslate2	4.9.0	MIT
+QuMail/packaging/requirements-runtime.lock	defusedxml	0.7.1	Python Software Foundation License
+QuMail/packaging/requirements-runtime.lock	flask	3.1.3	BSD-3-Clause
+QuMail/packaging/requirements-runtime.lock	fonttools	4.66.1	MIT
+QuMail/packaging/requirements-runtime.lock	fpdf2	2.8.8	LGPL-3.0-only
+QuMail/packaging/requirements-runtime.lock	google-auth	2.49.1	Apache Software License
+QuMail/packaging/requirements-runtime.lock	google-auth-oauthlib	1.3.0	Apache Software License
+QuMail/packaging/requirements-runtime.lock	idna	3.20	BSD-3-Clause
+QuMail/packaging/requirements-runtime.lock	itsdangerous	2.2.0	BSD License
+QuMail/packaging/requirements-runtime.lock	jinja2	3.1.6	BSD License
+QuMail/packaging/requirements-runtime.lock	markupsafe	3.0.4	BSD-3-Clause
+QuMail/packaging/requirements-runtime.lock	numpy	2.5.4	BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0
+QuMail/packaging/requirements-runtime.lock	oauthlib	4.0.1	BSD-3-Clause
+QuMail/packaging/requirements-runtime.lock	packaging	26.3	Apache-2.0 OR BSD-2-Clause
+QuMail/packaging/requirements-runtime.lock	pillow	13.0.0	MIT-CMU
+QuMail/packaging/requirements-runtime.lock	proxy-tools	0.1.0	MIT License
+QuMail/packaging/requirements-runtime.lock	pyasn1	0.6.5	BSD-2-Clause
+QuMail/packaging/requirements-runtime.lock	pyasn1-modules	0.4.2	BSD License
+QuMail/packaging/requirements-runtime.lock	pycparser	3.0	BSD-3-Clause
+QuMail/packaging/requirements-runtime.lock	pyobjc-core	13.0	MIT
+QuMail/packaging/requirements-runtime.lock	pyobjc-framework-cocoa	13.0	MIT
+QuMail/packaging/requirements-runtime.lock	pyobjc-framework-quartz	13.0	MIT
+QuMail/packaging/requirements-runtime.lock	pyobjc-framework-security	13.0	MIT
+QuMail/packaging/requirements-runtime.lock	pyobjc-framework-uniformtypeidentifiers	13.0	MIT
+QuMail/packaging/requirements-runtime.lock	pyobjc-framework-webkit	13.0	MIT
+QuMail/packaging/requirements-runtime.lock	pythonnet	3.2.1	MIT
+QuMail/packaging/requirements-runtime.lock	pywebview	6.2.1	BSD License
+QuMail/packaging/requirements-runtime.lock	pyyaml	6.0.3	MIT License
+QuMail/packaging/requirements-runtime.lock	qtpy	2.4.3	MIT License
+QuMail/packaging/requirements-runtime.lock	requests	2.33.0	Apache Software License
+QuMail/packaging/requirements-runtime.lock	requests-oauthlib	2.0.0	BSD License
+QuMail/packaging/requirements-runtime.lock	sentencepiece	0.2.3	Apache-2.0
+QuMail/packaging/requirements-runtime.lock	typing-extensions	4.16.0	PSF-2.0
+QuMail/packaging/requirements-runtime.lock	urllib3	2.8.0	MIT
+QuMail/packaging/requirements-runtime.lock	werkzeug	3.1.9	BSD-3-Clause
+QuMail_App	2g	1.0.1	MIT
+QuMail_App	@alloc/quick-lru	5.3.0	MIT
+QuMail_App	@babel/code-frame	7.29.7	MIT
+QuMail_App	@babel/compat-data	7.29.7	MIT
+QuMail_App	@babel/core	7.29.13	MIT
+QuMail_App	@babel/generator	7.29.14	MIT
+QuMail_App	@babel/helper-annotate-as-pure	7.29.7	MIT
+QuMail_App	@babel/helper-compilation-targets	7.29.13	MIT
+QuMail_App	@babel/helper-create-class-features-plugin	7.29.13	MIT
+QuMail_App	@babel/helper-create-regexp-features-plugin	7.29.14	MIT
+QuMail_App	@babel/helper-define-polyfill-provider	0.6.8	MIT
+QuMail_App	@babel/helper-globals	7.29.7	MIT
+QuMail_App	@babel/helper-member-expression-to-functions	7.29.14	MIT
+QuMail_App	@babel/helper-module-imports	7.29.7	MIT
+QuMail_App	@babel/helper-module-transforms	7.29.14	MIT
+QuMail_App	@babel/helper-optimise-call-expression	7.29.7	MIT
+QuMail_App	@babel/helper-plugin-utils	7.29.7	MIT
+QuMail_App	@babel/helper-remap-async-to-generator	7.29.7	MIT
+QuMail_App	@babel/helper-replace-supers	7.29.7	MIT
+QuMail_App	@babel/helper-skip-transparent-expression-wrappers	7.29.13	MIT
+QuMail_App	@babel/helper-string-parser	7.29.14	MIT
+QuMail_App	@babel/helper-validator-identifier	7.29.7	MIT
+QuMail_App	@babel/helper-validator-option	7.29.7	MIT
+QuMail_App	@babel/helper-wrap-function	7.29.14	MIT
+QuMail_App	@babel/helpers	7.29.14	MIT
+QuMail_App	@babel/parser	7.29.14	MIT
+QuMail_App	@babel/plugin-proposal-decorators	7.29.7	MIT
+QuMail_App	@babel/plugin-proposal-export-default-from	7.29.7	MIT
+QuMail_App	@babel/plugin-syntax-decorators	7.29.7	MIT
+QuMail_App	@babel/plugin-syntax-dynamic-import	7.8.3	MIT
+QuMail_App	@babel/plugin-syntax-export-default-from	7.29.7	MIT
+QuMail_App	@babel/plugin-syntax-flow	7.29.7	MIT
+QuMail_App	@babel/plugin-syntax-jsx	7.29.7	MIT
+QuMail_App	@babel/plugin-syntax-nullish-coalescing-operator	7.8.3	MIT
+QuMail_App	@babel/plugin-syntax-optional-chaining	7.8.3	MIT
+QuMail_App	@babel/plugin-syntax-typescript	7.29.7	MIT
+QuMail_App	@babel/plugin-transform-arrow-functions	7.29.7	MIT
+QuMail_App	@babel/plugin-transform-async-generator-functions	7.29.7	MIT
+QuMail_App	@babel/plugin-transform-async-to-generator	7.29.7	MIT
+QuMail_App	@babel/plugin-transform-block-scoping	7.29.13	MIT
+QuMail_App	@babel/plugin-transform-class-properties	7.29.7	MIT
+QuMail_App	@babel/plugin-transform-class-static-block	7.29.14	MIT
+QuMail_App	@babel/plugin-transform-classes	7.29.11	MIT
+QuMail_App	@babel/plugin-transform-destructuring	7.29.13	MIT
+QuMail_App	@babel/plugin-transform-export-namespace-from	7.29.7	MIT
+QuMail_App	@babel/plugin-transform-flow-strip-types	7.29.7	MIT
+QuMail_App	@babel/plugin-transform-for-of	7.29.13	MIT
+QuMail_App	@babel/plugin-transform-logical-assignment-operators	7.29.7	MIT
+QuMail_App	@babel/plugin-transform-modules-commonjs	7.29.14	MIT
+QuMail_App	@babel/plugin-transform-named-capturing-groups-regex	7.29.7	MIT
+QuMail_App	@babel/plugin-transform-nullish-coalescing-operator	7.29.7	MIT
+QuMail_App	@babel/plugin-transform-object-rest-spread	7.29.7	MIT
+QuMail_App	@babel/plugin-transform-optional-catch-binding	7.29.7	MIT
+QuMail_App	@babel/plugin-transform-optional-chaining	7.29.7	MIT
+QuMail_App	@babel/plugin-transform-parameters	7.29.7	MIT
+QuMail_App	@babel/plugin-transform-private-methods	7.29.7	MIT
+QuMail_App	@babel/plugin-transform-private-property-in-object	7.29.7	MIT
+QuMail_App	@babel/plugin-transform-react-display-name	7.29.7	MIT
+QuMail_App	@babel/plugin-transform-react-jsx	7.29.7	MIT
+QuMail_App	@babel/plugin-transform-react-jsx-development	7.29.7	MIT
+QuMail_App	@babel/plugin-transform-react-jsx-self	7.29.7	MIT
+QuMail_App	@babel/plugin-transform-react-jsx-source	7.29.7	MIT
+QuMail_App	@babel/plugin-transform-react-pure-annotations	7.29.7	MIT
+QuMail_App	@babel/plugin-transform-regenerator	7.29.8	MIT
+QuMail_App	@babel/plugin-transform-runtime	7.29.7	MIT
+QuMail_App	@babel/plugin-transform-shorthand-properties	7.29.7	MIT
+QuMail_App	@babel/plugin-transform-template-literals	7.29.7	MIT
+QuMail_App	@babel/plugin-transform-typescript	7.29.9	MIT
+QuMail_App	@babel/plugin-transform-unicode-regex	7.29.7	MIT
+QuMail_App	@babel/preset-typescript	7.29.7	MIT
+QuMail_App	@babel/runtime	7.29.14	MIT
+QuMail_App	@babel/template	7.29.7	MIT
+QuMail_App	@babel/traverse	7.29.14	MIT
+QuMail_App	@babel/types	7.29.14	MIT
+QuMail_App	@eslint-community/eslint-utils	4.10.1	MIT
+QuMail_App	@eslint-community/regexpp	4.12.4	MIT
+QuMail_App	@eslint/config-array	0.21.2	Apache-2.0
+QuMail_App	@eslint/config-helpers	0.4.2	Apache-2.0
+QuMail_App	@eslint/core	0.17.0	Apache-2.0
+QuMail_App	@eslint/eslintrc	3.3.7	MIT
+QuMail_App	@eslint/js	9.39.5	MIT
+QuMail_App	@eslint/object-schema	2.1.7	Apache-2.0
+QuMail_App	@eslint/plugin-kit	0.4.1	Apache-2.0
+QuMail_App	@expo/cli	58.1.20	MIT
+QuMail_App	@expo/code-signing-certificates	0.0.7	MIT
+QuMail_App	@expo/config	58.0.12	MIT
+QuMail_App	@expo/config-plugins	58.0.13	MIT
+QuMail_App	@expo/config-types	58.0.3	MIT
+QuMail_App	@expo/devcert	1.2.2	MIT
+QuMail_App	@expo/devtools	58.0.2	MIT
+QuMail_App	@expo/dom-webview	58.0.2	MIT
+QuMail_App	@expo/env	2.6.0	MIT
+QuMail_App	@expo/fingerprint	0.21.10	MIT
+QuMail_App	@expo/image-utils	0.12.7	MIT
+QuMail_App	@expo/inline-modules	0.2.10	MIT
+QuMail_App	@expo/json-file	11.2.1	MIT
+QuMail_App	@expo/local-build-cache-provider	58.0.12	MIT
+QuMail_App	@expo/log-box	58.0.15	MIT
+QuMail_App	@expo/log-box-utils	58.0.2	MIT
+QuMail_App	@expo/metro	58.0.0	MIT
+QuMail_App	@expo/metro-config	58.0.22	MIT
+QuMail_App	@expo/metro-file-map	58.0.6	MIT
+QuMail_App	@expo/modules-macros-linux-arm64	0.33.0	MIT
+QuMail_App	@expo/modules-macros-linux-x64	0.33.0	MIT
+QuMail_App	@expo/modules-macros-win32-arm64	0.33.0	MIT
+QuMail_App	@expo/modules-macros-win32-x64	0.33.0	MIT
+QuMail_App	@expo/osascript	2.8.1	MIT
+QuMail_App	@expo/package-manager	1.14.2	MIT
+QuMail_App	@expo/platforms	58.0.1	MIT
+QuMail_App	@expo/plist	0.10.2	MIT
+QuMail_App	@expo/prebuild-config	58.0.20	MIT
+QuMail_App	@expo/require-utils	58.0.6	MIT
+QuMail_App	@expo/router-server	58.0.22	MIT
+QuMail_App	@expo/schema-utils	58.0.3	MIT
+QuMail_App	@expo/sdk-runtime-versions	1.0.1	MIT
+QuMail_App	@expo/spawn-async	1.8.0	MIT
+QuMail_App	@expo/sudo-prompt	9.3.2	MIT
+QuMail_App	@expo/ws-tunnel	2.0.1	MIT
+QuMail_App	@expo/xcpretty	4.4.7	MIT
+QuMail_App	@humanfs/core	0.19.2	Apache-2.0
+QuMail_App	@humanfs/node	0.16.8	Apache-2.0
+QuMail_App	@humanfs/types	0.15.0	Apache-2.0
+QuMail_App	@humanwhocodes/module-importer	1.0.1	Apache-2.0
+QuMail_App	@humanwhocodes/retry	0.4.3	Apache-2.0
+QuMail_App	@isaacs/nonrecursive-glob-match	1.1.9	BlueOak-1.0.0
+QuMail_App	@isaacs/ttlcache	1.4.1	ISC
+QuMail_App	@jest/schemas	29.6.3	MIT
+QuMail_App	@jest/types	29.6.3	MIT
+QuMail_App	@jridgewell/gen-mapping	0.3.13	MIT
+QuMail_App	@jridgewell/remapping	2.3.5	MIT
+QuMail_App	@jridgewell/resolve-uri	3.1.3	MIT
+QuMail_App	@jridgewell/source-map	0.3.11	MIT
+QuMail_App	@jridgewell/sourcemap-codec	1.6.0	MIT
+QuMail_App	@jridgewell/trace-mapping	0.3.31	MIT
+QuMail_App	@nodelib/fs.scandir	2.1.5	MIT
+QuMail_App	@nodelib/fs.stat	2.0.5	MIT
+QuMail_App	@nodelib/fs.walk	1.2.8	MIT
+QuMail_App	@nolyfill/is-core-module	1.0.39	MIT
+QuMail_App	@noxcturnal/noxcturnal-darwin-arm64	0.1.13	MIT
+QuMail_App	@noxcturnal/noxcturnal-darwin-x64	0.1.13	MIT
+QuMail_App	@noxcturnal/noxcturnal-linux-arm64-gnu	0.1.13	MIT
+QuMail_App	@noxcturnal/noxcturnal-linux-arm64-musl	0.1.13	MIT
+QuMail_App	@noxcturnal/noxcturnal-linux-x64-gnu	0.1.13	MIT
+QuMail_App	@noxcturnal/noxcturnal-linux-x64-musl	0.1.13	MIT
+QuMail_App	@noxcturnal/noxcturnal-win32-arm64-msvc	0.1.13	MIT
+QuMail_App	@noxcturnal/noxcturnal-win32-x64-msvc	0.1.13	MIT
+QuMail_App	@oxc-project/types	0.154.0	MIT
+QuMail_App	@react-native/asset-utils	0.88.1	MIT
+QuMail_App	@react-native/babel-plugin-codegen	0.88.1	MIT
+QuMail_App	@react-native/babel-preset	0.88.1	MIT
+QuMail_App	@react-native/codegen	0.88.1	MIT
+QuMail_App	@react-native/community-cli-plugin	0.88.1	MIT
+QuMail_App	@react-native/debugger-frontend	0.88.1	BSD-3-Clause
+QuMail_App	@react-native/debugger-shell	0.88.1	MIT
+QuMail_App	@react-native/dev-middleware	0.88.1	MIT
+QuMail_App	@react-native/gradle-plugin	0.88.1	MIT
+QuMail_App	@react-native/js-polyfills	0.88.1	MIT
+QuMail_App	@react-native/metro-babel-transformer	0.88.1	MIT
+QuMail_App	@react-native/metro-config	0.88.1	MIT
+QuMail_App	@react-native/normalize-colors	0.88.1	MIT
+QuMail_App	@react-native/virtualized-lists	0.88.1	MIT
+QuMail_App	@rtsao/scc	1.1.0	MIT
+QuMail_App	@shopify/flash-list	2.3.3	MIT
+QuMail_App	@sinclair/typebox	0.27.12	MIT
+QuMail_App	@types/estree	1.0.11	MIT
+QuMail_App	@types/istanbul-lib-coverage	2.0.6	MIT
+QuMail_App	@types/istanbul-lib-report	3.0.3	MIT
+QuMail_App	@types/istanbul-reports	3.0.4	MIT
+QuMail_App	@types/json-schema	7.0.15	MIT
+QuMail_App	@types/json5	0.0.29	MIT
+QuMail_App	@types/node	26.6.6	MIT
+QuMail_App	@types/react	19.3.0	MIT
+QuMail_App	@types/yargs	17.0.35	MIT
+QuMail_App	@types/yargs-parser	21.0.3	MIT
+QuMail_App	@typescript-eslint/eslint-plugin	8.76.0	MIT
+QuMail_App	@typescript-eslint/parser	8.76.0	MIT
+QuMail_App	@typescript-eslint/project-service	8.76.0	MIT
+QuMail_App	@typescript-eslint/scope-manager	8.76.0	MIT
+QuMail_App	@typescript-eslint/tsconfig-utils	8.76.0	MIT
+QuMail_App	@typescript-eslint/type-utils	8.76.0	MIT
+QuMail_App	@typescript-eslint/types	8.76.0	MIT
+QuMail_App	@typescript-eslint/typescript-estree	8.76.0	MIT
+QuMail_App	@typescript-eslint/utils	8.76.0	MIT
+QuMail_App	@typescript-eslint/visitor-keys	8.76.0	MIT
+QuMail_App	@ungap/structured-clone	1.4.0	ISC
+QuMail_App	@unrs/resolver-binding-android-arm-eabi	1.13.0	MIT
+QuMail_App	@unrs/resolver-binding-android-arm64	1.13.0	MIT
+QuMail_App	@unrs/resolver-binding-darwin-arm64	1.13.0	MIT
+QuMail_App	@unrs/resolver-binding-darwin-x64	1.13.0	MIT
+QuMail_App	@unrs/resolver-binding-freebsd-x64	1.13.0	MIT
+QuMail_App	@unrs/resolver-binding-linux-arm-gnueabihf	1.13.0	MIT
+QuMail_App	@unrs/resolver-binding-linux-arm-musleabihf	1.13.0	MIT
+QuMail_App	@unrs/resolver-binding-linux-arm64-gnu	1.13.0	MIT
+QuMail_App	@unrs/resolver-binding-linux-arm64-musl	1.13.0	MIT
+QuMail_App	@unrs/resolver-binding-linux-loong64-gnu	1.13.0	MIT
+QuMail_App	@unrs/resolver-binding-linux-loong64-musl	1.13.0	MIT
+QuMail_App	@unrs/resolver-binding-linux-ppc64-gnu	1.13.0	MIT
+QuMail_App	@unrs/resolver-binding-linux-riscv64-gnu	1.13.0	MIT
+QuMail_App	@unrs/resolver-binding-linux-riscv64-musl	1.13.0	MIT
+QuMail_App	@unrs/resolver-binding-linux-s390x-gnu	1.13.0	MIT
+QuMail_App	@unrs/resolver-binding-linux-x64-gnu	1.13.0	MIT
+QuMail_App	@unrs/resolver-binding-linux-x64-musl	1.13.0	MIT
+QuMail_App	@unrs/resolver-binding-openharmony-arm64	1.13.0	MIT
+QuMail_App	@unrs/resolver-binding-win32-arm64-msvc	1.13.0	MIT
+QuMail_App	@unrs/resolver-binding-win32-ia32-msvc	1.13.0	MIT
+QuMail_App	@unrs/resolver-binding-win32-x64-msvc	1.13.0	MIT
+QuMail_App	@xmldom/xmldom	0.8.15	MIT
+QuMail_App	@xmldom/xmldom	0.9.12	MIT
+QuMail_App	accepts	1.3.8	MIT
+QuMail_App	accepts	2.0.0	MIT
+QuMail_App	acorn	8.19.0	MIT
+QuMail_App	acorn-jsx	5.3.2	MIT
+QuMail_App	agent-base	7.1.4	MIT
+QuMail_App	agent-cli-detector	0.1.7	MIT
+QuMail_App	ajv	6.15.0	MIT
+QuMail_App	anser	1.4.10	MIT
+QuMail_App	ansi-escapes	4.3.2	MIT
+QuMail_App	ansi-regex	4.1.1	MIT
+QuMail_App	ansi-regex	5.0.1	MIT
+QuMail_App	ansi-styles	3.2.1	MIT
+QuMail_App	ansi-styles	3.2.1	MIT
+QuMail_App	ansi-styles	4.3.0	MIT
+QuMail_App	ansi-styles	5.2.0	MIT
+QuMail_App	any-promise	1.3.0	MIT
+QuMail_App	anymatch	3.1.3	ISC
+QuMail_App	arg	5.0.2	MIT
+QuMail_App	argparse	2.0.1	Python-2.0
+QuMail_App	array-buffer-byte-length	1.0.2	MIT
+QuMail_App	array-includes	3.2.1	MIT
+QuMail_App	array-timsort	1.0.3	MIT
+QuMail_App	array.prototype.findlast	1.2.5	MIT
+QuMail_App	array.prototype.findlastindex	1.2.6	MIT
+QuMail_App	array.prototype.flat	1.3.3	MIT
+QuMail_App	array.prototype.flatmap	1.3.3	MIT
+QuMail_App	array.prototype.tosorted	1.1.4	MIT
+QuMail_App	arraybuffer.prototype.slice	1.0.4	MIT
+QuMail_App	asap	2.0.6	MIT
+QuMail_App	async-function	1.0.0	MIT
+QuMail_App	available-typed-arrays	1.0.7	MIT
+QuMail_App	babel-plugin-polyfill-corejs2	0.4.17	MIT
+QuMail_App	babel-plugin-polyfill-corejs3	0.13.0	MIT
+QuMail_App	babel-plugin-polyfill-regenerator	0.6.8	MIT
+QuMail_App	babel-plugin-react-compiler	1.0.0	MIT
+QuMail_App	babel-plugin-react-native-web	0.21.4	MIT
+QuMail_App	babel-plugin-syntax-hermes-parser	0.36.0	MIT
+QuMail_App	babel-plugin-transform-flow-enums	0.0.2	MIT
+QuMail_App	babel-preset-expo	58.0.25	MIT
+QuMail_App	balanced-match	1.0.2	MIT
+QuMail_App	balanced-match	1.0.2	MIT
+QuMail_App	balanced-match	1.0.2	MIT
+QuMail_App	balanced-match	1.0.2	MIT
+QuMail_App	balanced-match	1.0.2	MIT
+QuMail_App	balanced-match	4.0.4	MIT
+QuMail_App	base64-js	1.5.1	MIT
+QuMail_App	baseline-browser-mapping	2.11.37	Apache-2.0
+QuMail_App	big-integer	1.6.52	Unlicense
+QuMail_App	binary-extensions	2.3.0	MIT
+QuMail_App	boolbase	1.0.0	ISC
+QuMail_App	bplist-creator	0.1.0	MIT
+QuMail_App	bplist-parser	0.3.1	MIT
+QuMail_App	brace-expansion	1.1.22	MIT
+QuMail_App	brace-expansion	1.1.22	MIT
+QuMail_App	brace-expansion	1.1.22	MIT
+QuMail_App	brace-expansion	1.1.22	MIT
+QuMail_App	brace-expansion	1.1.22	MIT
+QuMail_App	brace-expansion	5.0.13	MIT
+QuMail_App	braces	3.0.3	MIT
+QuMail_App	browserslist	4.29.5	MIT
+QuMail_App	bser	2.1.2	MIT
+QuMail_App	buffer-from	1.1.2	MIT
+QuMail_App	bytes	3.1.2	MIT
+QuMail_App	call-bind	1.0.9	MIT
+QuMail_App	call-bind-apply-helpers	1.0.2	MIT
+QuMail_App	call-bound	1.0.4	MIT
+QuMail_App	callsites	3.1.0	MIT
+QuMail_App	camelcase	6.3.0	MIT
+QuMail_App	camelcase-css	2.0.1	MIT
+QuMail_App	caniuse-lite	1.0.30001826	CC-BY-4.0
+QuMail_App	chalk	2.4.2	MIT
+QuMail_App	chalk	2.4.2	MIT
+QuMail_App	chalk	4.1.2	MIT
+QuMail_App	chokidar	3.6.0	MIT
+QuMail_App	ci-info	3.9.0	MIT
+QuMail_App	cli-cursor	2.1.0	MIT
+QuMail_App	cli-spinners	2.9.2	MIT
+QuMail_App	cliui	8.0.1	ISC
+QuMail_App	clone	1.0.4	MIT
+QuMail_App	clsx	2.1.1	MIT
+QuMail_App	color-convert	1.9.3	MIT
+QuMail_App	color-convert	1.9.3	MIT
+QuMail_App	color-convert	2.0.1	MIT
+QuMail_App	color-name	1.1.3	MIT
+QuMail_App	color-name	1.1.3	MIT
+QuMail_App	color-name	1.1.4	MIT
+QuMail_App	commander	12.1.0	MIT
+QuMail_App	commander	2.20.3	MIT
+QuMail_App	commander	4.1.1	MIT
+QuMail_App	commander	7.2.0	MIT
+QuMail_App	comment-json	4.6.2	MIT
+QuMail_App	compressible	2.0.18	MIT
+QuMail_App	compression	1.8.2	MIT
+QuMail_App	concat-map	0.0.1	MIT
+QuMail_App	connect	3.7.0	MIT
+QuMail_App	content-type	2.1.0	MIT
+QuMail_App	convert-source-map	2.0.0	MIT
+QuMail_App	core-js-compat	3.51.0	MIT
+QuMail_App	cross-spawn	7.0.6	MIT
+QuMail_App	css-select	5.2.2	BSD-2-Clause
+QuMail_App	css-tree	1.1.3	MIT
+QuMail_App	css-what	6.2.2	BSD-2-Clause
+QuMail_App	csstype	3.2.3	MIT
+QuMail_App	data-view-buffer	1.0.2	MIT
+QuMail_App	data-view-byte-length	1.0.2	MIT
+QuMail_App	data-view-byte-offset	1.0.1	MIT
+QuMail_App	debug	2.6.9	MIT
+QuMail_App	debug	2.6.9	MIT
+QuMail_App	debug	2.6.9	MIT
+QuMail_App	debug	2.6.9	MIT
+QuMail_App	debug	3.2.7	MIT
+QuMail_App	debug	3.2.7	MIT
+QuMail_App	debug	3.2.7	MIT
+QuMail_App	debug	3.2.7	MIT
+QuMail_App	debug	4.4.3	MIT
+QuMail_App	deep-is	0.1.4	MIT
+QuMail_App	defaults	1.0.4	MIT
+QuMail_App	define-data-property	1.1.4	MIT
+QuMail_App	define-lazy-prop	2.0.0	MIT
+QuMail_App	define-properties	1.2.1	MIT
+QuMail_App	depd	2.0.0	MIT
+QuMail_App	destroy	1.2.0	MIT
+QuMail_App	detect-libc	1.0.3	Apache-2.0
+QuMail_App	detect-libc	2.1.2	Apache-2.0
+QuMail_App	didyoumean	1.2.2	Apache-2.0
+QuMail_App	dlv	1.1.3	MIT
+QuMail_App	dnssd-advertise	1.1.6	MIT
+QuMail_App	doctrine	2.1.0	Apache-2.0
+QuMail_App	dom-serializer	2.0.0	MIT
+QuMail_App	domelementtype	2.3.0	BSD-2-Clause
+QuMail_App	domhandler	5.0.3	BSD-2-Clause
+QuMail_App	domutils	3.2.2	BSD-2-Clause
+QuMail_App	dunder-proto	1.0.1	MIT
+QuMail_App	ee-first	1.1.1	MIT
+QuMail_App	electron-to-chromium	1.5.486	ISC
+QuMail_App	emoji-regex	8.0.0	MIT
+QuMail_App	encodeurl	1.0.4	MIT
+QuMail_App	encodeurl	2.0.3	MIT
+QuMail_App	encodeurl	2.0.3	MIT
+QuMail_App	entities	4.5.0	BSD-2-Clause
+QuMail_App	error-stack-parser	2.1.4	MIT
+QuMail_App	es-abstract	1.24.2	MIT
+QuMail_App	es-abstract-get	1.0.0	MIT
+QuMail_App	es-define-property	1.0.1	MIT
+QuMail_App	es-errors	1.3.0	MIT
+QuMail_App	es-iterator-helpers	1.4.0	MIT
+QuMail_App	es-object-atoms	1.1.2	MIT
+QuMail_App	es-set-tostringtag	2.1.0	MIT
+QuMail_App	es-shim-unscopables	1.1.0	MIT
+QuMail_App	es-to-primitive	1.3.4	MIT
+QuMail_App	escalade	3.2.0	MIT
+QuMail_App	escape-html	1.0.3	MIT
+QuMail_App	escape-string-regexp	1.0.5	MIT
+QuMail_App	escape-string-regexp	4.0.0	MIT
+QuMail_App	eslint	9.39.5	MIT
+QuMail_App	eslint-config-expo	58.0.4	MIT
+QuMail_App	eslint-import-resolver-node	0.3.10	MIT
+QuMail_App	eslint-import-resolver-typescript	3.10.1	ISC
+QuMail_App	eslint-module-utils	2.14.0	MIT
+QuMail_App	eslint-plugin-expo	1.3.0	MIT
+QuMail_App	eslint-plugin-import	2.32.0	MIT
+QuMail_App	eslint-plugin-react	7.37.5	MIT
+QuMail_App	eslint-plugin-react-hooks	7.1.1	MIT
+QuMail_App	eslint-scope	8.4.0	BSD-2-Clause
+QuMail_App	eslint-visitor-keys	3.4.3	Apache-2.0
+QuMail_App	eslint-visitor-keys	4.2.1	Apache-2.0
+QuMail_App	eslint-visitor-keys	5.0.1	Apache-2.0
+QuMail_App	espree	10.4.0	BSD-2-Clause
+QuMail_App	esprima	4.0.1	BSD-2-Clause
+QuMail_App	esquery	1.7.0	BSD-3-Clause
+QuMail_App	esrecurse	4.3.0	BSD-2-Clause
+QuMail_App	estraverse	5.3.0	BSD-2-Clause
+QuMail_App	esutils	2.0.3	BSD-2-Clause
+QuMail_App	etag	1.8.1	MIT
+QuMail_App	expo	58.0.25	MIT
+QuMail_App	expo-application	58.1.2	MIT
+QuMail_App	expo-asset	58.0.21	MIT
+QuMail_App	expo-auth-session	58.0.18	MIT
+QuMail_App	expo-constants	58.0.16	MIT
+QuMail_App	expo-constants	58.0.16	MIT
+QuMail_App	expo-crypto	58.0.8	MIT
+QuMail_App	expo-document-picker	58.0.5	MIT
+QuMail_App	expo-file-system	58.0.18	MIT
+QuMail_App	expo-font	58.0.12	MIT
+QuMail_App	expo-keep-awake	58.0.4	MIT
+QuMail_App	expo-linking	58.0.17	MIT
+QuMail_App	expo-local-authentication	58.0.3	MIT
+QuMail_App	expo-modules-autolinking	58.1.0	MIT
+QuMail_App	expo-modules-cli	0.5.0	MIT
+QuMail_App	expo-modules-core	58.1.0	MIT
+QuMail_App	expo-modules-jsi	58.0.23	MIT
+QuMail_App	expo-modules-macros	0.33.0	MIT
+QuMail_App	expo-secure-store	58.0.3	MIT
+QuMail_App	expo-server	58.1.0	MIT
+QuMail_App	expo-status-bar	58.0.5	MIT
+QuMail_App	expo-web-browser	58.0.8	MIT
+QuMail_App	exponential-backoff	3.1.3	Apache-2.0
+QuMail_App	fast-deep-equal	3.1.3	MIT
+QuMail_App	fast-glob	3.3.3	MIT
+QuMail_App	fast-json-stable-stringify	2.1.0	MIT
+QuMail_App	fast-levenshtein	2.0.6	MIT
+QuMail_App	fastq	1.20.3	ISC
+QuMail_App	fb-dotslash	0.5.8	(MIT OR Apache-2.0)
+QuMail_App	fb-watchman	2.0.4	MIT
+QuMail_App	fdir	6.5.0	MIT
+QuMail_App	fetch-nodeshim	0.4.10	MIT
+QuMail_App	file-entry-cache	8.0.0	MIT
+QuMail_App	fill-range	7.1.1	MIT
+QuMail_App	finalhandler	1.1.2	MIT
+QuMail_App	find-up	5.0.0	MIT
+QuMail_App	flat-cache	4.0.1	MIT
+QuMail_App	flatted	3.6.1	ISC
+QuMail_App	flow-enums-runtime	0.0.6	MIT
+QuMail_App	flow-estree	0.327.0	MIT
+QuMail_App	flow-estree	0.327.0	MIT
+QuMail_App	flow-estree	0.327.0	MIT
+QuMail_App	flow-estree	0.327.0	MIT
+QuMail_App	flow-estree	0.331.0	MIT
+QuMail_App	flow-parser	0.327.0	MIT
+QuMail_App	flow-parser	0.327.0	MIT
+QuMail_App	flow-parser	0.327.0	MIT
+QuMail_App	flow-parser	0.327.0	MIT
+QuMail_App	flow-parser	0.331.0	MIT
+QuMail_App	for-each	0.3.5	MIT
+QuMail_App	fresh	0.5.2	MIT
+QuMail_App	fsevents	2.3.3	MIT
+QuMail_App	function-bind	1.1.2	MIT
+QuMail_App	function.prototype.name	1.2.0	MIT
+QuMail_App	functions-have-names	1.2.3	MIT
+QuMail_App	generator-function	2.0.1	MIT
+QuMail_App	gensync	1.0.0-beta.2	MIT
+QuMail_App	get-caller-file	2.0.5	ISC
+QuMail_App	get-intrinsic	1.3.0	MIT
+QuMail_App	get-proto	1.0.1	MIT
+QuMail_App	get-symbol-description	1.1.0	MIT
+QuMail_App	get-tsconfig	4.14.8	MIT
+QuMail_App	glob-parent	5.1.2	ISC
+QuMail_App	glob-parent	5.1.2	ISC
+QuMail_App	glob-parent	6.0.2	ISC
+QuMail_App	globals	14.0.0	MIT
+QuMail_App	globals	16.5.0	MIT
+QuMail_App	globalthis	1.0.4	MIT
+QuMail_App	gopd	1.2.0	MIT
+QuMail_App	graceful-fs	4.2.12	BlueOak-1.0.0
+QuMail_App	has-bigints	1.1.0	MIT
+QuMail_App	has-flag	3.0.0	MIT
+QuMail_App	has-flag	3.0.0	MIT
+QuMail_App	has-flag	4.0.0	MIT
+QuMail_App	has-property-descriptors	1.0.2	MIT
+QuMail_App	has-proto	1.2.0	MIT
+QuMail_App	has-symbols	1.1.0	MIT
+QuMail_App	has-tostringtag	1.0.2	MIT
+QuMail_App	hasown	2.0.4	MIT
+QuMail_App	hermes-compiler	260318099.0.5	MIT
+QuMail_App	hermes-estree	0.25.1	MIT
+QuMail_App	hermes-estree	0.36.0	MIT
+QuMail_App	hermes-parser	0.25.1	MIT
+QuMail_App	hermes-parser	0.36.0	MIT
+QuMail_App	hosted-git-info	7.0.2	ISC
+QuMail_App	http-errors	2.0.1	MIT
+QuMail_App	https-proxy-agent	7.0.6	MIT
+QuMail_App	ignore	5.3.2	MIT
+QuMail_App	ignore	7.0.18	MIT
+QuMail_App	import-fresh	3.3.1	MIT
+QuMail_App	imurmurhash	0.1.4	MIT
+QuMail_App	inherits	2.0.4	ISC
+QuMail_App	internal-slot	1.1.0	MIT
+QuMail_App	invariant	2.2.4	MIT
+QuMail_App	is-array-buffer	3.0.5	MIT
+QuMail_App	is-async-function	2.1.1	MIT
+QuMail_App	is-bigint	1.1.0	MIT
+QuMail_App	is-binary-path	2.1.0	MIT
+QuMail_App	is-boolean-object	1.2.2	MIT
+QuMail_App	is-bun-module	2.0.0	MIT
+QuMail_App	is-callable	1.2.7	MIT
+QuMail_App	is-core-module	2.18.0	MIT
+QuMail_App	is-data-view	1.0.3	MIT
+QuMail_App	is-date-object	1.1.0	MIT
+QuMail_App	is-docker	2.2.1	MIT
+QuMail_App	is-document.all	1.0.0	MIT
+QuMail_App	is-extglob	2.1.1	MIT
+QuMail_App	is-finalizationregistry	1.1.1	MIT
+QuMail_App	is-fullwidth-code-point	3.0.0	MIT
+QuMail_App	is-generator-function	1.1.2	MIT
+QuMail_App	is-glob	4.0.3	MIT
+QuMail_App	is-map	2.0.3	MIT
+QuMail_App	is-negative-zero	2.0.3	MIT
+QuMail_App	is-number	7.0.0	MIT
+QuMail_App	is-number-object	1.1.1	MIT
+QuMail_App	is-regex	1.2.1	MIT
+QuMail_App	is-set	2.0.3	MIT
+QuMail_App	is-shared-array-buffer	1.0.4	MIT
+QuMail_App	is-string	1.1.1	MIT
+QuMail_App	is-symbol	1.1.1	MIT
+QuMail_App	is-typed-array	1.1.15	MIT
+QuMail_App	is-weakmap	2.0.2	MIT
+QuMail_App	is-weakref	1.1.1	MIT
+QuMail_App	is-weakset	2.0.4	MIT
+QuMail_App	is-wsl	2.2.0	MIT
+QuMail_App	isarray	2.0.5	MIT
+QuMail_App	isexe	2.0.0	ISC
+QuMail_App	iterator.prototype	1.1.5	MIT
+QuMail_App	jest-get-type	29.6.3	MIT
+QuMail_App	jest-util	29.7.0	MIT
+QuMail_App	jest-validate	29.7.0	MIT
+QuMail_App	jest-worker	29.7.0	MIT
+QuMail_App	jimp-compact	0.16.1	MIT
+QuMail_App	jiti	1.21.7	MIT
+QuMail_App	js-tokens	4.0.0	MIT
+QuMail_App	js-yaml	4.3.2	MIT
+QuMail_App	jsc-safe-url	0.2.4	0BSD
+QuMail_App	jsesc	3.1.0	MIT
+QuMail_App	json-buffer	3.0.1	MIT
+QuMail_App	json-schema-traverse	0.4.1	MIT
+QuMail_App	json-stable-stringify-without-jsonify	1.0.1	MIT
+QuMail_App	json5	1.0.2	MIT
+QuMail_App	json5	2.2.3	MIT
+QuMail_App	jsx-ast-utils	3.3.5	MIT
+QuMail_App	keyv	4.5.4	MIT
+QuMail_App	kleur	3.0.3	MIT
+QuMail_App	lan-network	0.2.1	MIT
+QuMail_App	leven	3.1.0	MIT
+QuMail_App	levn	0.4.1	MIT
+QuMail_App	lightningcss	1.27.0	MPL-2.0
+QuMail_App	lightningcss	1.33.0	MPL-2.0
+QuMail_App	lightningcss-android-arm64	1.33.0	MPL-2.0
+QuMail_App	lightningcss-darwin-arm64	1.27.0	MPL-2.0
+QuMail_App	lightningcss-darwin-arm64	1.33.0	MPL-2.0
+QuMail_App	lightningcss-darwin-x64	1.27.0	MPL-2.0
+QuMail_App	lightningcss-darwin-x64	1.33.0	MPL-2.0
+QuMail_App	lightningcss-freebsd-x64	1.27.0	MPL-2.0
+QuMail_App	lightningcss-freebsd-x64	1.33.0	MPL-2.0
+QuMail_App	lightningcss-linux-arm-gnueabihf	1.27.0	MPL-2.0
+QuMail_App	lightningcss-linux-arm-gnueabihf	1.33.0	MPL-2.0
+QuMail_App	lightningcss-linux-arm64-gnu	1.27.0	MPL-2.0
+QuMail_App	lightningcss-linux-arm64-gnu	1.33.0	MPL-2.0
+QuMail_App	lightningcss-linux-arm64-musl	1.27.0	MPL-2.0
+QuMail_App	lightningcss-linux-arm64-musl	1.33.0	MPL-2.0
+QuMail_App	lightningcss-linux-x64-gnu	1.27.0	MPL-2.0
+QuMail_App	lightningcss-linux-x64-gnu	1.33.0	MPL-2.0
+QuMail_App	lightningcss-linux-x64-musl	1.27.0	MPL-2.0
+QuMail_App	lightningcss-linux-x64-musl	1.33.0	MPL-2.0
+QuMail_App	lightningcss-win32-arm64-msvc	1.27.0	MPL-2.0
+QuMail_App	lightningcss-win32-arm64-msvc	1.33.0	MPL-2.0
+QuMail_App	lightningcss-win32-x64-msvc	1.27.0	MPL-2.0
+QuMail_App	lightningcss-win32-x64-msvc	1.33.0	MPL-2.0
+QuMail_App	lilconfig	3.1.5	MIT
+QuMail_App	lines-and-columns	1.2.4	MIT
+QuMail_App	locate-path	6.0.0	MIT
+QuMail_App	lodash.debounce	4.0.8	MIT
+QuMail_App	lodash.merge	4.6.2	MIT
+QuMail_App	lodash.throttle	4.1.1	MIT
+QuMail_App	log-symbols	2.2.0	MIT
+QuMail_App	loose-envify	1.4.0	MIT
+QuMail_App	lru-cache	10.4.3	ISC
+QuMail_App	lru-cache	5.1.1	ISC
+QuMail_App	lucide-react-native	1.73.0	ISC
+QuMail_App	makeerror	1.0.12	BSD-3-Clause
+QuMail_App	math-intrinsics	1.1.0	MIT
+QuMail_App	mdn-data	2.0.14	CC0-1.0
+QuMail_App	memoize-one	5.2.1	MIT
+QuMail_App	merge-stream	2.0.0	MIT
+QuMail_App	merge2	1.4.1	MIT
+QuMail_App	metro	0.87.1	MIT
+QuMail_App	metro-babel-transformer	0.87.1	MIT
+QuMail_App	metro-cache	0.87.1	MIT
+QuMail_App	metro-cache-key	0.87.1	MIT
+QuMail_App	metro-config	0.87.1	MIT
+QuMail_App	metro-core	0.87.1	MIT
+QuMail_App	metro-file-map	0.87.1	MIT
+QuMail_App	metro-minify-terser	0.87.1	MIT
+QuMail_App	metro-resolver	0.87.1	MIT
+QuMail_App	metro-runtime	0.87.1	MIT
+QuMail_App	metro-source-map	0.87.1	MIT
+QuMail_App	metro-symbolicate	0.87.1	MIT
+QuMail_App	metro-transform-plugins	0.87.1	MIT
+QuMail_App	metro-transform-worker	0.87.1	MIT
+QuMail_App	micromatch	4.0.8	MIT
+QuMail_App	mime	1.6.0	MIT
+QuMail_App	mime-db	1.52.0	MIT
+QuMail_App	mime-db	1.54.0	MIT
+QuMail_App	mime-types	2.1.35	MIT
+QuMail_App	mime-types	3.0.2	MIT
+QuMail_App	mimic-fn	1.2.0	MIT
+QuMail_App	minimatch	10.2.6	BlueOak-1.0.0
+QuMail_App	minimatch	11.0.18	BlueOak-1.0.0
+QuMail_App	minimatch	3.1.5	ISC
+QuMail_App	minimatch	3.1.5	ISC
+QuMail_App	minimatch	3.1.5	ISC
+QuMail_App	minimatch	3.1.5	ISC
+QuMail_App	minimatch	3.1.5	ISC
+QuMail_App	minimist	1.2.8	MIT
+QuMail_App	ms	2.0.0	MIT
+QuMail_App	ms	2.0.0	MIT
+QuMail_App	ms	2.0.0	MIT
+QuMail_App	ms	2.0.0	MIT
+QuMail_App	ms	2.1.3	MIT
+QuMail_App	multitars	1.0.2	MIT
+QuMail_App	mz	2.7.0	MIT
+QuMail_App	nanoid	3.3.20	MIT
+QuMail_App	napi-postinstall	0.3.8	MIT
+QuMail_App	nativewind	4.2.7	MIT
+QuMail_App	natural-compare	1.4.0	MIT
+QuMail_App	negotiator	0.6.3	MIT
+QuMail_App	negotiator	0.6.4	MIT
+QuMail_App	negotiator	1.1.0	MIT
+QuMail_App	node-exports-info	1.6.2	MIT
+QuMail_App	node-forge	1.4.3	(BSD-3-Clause OR GPL-2.0)
+QuMail_App	node-int64	0.4.0	MIT
+QuMail_App	node-releases	2.0.64	MIT
+QuMail_App	normalize-path	3.0.0	MIT
+QuMail_App	noxcturnal	0.1.13	MIT
+QuMail_App	npm-package-arg	11.0.3	ISC
+QuMail_App	nth-check	2.1.1	BSD-2-Clause
+QuMail_App	nullthrows	1.1.1	MIT
+QuMail_App	ob1	0.87.1	MIT
+QuMail_App	object-assign	4.1.1	MIT
+QuMail_App	object-hash	3.0.0	MIT
+QuMail_App	object-inspect	1.14.0	MIT
+QuMail_App	object-keys	1.1.1	MIT
+QuMail_App	object.assign	4.1.7	MIT
+QuMail_App	object.entries	1.1.9	MIT
+QuMail_App	object.fromentries	2.0.8	MIT
+QuMail_App	object.groupby	1.0.3	MIT
+QuMail_App	object.values	1.2.1	MIT
+QuMail_App	on-finished	2.3.0	MIT
+QuMail_App	on-finished	2.4.2	MIT
+QuMail_App	on-headers	1.1.0	MIT
+QuMail_App	onetime	2.0.1	MIT
+QuMail_App	open	8.4.2	MIT
+QuMail_App	optionator	0.9.4	MIT
+QuMail_App	ora	3.4.0	MIT
+QuMail_App	own-keys	1.0.2	MIT
+QuMail_App	p-limit	3.1.0	MIT
+QuMail_App	p-locate	5.0.0	MIT
+QuMail_App	parent-module	1.0.1	MIT
+QuMail_App	parse-png	2.1.0	MIT
+QuMail_App	parseurl	1.3.3	MIT
+QuMail_App	path-exists	4.0.0	MIT
+QuMail_App	path-key	3.1.1	MIT
+QuMail_App	path-parse	1.0.7	MIT
+QuMail_App	picocolors	1.1.1	ISC
+QuMail_App	picomatch	2.3.2	MIT
+QuMail_App	picomatch	4.0.7	MIT
+QuMail_App	picomatch	4.0.7	MIT
+QuMail_App	pirates	4.0.7	MIT
+QuMail_App	plist	3.1.1	MIT
+QuMail_App	pngjs	3.4.0	MIT
+QuMail_App	possible-typed-array-names	1.1.0	MIT
+QuMail_App	postcss	8.5.33	MIT
+QuMail_App	postcss-import	15.1.0	MIT
+QuMail_App	postcss-js	4.1.0	MIT
+QuMail_App	postcss-load-config	6.0.1	MIT
+QuMail_App	postcss-nested	6.2.0	MIT
+QuMail_App	postcss-selector-parser	6.1.6	MIT
+QuMail_App	postcss-value-parser	4.2.0	MIT
+QuMail_App	prelude-ls	1.2.1	MIT
+QuMail_App	pretty-format	29.7.0	MIT
+QuMail_App	proc-log	4.2.0	ISC
+QuMail_App	progress	2.0.3	MIT
+QuMail_App	promise	8.3.0	MIT
+QuMail_App	prompts	2.4.2	MIT
+QuMail_App	prop-types	15.8.1	MIT
+QuMail_App	punycode	2.3.1	MIT
+QuMail_App	queue-microtask	1.2.3	MIT
+QuMail_App	range-parser	1.2.1	MIT
+QuMail_App	react	19.3.0	MIT
+QuMail_App	react-devtools-core	6.1.5	MIT
+QuMail_App	react-is	16.13.1	MIT
+QuMail_App	react-is	18.3.1	MIT
+QuMail_App	react-native	0.88.1	MIT
+QuMail_App	react-native-css-interop	0.2.7	MIT
+QuMail_App	react-native-is-edge-to-edge	1.3.1	MIT
+QuMail_App	react-native-reanimated	4.7.1	MIT
+QuMail_App	react-native-safe-area-context	5.11.1	MIT
+QuMail_App	react-native-svg	15.16.1	MIT
+QuMail_App	react-native-worklets	0.13.1	MIT
+QuMail_App	react-refresh	0.14.2	MIT
+QuMail_App	read-cache	1.0.2	MIT
+QuMail_App	readdirp	3.6.0	MIT
+QuMail_App	reflect.getprototypeof	1.0.10	MIT
+QuMail_App	regenerate	1.5.0	MIT
+QuMail_App	regenerate-unicode-properties	10.3.0	MIT
+QuMail_App	regenerator-runtime	0.13.11	MIT
+QuMail_App	regexp.prototype.flags	1.5.4	MIT
+QuMail_App	regexpu-core	6.5.4	MIT
+QuMail_App	regjsgen	0.8.0	MIT
+QuMail_App	regjsparser	0.14.1	BSD-2-Clause
+QuMail_App	require-directory	2.1.1	MIT
+QuMail_App	resolve	1.22.14	MIT
+QuMail_App	resolve	2.0.0-next.7	MIT
+QuMail_App	resolve	2.0.0-next.7	MIT
+QuMail_App	resolve-from	4.0.0	MIT
+QuMail_App	resolve-from	5.0.0	MIT
+QuMail_App	resolve-pkg-maps	1.0.0	MIT
+QuMail_App	resolve-workspace-root	2.0.1	MIT
+QuMail_App	restore-cursor	2.0.0	MIT
+QuMail_App	reusify	1.1.0	MIT
+QuMail_App	run-parallel	1.2.0	MIT
+QuMail_App	safe-array-concat	1.1.4	MIT
+QuMail_App	safe-buffer	5.2.1	MIT
+QuMail_App	safe-push-apply	1.0.0	MIT
+QuMail_App	safe-regex-test	1.1.0	MIT
+QuMail_App	sandbox-cli-detector	0.2.0	MIT
+QuMail_App	sax	1.6.1	BlueOak-1.0.0
+QuMail_App	scheduler	0.28.0	MIT
+QuMail_App	semver	6.3.2	ISC
+QuMail_App	semver	6.3.2	ISC
+QuMail_App	semver	6.3.2	ISC
+QuMail_App	semver	6.3.2	ISC
+QuMail_App	semver	6.3.2	ISC
+QuMail_App	semver	6.3.2	ISC
+QuMail_App	semver	6.3.2	ISC
+QuMail_App	semver	6.3.2	ISC
+QuMail_App	semver	6.3.2	ISC
+QuMail_App	semver	7.8.6	ISC
+QuMail_App	send	0.19.2	MIT
+QuMail_App	serialize-error	2.1.0	MIT
+QuMail_App	serve-static	1.16.3	MIT
+QuMail_App	set-function-length	1.2.2	MIT
+QuMail_App	set-function-name	2.0.2	MIT
+QuMail_App	set-proto	1.0.0	MIT
+QuMail_App	setprototypeof	1.2.0	ISC
+QuMail_App	shebang-command	2.0.0	MIT
+QuMail_App	shebang-regex	3.0.0	MIT
+QuMail_App	shell-quote	1.12.0	MIT
+QuMail_App	side-channel	1.1.1	MIT
+QuMail_App	side-channel-list	1.0.1	MIT
+QuMail_App	side-channel-map	1.0.1	MIT
+QuMail_App	side-channel-weakmap	1.0.2	MIT
+QuMail_App	signal-exit	3.0.7	ISC
+QuMail_App	simple-plist	1.3.1	MIT
+QuMail_App	sisteransi	1.0.5	MIT
+QuMail_App	slugify	1.6.9	MIT
+QuMail_App	source-map	0.5.7	BSD-3-Clause
+QuMail_App	source-map	0.6.1	BSD-3-Clause
+QuMail_App	source-map	0.6.1	BSD-3-Clause
+QuMail_App	source-map-js	1.2.2	BSD-3-Clause
+QuMail_App	source-map-support	0.5.21	MIT
+QuMail_App	stable-hash	0.0.5	MIT
+QuMail_App	stackframe	1.3.4	MIT
+QuMail_App	stacktrace-parser	0.1.11	MIT
+QuMail_App	statuses	1.5.0	MIT
+QuMail_App	statuses	2.0.2	MIT
+QuMail_App	statuses	2.0.2	MIT
+QuMail_App	stop-iteration-iterator	1.1.0	MIT
+QuMail_App	stream-buffers	2.2.0	Unlicense
+QuMail_App	string-width	4.2.3	MIT
+QuMail_App	string.prototype.matchall	4.1.0	MIT
+QuMail_App	string.prototype.repeat	1.0.0	MIT
+QuMail_App	string.prototype.trim	1.2.11	MIT
+QuMail_App	string.prototype.trimend	1.0.10	MIT
+QuMail_App	string.prototype.trimstart	1.0.8	MIT
+QuMail_App	strip-ansi	5.2.0	MIT
+QuMail_App	strip-ansi	6.0.1	MIT
+QuMail_App	strip-bom	3.0.0	MIT
+QuMail_App	strip-json-comments	3.1.1	MIT
+QuMail_App	structured-headers	0.4.1	MIT
+QuMail_App	sucrase	3.35.1	MIT
+QuMail_App	supports-color	5.5.0	MIT
+QuMail_App	supports-color	5.5.0	MIT
+QuMail_App	supports-color	7.2.0	MIT
+QuMail_App	supports-color	8.1.1	MIT
+QuMail_App	supports-hyperlinks	2.3.0	MIT
+QuMail_App	supports-preserve-symlinks-flag	1.0.0	MIT
+QuMail_App	tailwind-merge	3.7.0	MIT
+QuMail_App	tailwindcss	3.4.19	MIT
+QuMail_App	terminal-link	2.1.1	MIT
+QuMail_App	terser	5.51.2	BSD-2-Clause
+QuMail_App	thenify	3.3.1	MIT
+QuMail_App	thenify-all	1.6.0	MIT
+QuMail_App	throat	5.0.0	MIT
+QuMail_App	tinyglobby	0.2.17	MIT
+QuMail_App	tmpl	1.0.5	BSD-3-Clause
+QuMail_App	to-regex-range	5.0.1	MIT
+QuMail_App	toidentifier	1.0.1	MIT
+QuMail_App	toqr	0.1.1	MIT
+QuMail_App	ts-api-utils	2.5.0	MIT
+QuMail_App	ts-interface-checker	0.1.13	Apache-2.0
+QuMail_App	tsconfig-paths	3.15.0	MIT
+QuMail_App	type-check	0.4.0	MIT
+QuMail_App	type-fest	0.21.3	(MIT OR CC0-1.0)
+QuMail_App	type-fest	0.7.1	(MIT OR CC0-1.0)
+QuMail_App	typed-array-buffer	1.0.3	MIT
+QuMail_App	typed-array-byte-length	1.0.3	MIT
+QuMail_App	typed-array-byte-offset	1.0.5	MIT
+QuMail_App	typed-array-length	1.0.8	MIT
+QuMail_App	typescript	6.0.3	Apache-2.0
+QuMail_App	unbox-primitive	1.1.0	MIT
+QuMail_App	undici-types	8.9.0	MIT
+QuMail_App	unicode-canonical-property-names-ecmascript	2.0.1	MIT
+QuMail_App	unicode-match-property-ecmascript	2.0.0	MIT
+QuMail_App	unicode-match-property-value-ecmascript	2.2.1	MIT
+QuMail_App	unicode-property-aliases-ecmascript	2.2.0	MIT
+QuMail_App	unpipe	1.0.0	MIT
+QuMail_App	unrs-resolver	1.13.0	MIT
+QuMail_App	update-browserslist-db	1.3.4	MIT
+QuMail_App	uri-js	4.4.1	BSD-2-Clause
+QuMail_App	util-deprecate	1.0.2	MIT
+QuMail_App	utils-merge	1.0.1	MIT
+QuMail_App	validate-npm-package-name	5.0.1	ISC
+QuMail_App	vary	1.1.2	MIT
+QuMail_App	vlq	1.0.1	MIT
+QuMail_App	walker	1.0.8	Apache-2.0
+QuMail_App	wcwidth	1.0.1	MIT
+QuMail_App	whatwg-fetch	3.6.20	MIT
+QuMail_App	whatwg-url-minimum	0.2.0	MIT
+QuMail_App	which	2.0.2	ISC
+QuMail_App	which-boxed-primitive	1.1.1	MIT
+QuMail_App	which-builtin-type	1.2.1	MIT
+QuMail_App	which-collection	1.0.2	MIT
+QuMail_App	which-typed-array	1.1.24	MIT
+QuMail_App	word-wrap	1.2.5	MIT
+QuMail_App	wrap-ansi	7.0.0	MIT
+QuMail_App	ws	7.5.14	MIT
+QuMail_App	ws	8.23.0	MIT
+QuMail_App	xcode	4.0.0	Apache-2.0
+QuMail_App	xml2js	0.6.0	MIT
+QuMail_App	xmlbuilder	11.0.1	MIT
+QuMail_App	xmlbuilder	15.1.1	MIT
+QuMail_App	y18n	5.0.8	ISC
+QuMail_App	yallist	3.1.1	ISC
+QuMail_App	yargs	17.7.3	MIT
+QuMail_App	yargs-parser	21.1.1	ISC
+QuMail_App	yocto-queue	0.1.0	MIT
+QuMail_App	zod	4.6.7	MIT
+QuMail_App	zod-validation-error	4.0.2	MIT

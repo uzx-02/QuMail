@@ -1,0 +1,40 @@
+{
+  "expo": {
+    "name": "QuMail Test",
+    "slug": "qumail-test",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": [
+      "qumail-test",
+      "com.qumail.test"
+    ],
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.qumail.test",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#0A0D14"
+      },
+      "predictiveBackGestureEnabled": false,
+      "softwareKeyboardLayoutMode": "pan"
+    },
+    "plugins": [
+      [
+        "expo-local-authentication",
+        {
+          "faceDetectorSettings": {}
+        }
+      ],
+      [
+        "expo-secure-store",
+        {
+          "faceIDPermission": "Allow QuMail to access your biometric credentials to unlock the quantum vault."
+        }
+      ]
+    ]
+  }
+}

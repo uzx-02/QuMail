@@ -1,0 +1,12 @@
+('accounts', ['account_id', 'auth_provider', 'google_binding_id', 'qumail_identity_id', 'created_at', 'updated_at'])
+('devices', ['device_id', 'account_id', 'device_label', 'fingerprint', 'public_key_bundle', 'key_generation', 'created_at', 'last_seen_at', 'revoked'])
+('sessions', ['session_token_hash', 'account_id', 'device_id', 'scope', 'expires_at', 'created_at'])
+('directory_nonces', ['nonce_hash', 'expires_at', 'created_at'])
+('directory_lookup_limits', ['requester_id', 'created_at'])
+('email_challenges', ['challenge_id', 'account_id', 'otp_hash', 'attempts', 'expires_at', 'created_at', 'challenge_salt', 'challenge_type'])
+('tombstones', ['fingerprint_hash', 'revoked_at', 'expires_at'])
+('weblinks', ['link_id', 'sender_account_id', 'encrypted_payload', 'iv_hex', 'has_passcode', 'passcode_hash', 'passcode_salt_hex', 'failed_passcode_attempts', 'lockout_until', 'max_views', 'view_count', 'burn_after_read', 'expires_at', 'created_at', 'is_burned', 'recipient_email_hash', 'recipient_email_salt', 'has_email_otp', 'otp_verified'])
+('weblink_attachments', ['link_id', 'attachment_id', 'encrypted_filename', 'filename_iv_b64', 'plaintext_size', 'chunk_count', 'created_at'])
+('weblink_attachment_chunks', ['link_id', 'attachment_id', 'chunk_index', 'iv_b64', 'ciphertext'])
+('weblink_access_grants', ['grant_hash', 'link_id', 'expires_at', 'created_at'])
+Local state table counts: [(0,)]
