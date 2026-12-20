@@ -1,4 +1,10 @@
 import { LanguageOption } from '../types';
+import firstRunEnglish from './firstRun.en.json';
+
+// Hindi and Marathi use the complete English guide until reviewed translations exist.
+const guides: Partial<Record<LanguageOption, typeof firstRunEnglish>> = {en: firstRunEnglish};
+export const firstRunCopy = (language?: LanguageOption) => guides[language || 'en'] ?? firstRunEnglish;
+
 
 export const LANGUAGE_OPTIONS: { value: LanguageOption; label: string }[] = [
   { value: 'en', label: 'English' },

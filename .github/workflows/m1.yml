@@ -101,6 +101,8 @@ jobs:
           package-manager-cache: false
       - run: npm ci
       - run: npx tsc --noEmit
+      - if: matrix.project == 'QuMail/frontend'
+        run: node --test tests/first-run.test.mjs
       - if: matrix.project == 'QuMail_App'
         run: node --test tests/*.test.mjs
       - if: matrix.project == 'QuMail/cloud_directory'
