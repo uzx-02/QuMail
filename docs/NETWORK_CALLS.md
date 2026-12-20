@@ -4,8 +4,10 @@ The clients send email through the configured mailbox and use the configured dir
 
 | Destination | When and why | Data sent |
 | --- | --- | --- |
-| Google Accounts, OAuth, OpenID and Google APIs | Sign-in, token refresh, account identity and Gmail sync | Client ID, consent scopes, authorization code and PKCE verifier or refresh token at the token endpoint. Google receives its own access token for API calls. |
+| Google Accounts, OAuth, OpenID and Google APIs | Sign-in, token refresh, account identity and Gmail sync | Client ID, Desktop client secret at the token endpoint, consent scopes, authorization code and PKCE verifier or refresh token at the token endpoint. Google receives its own access token for API calls. |
 | Gmail IMAP, SMTP and REST or a manually configured mailbox | Send and receive | Mail credentials, routing headers, mailbox queries and message bytes. Standard messages and WebLink invitations are visible to the provider. |
+| Group server address | Only **Check and continue** triggers a setup GET to `/api/v1/health` over HTTPS without redirects | DNS lookup and normal connection metadata. No invitation, account, tokens or credentials. Success checks availability only. |
+| Google Cloud, Google help and account management | A guide or permission button opens a fixed page in the system browser on click | Normal browser headers and existing Google cookies may identify the browser session. No invitation data in the URL. Destinations are listed in [setup_bridge.py](../QuMail/core/setup_bridge.py). |
 | Configured Worker | Enrollment, lookup, encrypted link storage and retrieval | Google ID token for enrollment, device identity, public certificate and proof. Subsequent requests use directory sessions. Lookup includes the contact address. WebLinks send ciphertext and access controls. |
 | huggingface.co and its model download redirects | User requests offline translation model installation | Model and file names, HTTP client metadata. Translation runs locally. No mail text is uploaded. |
 | Contact domain or openpgpkey subdomain | Desktop Settings → General → OpenPGP key discovery (off by default), or an explicitly supplied WKD provider | Address domain, local part and WKD hash. Automatic discovery is off because this identifies the contact. |

@@ -77,3 +77,9 @@ python -c "from pathlib import Path; [p.write_bytes(p.read_text(encoding='utf-8'
 ```
 
 Review the pinned versions and hashes, then install with the hashed development lock as described above. Dependabot watches the packaging directory for input changes. Regenerate and commit the applicable locks with each input change.
+
+## Windows first-run guide
+
+Edit [the English catalog](../../QuMail/frontend/src/lib/firstRun.en.json) and regenerate the marked guide sections from the repository root with `python tools/generate_first_run_docs.py`. Run `python tools/generate_first_run_docs.py --check` to check for drift. The browser destinations are fixed in [setup_bridge.py](../../QuMail/core/setup_bridge.py). Keep real credentials and invitations out of examples and test output.
+
+From QuMail/frontend after npm ci, run `node --test tests/first-run.test.mjs` with Chrome or Edge installed. Set CHROME_BIN to the executable if needed. This exercises React with a simulated bridge. Review Google consent in a separate live test.

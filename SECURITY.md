@@ -8,6 +8,9 @@ Use **Security → Report a vulnerability** in the project's GitHub repository t
 
 ## Known limitations
 
+- Anyone holding an invitation can use the group’s Google client. Share it privately through a trusted channel. It can carry the server address, so compare the confirmation code independently. The checksum cannot authenticate the sender. Signed invitations are planned.
+- Windows stores new setup using Windows account protection. Keep downloaded and legacy files private. Removing active setup does not erase those files.
+
 - Mail providers can see routing metadata, including correspondents and timing.
 - Gmail sign-in requests broad mailbox access.
 - The directory receives email addresses, device IDs and public certificates.
