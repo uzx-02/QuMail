@@ -110,9 +110,132 @@ def test_setup_storage_and_skip(monkeypatch):
 
 
 def test_scope_comparison():
-    gmail._check_permissions("openid email profile https://mail.google.com/")
-    with pytest.raises(gmail.GmailAuthError, match="every permission"):
-        gmail._check_permissions("openid email")
+    for granted in (
+        None,
+        "openid email profile https://mail.google.com/",
+        "https://mail.google.com/ https://www.googleapis.com/auth/userinfo.profile https://www.googleapis.com/auth/userinfo.email openid",
+        "email https://mail.google.com/ profile openid",
+        ["https://www.googleapis.com/auth/userinfo.email", "openid", "https://mail.google.com/", "profile"],
+        "openid email profile https://mail.google.com/ https://www.googleapis.com/auth/extra",
+    ):
+        gmail._check_permissions(granted)
+    for incomplete in (
+        "",
+        "openid email",
+        "openid email profile",
+        "https://mail.google.com/ openid email",
+        "https://mail.google.com/ email profile",
+    ):
+        with pytest.raises(gmail.GmailAuthError, match="every permission") as exc:
+            gmail._check_permissions(incomplete)
+        assert exc.value.code == "PARTIAL_CONSENT"
+        assert exc.value.stage == "scope_check"
+
+
+def test_oauth_warning_and_stage_diagnostics_never_log_secrets(monkeypatch, caplog):
+    secret = secrets.token_urlsafe(24)
+    fake_code = "4/" + secrets.token_urlsafe(24)
+    group.store(group.pair(CLIENT, secret))
+
+    class FakeScopeWarning(Warning):
+        new_scope = ["openid", "email"]
+
+    def warn_fetch(*a, **kw):
+        raise FakeScopeWarning(f"Scope changed; client_secret={secret} code={fake_code}")
+
+    monkeypatch.setattr(gmail.InstalledAppFlow, "from_client_config",
+                        lambda *a, **kw: SimpleNamespace(
+                            redirect_uri="", code_verifier="",
+                            authorization_url=lambda **kw: ("https://accounts.google.com/o/oauth2/auth", kw.get("state", "s")),
+                            fetch_token=warn_fetch,
+                            oauth2session=SimpleNamespace(close=lambda: None),
+                        ))
+    monkeypatch.setattr(gmail.webbrowser, "open", lambda *a, **kw: True)
+    monkeypatch.setattr(gmail, "_wait_for_callback", lambda *a, **kw: fake_code)
+    monkeypatch.setattr(gmail.secrets, "compare_digest", lambda a, b: True)
+    with caplog.at_level("WARNING"):
+        with pytest.raises(gmail.GmailAuthError) as exc:
+            gmail.authorize_google_account()
+    assert exc.value.code == "PARTIAL_CONSENT"
+    assert exc.value.stage == "scope_check"
+    assert secret not in caplog.text and fake_code not in caplog.text
+
+    class FakeTokenError(RuntimeError):
+        error = "invalid_grant"
+        description = f"Bad code {fake_code} secret {secret}"
+
+    monkeypatch.setattr(gmail.InstalledAppFlow, "from_client_config",
+                        lambda *a, **kw: SimpleNamespace(
+                            redirect_uri="", code_verifier="",
+                            authorization_url=lambda **kw: ("https://accounts.google.com/o/oauth2/auth", kw.get("state", "s")),
+                            fetch_token=lambda *a, **kw: (_ for _ in ()).throw(FakeTokenError(secret)),
+                            oauth2session=SimpleNamespace(close=lambda: None),
+                        ))
+    caplog.clear()
+    with caplog.at_level("WARNING"):
+        with pytest.raises(gmail.GmailAuthError) as exc:
+            gmail.authorize_google_account()
+    assert exc.value.stage == "code_exchange"
+    assert "stage=code_exchange" in caplog.text
+    assert "error=invalid_grant" in caplog.text
+    assert secret not in caplog.text and fake_code not in caplog.text
+
+    safe_err = type("SafeErr", (RuntimeError,), {"error": "invalid_client", "description": "client_secret is missing."})()
+    detail = gmail._safe_google_error_detail(safe_err, (secret,))
+    assert 'error=invalid_client' in detail
+    assert 'error_description="client_secret is missing."' in detail
+
+
+def test_oauth_warning_accepted_scope_proceeds(monkeypatch):
+    secret = secrets.token_urlsafe(24)
+    group.store(group.pair(CLIENT, secret))
+    identity = SimpleNamespace(
+        addresses=[SimpleNamespace(value="tester@example.invalid")],
+        subject="subject",
+        issuer="https://accounts.google.com",
+    )
+    accepted_scope = "openid email profile https://mail.google.com/"
+
+    class AcceptedScopeWarning(Warning):
+        new_scope = accepted_scope.split()
+
+    token = {
+        "access_token": "mock-access",
+        "refresh_token": "mock-refresh",
+        "id_token": "mock-id",
+        "scope": accepted_scope,
+    }
+    creds = SimpleNamespace(
+        token="mock-access",
+        refresh_token="mock-refresh",
+        id_token="mock-id",
+        granted_scopes=accepted_scope.split(),
+        scopes=accepted_scope.split(),
+        expiry=None,
+    )
+    fake_session = SimpleNamespace(token=token, close=lambda: None)
+
+    def warn_then_succeed(*a, **kw):
+        raise AcceptedScopeWarning("Scope has changed from requested to granted")
+
+    monkeypatch.setattr(gmail.InstalledAppFlow, "from_client_config",
+                        lambda *a, **kw: SimpleNamespace(
+                            redirect_uri="", code_verifier="",
+                            authorization_url=lambda **kw: ("https://accounts.google.com/o/oauth2/auth", kw.get("state", "s")),
+                            fetch_token=warn_then_succeed,
+                            credentials=creds,
+                            oauth2session=fake_session,
+                        ))
+    monkeypatch.setattr(gmail.webbrowser, "open", lambda *a, **kw: True)
+    monkeypatch.setattr(gmail, "_wait_for_callback", lambda *a, **kw: "mock-code")
+    monkeypatch.setattr(gmail, "_profile_metadata", lambda *a: ("", ""))
+    monkeypatch.setattr(gmail, "_save_credentials", lambda *a, **kw: None)
+    monkeypatch.setattr("core.vault.identity.google_identity", lambda *a, **kw: identity)
+    monkeypatch.setattr(gmail.secrets, "compare_digest", lambda a, b: True)
+
+    result = gmail.authorize_google_account()
+    assert result["success"] is True
+    assert result["email"] == "tester@example.invalid"
 
 
 def test_actual_exchange_and_refresh_request_bodies(monkeypatch, caplog):

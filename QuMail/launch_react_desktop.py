@@ -1852,7 +1852,12 @@ class QuMailJsApi:
             if not self._ensure_account_session(
                 user_email, display_name, auth_res.get("_verified_identity"), auth_res.get("_id_token", "")
             ):
-                raise RuntimeError("Could not bind the verified Google identity to the local vault.")
+                from transport.oauth2_gmail import GmailAuthError
+                raise GmailAuthError(
+                    "Could not bind the verified Google identity to the local vault.",
+                    code="ACCOUNT_INIT_FAILED",
+                    stage="account_init",
+                )
 
             # Asynchronously sync inbox in background so UI finishes login instantly
             def _async_inbox_sync():
@@ -1874,7 +1879,8 @@ class QuMailJsApi:
         except Exception as exc:
             if "attempt" in locals() and self._oauth_cancel_event is not attempt:
                 return {"success": False, "message": "Sign-in stopped. Your setup is saved."}
-            logger.warning("Google sign-in failed (%s)", type(exc).__name__)
+            stage = getattr(exc, "stage", "") or ("account_init" if "user_email" in locals() else "code_exchange")
+            logger.warning("Google sign-in failed stage=%s (%s)", stage, type(exc).__name__)
             # A rejected/failed connection attempt must not replace an already
             # usable active account or its vault context.
             if previous_account[0]:
@@ -1894,12 +1900,20 @@ class QuMailJsApi:
             else:
                 self.session_state = "ERROR"
             from transport.oauth2_gmail import SCOPE_ERROR
+            code = getattr(exc, "code", "")
             message = {
                 "PARTIAL_CONSENT": SCOPE_ERROR,
                 "CALLBACK_CANCELLED": "Sign-in stopped. Your setup is saved.",
                 "CALLBACK_TIMEOUT": "We didn’t hear back from Google in time. Close the old sign-in tab and try again.",
                 "BROWSER_LAUNCH": "We couldn’t open your browser. Check your default browser and try again.",
-            }.get(getattr(exc, "code", ""), "Google authentication was not completed.")
+                "ID_TOKEN_MISSING": "QuMail couldn’t confirm which Google account signed in. Try signing in again.",
+                "ACCOUNT_INIT_FAILED": "You signed in with Google, but QuMail couldn’t open your local vault on this computer. Check Windows Credential Manager and try again.",
+            }.get(code) or {
+                "code_exchange": "Google didn’t complete the sign-in handshake. Check your group’s Client ID and Client secret, then try again.",
+                "scope_check": SCOPE_ERROR,
+                "id_token": "QuMail couldn’t confirm which Google account signed in. Try signing in again.",
+                "account_init": "You signed in with Google, but QuMail couldn’t open your local vault on this computer. Check Windows Credential Manager and try again.",
+            }.get(stage, "Google authentication was not completed.")
             self.last_error = {"code": "AUTH_FAILED", "message": message, "timestamp": int(time.time())}
             return {
                 "success": False,

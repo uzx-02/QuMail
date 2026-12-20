@@ -44,9 +44,10 @@ logger = logging.getLogger("transport.oauth2_gmail")
 class GmailAuthError(Exception):
     """Raised when Gmail OAuth2 authentication or token refresh fails."""
 
-    def __init__(self, message: str, *, code: str = "AUTH_FAILED") -> None:
+    def __init__(self, message: str, *, code: str = "AUTH_FAILED", stage: str = "") -> None:
         super().__init__(message)
         self.code = code
+        self.stage = stage
 
 
 _OAUTH_CALLBACK_TIMEOUT_SECONDS = 300
@@ -297,7 +298,24 @@ def _check_permissions(granted):
                "profile": "https://www.googleapis.com/auth/userinfo.profile"}
     values = granted.split() if isinstance(granted, str) else granted
     if not set(GMAIL_SCOPES).issubset({aliases.get(scope, scope) for scope in values}):
-        raise GmailAuthError(SCOPE_ERROR, code="PARTIAL_CONSENT")
+        raise GmailAuthError(SCOPE_ERROR, code="PARTIAL_CONSENT", stage="scope_check")
+
+
+def _safe_google_error_detail(exc: BaseException, redacted: tuple[str, ...] = ()) -> str:
+    """Format only Google's error / error_description fields, never raw messages or secrets."""
+    import re
+
+    parts = []
+    err = getattr(exc, "error", None)
+    if isinstance(err, str) and re.fullmatch(r"[A-Za-z0-9_.-]{1,64}", err):
+        parts.append(f"error={err}")
+    desc = getattr(exc, "description", None)
+    if isinstance(desc, str) and desc.strip():
+        clean = " ".join(desc.split())[:160]
+        if all(not secret or secret not in clean for secret in redacted):
+            if re.fullmatch(r"[A-Za-z0-9 .,:;_'\"/()\-]+", clean):
+                parts.append(f'error_description="{clean}"')
+    return (" " + " ".join(parts)) if parts else ""
 
 
 def _refresh_public_client_credentials(creds: Credentials, client_secret: str = "") -> None:
@@ -805,24 +823,37 @@ def authorize_google_account(
             min(max(int(timeout_seconds), 1), _OAUTH_CALLBACK_TIMEOUT_SECONDS),
             cancel_event,
         )
-        if installed.get("client_secret"):
-            # This preserves compatibility with the current Google client
-            # registration, which rejects a secretless exchange. The value is
-            # local configuration only and is stripped before token storage.
-            flow.fetch_token(code=code, include_client_id=True, timeout=_OAUTH_REQUEST_TIMEOUT_SECONDS,
-                             allow_redirects=False)
-        else:
-            # Some installed-client registrations accept a secretless PKCE
-            # exchange. The maintained helper indexes client_secret, so use
-            # its OAuth session directly for this standards-compliant case.
-            flow.oauth2session.fetch_token(
-                installed["token_uri"],
-                code=code,
-                code_verifier=verifier,
-                include_client_id=True,
-                client_id=installed["client_id"],
-                timeout=_OAUTH_REQUEST_TIMEOUT_SECONDS,
-            )
+        stage = "code_exchange"
+        import warnings
+        try:
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore", Warning)
+                if installed.get("client_secret"):
+                    # This preserves compatibility with the current Google client
+                    # registration, which rejects a secretless exchange. The value is
+                    # local configuration only and is stripped before token storage.
+                    flow.fetch_token(code=code, include_client_id=True, timeout=_OAUTH_REQUEST_TIMEOUT_SECONDS,
+                                     allow_redirects=False)
+                else:
+                    # Some installed-client registrations accept a secretless PKCE
+                    # exchange. The maintained helper indexes client_secret, so use
+                    # its OAuth session directly for this standards-compliant case.
+                    flow.oauth2session.fetch_token(
+                        installed["token_uri"],
+                        code=code,
+                        code_verifier=verifier,
+                        include_client_id=True,
+                        client_id=installed["client_id"],
+                        timeout=_OAUTH_REQUEST_TIMEOUT_SECONDS,
+                    )
+        except Warning as warn:
+            if not hasattr(warn, "new_scope"):
+                raise
+            stage = "scope_check"
+            _check_permissions(warn.new_scope)
+            if not (getattr(flow.oauth2session, "token", None) or {}).get("access_token"):
+                raise GmailAuthError("Google OAuth authorization could not be completed.", code="AUTH_FAILED", stage="scope_check") from warn
+        stage = "scope_check"
         _check_permissions((getattr(flow.oauth2session, "token", None) or {}).get("scope"))
         creds = flow.credentials
         _check_permissions(getattr(creds, "granted_scopes", None))
@@ -840,9 +871,10 @@ def authorize_google_account(
             scopes=getattr(creds, "scopes", None) or GMAIL_SCOPES,
             expiry=getattr(creds, "expiry", None),
         )
+        stage = "id_token"
         id_token = getattr(creds, "id_token", None) or flow.oauth2session.token.get("id_token")
         if not id_token:
-            raise GmailAuthError("Google did not return an ID token for identity verification.", code="ID_TOKEN_MISSING")
+            raise GmailAuthError("Google did not return an ID token for identity verification.", code="ID_TOKEN_MISSING", stage="id_token")
         from core.vault.identity import google_identity
 
         verified = google_identity(
@@ -854,6 +886,7 @@ def authorize_google_account(
             request=Request(),
             wait_seconds=_GOOGLE_TOKEN_FUTURE_WAIT_SECONDS,
         )
+        stage = "account_init"
         email = verified.addresses[0].value
         display_name, avatar_url = _profile_metadata(creds.token, email)
         if not display_name and id_token:
@@ -881,10 +914,21 @@ def authorize_google_account(
     except GmailAuthError:
         raise
     except Exception as exc:
+        failed_stage = locals().get("stage", "code_exchange")
         if isinstance(exc, Warning) and hasattr(exc, "new_scope"):
+            failed_stage = "scope_check"
             _check_permissions(exc.new_scope)
-        logger.warning("Google OAuth authorization failed: %s", type(exc).__name__)
-        raise GmailAuthError("Google OAuth authorization could not be completed.", code="AUTH_FAILED") from exc
+        redacted = tuple(
+            v for v in (
+                installed.get("client_secret", ""),
+                locals().get("code", ""),
+                locals().get("verifier", ""),
+                locals().get("id_token", ""),
+            ) if isinstance(v, str) and v
+        )
+        detail = _safe_google_error_detail(exc, redacted)
+        logger.warning("Google OAuth failed stage=%s type=%s%s", failed_stage, type(exc).__name__, detail)
+        raise GmailAuthError("Google OAuth authorization could not be completed.", code="AUTH_FAILED", stage=failed_stage) from exc
     finally:
         server.server_close()
         try:

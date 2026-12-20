@@ -1,4 +1,5 @@
 """Settings service backed by the local vault; intentionally exposes no send operation."""
+import logging
 import os
 from pathlib import Path
 from core.account_session import AccountView,DevelopmentSession
@@ -8,6 +9,8 @@ from core.vault.provider import Provider
 from core.vault.secure_store import WindowsCredentialStore
 from transport.development_google import client_configuration
 from transport.bounded_google import BoundedGoogleAuthorization as GoogleAuthorization
+
+logger = logging.getLogger(__name__)
 
 
 def persist_new(path,data):
@@ -41,7 +44,9 @@ class IdentityService:
             accounts=tuple(AccountView(*row) for row in vault.summaries())
             self.vault=vault
             self.session.install(accounts,accounts[0] if accounts else None)
-        except Exception:
+        except Exception as exc:
+            detail = exc.code.value if isinstance(exc, BoundaryError) else type(exc).__name__
+            logger.warning("Vault unlock failed (%s)", detail)
             self.session.install(locked=True)
             raise BoundaryError(Code.STORE) from None
 
