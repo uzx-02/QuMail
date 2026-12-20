@@ -291,11 +291,8 @@ class CloudDirectoryClient:
         try:
             import ssl
             ctx = ssl.create_default_context()
-            try:
-                opener = urllib.request.build_opener(_NoRedirect(), urllib.request.HTTPSHandler(context=ctx))
-                resp_cm = opener.open(req, timeout=self.timeout)
-            except TypeError:
-                resp_cm = urllib.request.urlopen(req, timeout=self.timeout)
+            opener = urllib.request.build_opener(_NoRedirect(), urllib.request.HTTPSHandler(context=ctx))
+            resp_cm = opener.open(req, timeout=self.timeout)
 
             with resp_cm as resp:
                 raw = resp.read().decode("utf-8")
@@ -336,11 +333,8 @@ class CloudDirectoryClient:
         try:
             import ssl
             ctx = ssl.create_default_context()
-            try:
-                opener = urllib.request.build_opener(_NoRedirect(), urllib.request.HTTPSHandler(context=ctx))
-                response_cm = opener.open(req, timeout=self.timeout)
-            except TypeError:
-                response_cm = urllib.request.urlopen(req, timeout=self.timeout)
+            opener = urllib.request.build_opener(_NoRedirect(), urllib.request.HTTPSHandler(context=ctx))
+            response_cm = opener.open(req, timeout=self.timeout)
             with response_cm:
                 return
         except urllib.error.HTTPError as err:

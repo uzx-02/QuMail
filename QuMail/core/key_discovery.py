@@ -283,7 +283,7 @@ def compute_wkd_hash(local_part: str) -> str:
     # WKD (draft-koch-openpgp-webkey-service) mandates SHA-1 here as a
     # protocol identifier, not as a security primitive. Changing it breaks
     # interoperability with every conforming WKD host.
-    digest = hashlib.sha1(cleaned, usedforsecurity=False).digest()
+    digest = hashlib.sha1(cleaned, usedforsecurity=False).digest()  # nosemgrep: python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1  # WKD requires this address identifier.
     encoded = zbase32_encode(digest)
     return encoded[:32]
 

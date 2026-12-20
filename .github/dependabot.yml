@@ -1,14 +1,49 @@
 version: 2
 updates:
   - package-ecosystem: pip
-    directories: ["/QuMail", "/QuMail/packaging"]
+    # The parent requirements.txt only includes a custom .lock file.
+    # Update the .in inputs here and regenerate both hashed .lock files manually.
+    directory: "/QuMail/packaging"
+    exclude-paths: ["requirements-original-provider.txt"]
     schedule: { interval: weekly }
+    open-pull-requests-limit: 3
+    groups:
+      routine-pip:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    ignore:
+      # Review major upgrades manually with the full test suite.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+      # Cryptographic dependencies require manual review at every version.
+      - dependency-name: "cryptography"
+      - dependency-name: "liboqs-python"
   - package-ecosystem: npm
     directories: ["/QuMail_App", "/QuMail/frontend", "/QuMail/cloud_directory"]
     schedule: { interval: weekly }
-  - package-ecosystem: cargo
-    directories: ["/QuMail/native/crypto_provider", "/QuMail/native/vault_provider", "/QuMail/native/unified_crypto"]
-    schedule: { interval: weekly }
+    open-pull-requests-limit: 3
+    groups:
+      routine-npm:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    ignore:
+      # Review major upgrades manually with the full test suite.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+      # Cryptographic dependencies require manual review at every version.
+      - dependency-name: "@noble/*"
+      - dependency-name: "jose"
+      - dependency-name: "expo-crypto"
+  # Monthly manual Rust updates are documented in docs/contributor/README.md.
   - package-ecosystem: github-actions
     directory: "/"
     schedule: { interval: weekly }
+    open-pull-requests-limit: 3
+    groups:
+      routine-github-actions:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    ignore:
+      # Review major upgrades manually with the full test suite.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]

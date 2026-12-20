@@ -4,6 +4,19 @@ All notable changes to QuMail are documented here using the [Keep a Changelog](h
 
 ## [Unreleased]
 
+### Fixed
+
+- Concurrent Windows profile checks now use separate temporary files, preventing intermittent "QuMail Test profile unavailable" errors.
+- An idle serial port no longer counts as active TRNG hardware. The current reader must supply a sample that passes the health checks.
+- Directory requests no longer retry outside the redirect policy. Model downloads reject insecure redirects, and proof reports use defusedxml.
+
+### Changed
+
+- CI runs on pushes to `main`, pull requests and manual requests. Weekly security scans continue. New runs cancel older runs of the same workflow on the same ref. Provider jobs have 25 minutes, the provider build step and desktop job each have 20, and JavaScript jobs and security scans each have 15.
+- Rust dependencies now receive monthly manual review. Contributor instructions cover the review and Python lock regeneration.
+- Windows CI builds and verifies both providers before running the full desktop suite on Python 3.12.
+- Security checks distinguish reviewed lockfile advisories from new findings. Dependabot groups weekly minor and patch updates and leaves major and cryptographic upgrades for manual review.
+
 ### Added
 
 - Desktop OpenPGP key discovery now offers an optional Web Key Directory lookup in Security settings. It is off by default because a lookup tells the recipient's domain which address was requested.

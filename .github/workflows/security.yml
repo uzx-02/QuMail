@@ -1,9 +1,15 @@
 name: Security
 on:
   push:
+    branches: [main]
   pull_request:
+  workflow_dispatch:
   schedule:
     - cron: '17 5 * * 1'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -11,7 +17,7 @@ permissions:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
@@ -78,7 +84,7 @@ jobs:
         run: |
           status=0
           for project in QuMail_App QuMail/frontend QuMail/cloud_directory; do
-            npm --prefix "$project" audit || status=1
+            python3 tools/check_advisories.py npm npm --prefix "$project" audit --json || status=1
           done
           exit "$status"
       - name: Check native dependency locks
@@ -87,7 +93,7 @@ jobs:
           cargo install cargo-audit --locked --version 0.23.0
           status=0
           for lock in QuMail/native/*/Cargo.lock; do
-            cargo audit --file "$lock" || status=1
+            python3 tools/check_advisories.py cargo cargo audit --file "$lock" --json || status=1
           done
           exit "$status"
       - name: Check all active locks against OSV
@@ -100,4 +106,4 @@ jobs:
           for lock in QuMail/packaging/requirements-{dev,runtime}.lock; do
             locks+=(-L "requirements.txt:$lock")
           done
-          osv-scanner scan source "${locks[@]}"
+          python3 tools/check_advisories.py osv osv-scanner scan source --format json "${locks[@]}"

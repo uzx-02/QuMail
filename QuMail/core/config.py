@@ -37,15 +37,16 @@ SEND_KEYS_DIR    = "secrets/send_keys"  # encrypted ML-KEM private keys, keyed b
 import sys
 import json
 import shutil
+import tempfile
 import re
 from pathlib import Path
 
 def _is_writable_dir(d: Path) -> bool:
     try:
         d.mkdir(parents=True, exist_ok=True)
-        probe = d / f".write_probe_{os.getpid()}"
-        probe.write_text("ok", encoding="utf-8")
-        probe.unlink(missing_ok=True)
+        # UI and background threads can check the same profile concurrently.
+        with tempfile.NamedTemporaryFile(dir=d, prefix=".write_probe_") as probe:
+            probe.write(b"ok")
         return True
     except Exception:
         return False
