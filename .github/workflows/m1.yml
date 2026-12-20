@@ -1,11 +1,21 @@
 name: QuMail checks
 # Unverified until the first GitHub Actions run.
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
 jobs:
   providers:
+    timeout-minutes: 25
     runs-on: windows-2022
     defaults:
       run:
@@ -19,6 +29,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Build and verify both locked Windows providers
+        timeout-minutes: 20
         run: |
           $prefix = Join-Path $env:RUNNER_TEMP 'openssl'
           & "$env:CONDA\Scripts\conda.exe" create -y -p $prefix --override-channels -c defaults openssl=3.5.9=hbb43b14_0
@@ -34,6 +45,7 @@ jobs:
           if-no-files-found: error
           retention-days: 1
   desktop:
+    timeout-minutes: 20
     needs: providers
     runs-on: windows-2022
     defaults:
@@ -70,6 +82,7 @@ jobs:
           $env:QUMAIL_DATA_DIR = Join-Path $env:RUNNER_TEMP 'empty-profile'
           python -m pytest -q
   javascript:
+    timeout-minutes: 15
     runs-on: windows-2022
     strategy:
       matrix:
