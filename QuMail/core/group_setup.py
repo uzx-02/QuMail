@@ -8,6 +8,7 @@ import json
 import os
 import re
 import socket
+import ssl
 import tempfile
 import unicodedata
 from pathlib import Path
@@ -58,7 +59,10 @@ def health(value):
     """Check one resolved public endpoint with TLS hostname verification and no redirects."""
     origin = server_origin(value)
     parsed = urlsplit(origin)
-    conn = http.client.HTTPSConnection(parsed.hostname, parsed.port or 443, timeout=8)
+    context = ssl.create_default_context()
+    conn = http.client.HTTPSConnection(  # nosemgrep: python.lang.security.audit.httpsconnection-detected.httpsconnection-detected  # Public HTTPS origin check uses default TLS verification (CERT_REQUIRED + check_hostname) and no redirects.
+        parsed.hostname, parsed.port or 443, timeout=8, context=context
+    )
     try:
         addresses = socket.getaddrinfo(conn.host, conn.port, type=socket.SOCK_STREAM)
         for _, _, _, _, addr in addresses:
