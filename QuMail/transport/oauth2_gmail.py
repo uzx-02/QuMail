@@ -238,10 +238,10 @@ def _load_client_config() -> Dict[str, Any]:
     """Read a validated client configuration through the canonical config loader."""
     from core.config import load_google_client_config
 
-    config, source, error = load_google_client_config()
+    config, source, error = load_google_client_config(allow_bundled=False)
     if not config:
         raise GmailAuthError(
-            "Google desktop OAuth configuration was not found. Import a desktop client JSON in Settings.",
+            "Before you sign in, add your group's invitation code or setup file, or enter the Client ID and Client secret.",
             code="CLIENT_CONFIG",
         )
     logger.info("Using Google OAuth client configuration from %s", source)
@@ -286,6 +286,20 @@ def _credentials_from_token_data(token_data: Dict[str, Any]) -> Credentials:
     )
 
 
+SCOPE_ERROR = "QuMail needs every permission it asked for. Sign in again and leave every box ticked."
+
+
+def _check_permissions(granted):
+    # OAuth permits omission of scope when identical to the requested grant.
+    if granted is None:
+        return
+    aliases = {"email": "https://www.googleapis.com/auth/userinfo.email",
+               "profile": "https://www.googleapis.com/auth/userinfo.profile"}
+    values = granted.split() if isinstance(granted, str) else granted
+    if not set(GMAIL_SCOPES).issubset({aliases.get(scope, scope) for scope in values}):
+        raise GmailAuthError(SCOPE_ERROR, code="PARTIAL_CONSENT")
+
+
 def _refresh_public_client_credentials(creds: Credentials, client_secret: str = "") -> None:
     """Refresh a desktop-client grant without persisting a client secret.
 
@@ -306,14 +320,16 @@ def _refresh_public_client_credentials(creds: Credentials, client_secret: str = 
     if client_secret:
         refresh_data["client_secret"] = client_secret
     response = requests.post(
-        creds.token_uri,
+        "https://oauth2.googleapis.com/token",
         data=refresh_data,
+        allow_redirects=False,
         timeout=_OAUTH_REQUEST_TIMEOUT_SECONDS,
     )
     if response.status_code != 200:
         raise GmailAuthError("Google refresh token was rejected. Reconnect this account.", code="AUTH_REQUIRED")
     try:
         payload = response.json()
+        _check_permissions(payload.get("scope"))
         access_token = str(payload["access_token"])
         expires_in = int(payload.get("expires_in", 3600))
     except (KeyError, TypeError, ValueError, json.JSONDecodeError) as exc:
@@ -427,7 +443,7 @@ def _build_oauth_success_html() -> str:
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>QuMail - Authentication Successful</title>
+  <title>QuMail - Return to QuMail</title>
   <style>
     :root {
       --bg: #090D16;
@@ -626,28 +642,11 @@ def _build_oauth_success_html() -> str:
       </div>
     </div>
     
-    <h1 class="title">Authentication Successful</h1>
-    <p class="subtitle">Your Google account has been securely linked with QuMail.</p>
-    
-    <div class="status-box">
-      <div class="status-item">
-        <span class="dot"></span>
-        <span>Google OAuth 2.0 Credentials Sealed</span>
-      </div>
-      <div class="status-item">
-        <span class="dot"></span>
-        <span>Post-Quantum Key Exchange Initialized (ML-KEM-768)</span>
-      </div>
-      <div class="status-item">
-        <span class="dot" style="background:#10B981; box-shadow:0 0 8px #10B981;"></span>
-        <span>Background Mailbox Sync Active</span>
-      </div>
-    </div>
-
-    <a href="qumail://auth-complete" id="return-btn" class="btn">Return to QuMail</a>
+    <h1 class="title">Return to QuMail to finish signing in.</h1>
+        <a href="qumail://auth-complete" id="return-btn" class="btn">Return to QuMail</a>
 
     <p class="notice">
-      You have successfully signed in. You can safely close this browser tab (<kbd>Ctrl+W</kbd>) or click the button above to return to QuMail.
+      You can close this browser tab (<kbd>Ctrl+W</kbd>) or click the button above to return to QuMail.
     </p>
 
     <div class="logo-footer">
@@ -810,7 +809,8 @@ def authorize_google_account(
             # This preserves compatibility with the current Google client
             # registration, which rejects a secretless exchange. The value is
             # local configuration only and is stripped before token storage.
-            flow.fetch_token(code=code, timeout=_OAUTH_REQUEST_TIMEOUT_SECONDS)
+            flow.fetch_token(code=code, include_client_id=True, timeout=_OAUTH_REQUEST_TIMEOUT_SECONDS,
+                             allow_redirects=False)
         else:
             # Some installed-client registrations accept a secretless PKCE
             # exchange. The maintained helper indexes client_secret, so use
@@ -823,7 +823,11 @@ def authorize_google_account(
                 client_id=installed["client_id"],
                 timeout=_OAUTH_REQUEST_TIMEOUT_SECONDS,
             )
+        _check_permissions((getattr(flow.oauth2session, "token", None) or {}).get("scope"))
         creds = flow.credentials
+        _check_permissions(getattr(creds, "granted_scopes", None))
+        if cancel_event and cancel_event.is_set():
+            raise GmailAuthError("Sign-in stopped. Your setup is saved.", code="CALLBACK_CANCELLED")
         # Never persist the optional desktop-client secret in an account token
         # record. Refresh reads it afresh from local client configuration.
         creds = Credentials(
@@ -871,10 +875,14 @@ def authorize_google_account(
             "avatarUrl": avatar_url,
         }
         with _account_lock(email):
+            if cancel_event and cancel_event.is_set():
+                raise GmailAuthError("Sign-in stopped. Your setup is saved.", code="CALLBACK_CANCELLED")
             _save_credentials(creds, extra_meta, email=email)
     except GmailAuthError:
         raise
     except Exception as exc:
+        if isinstance(exc, Warning) and hasattr(exc, "new_scope"):
+            _check_permissions(exc.new_scope)
         logger.warning("Google OAuth authorization failed: %s", type(exc).__name__)
         raise GmailAuthError("Google OAuth authorization could not be completed.", code="AUTH_FAILED") from exc
     finally:
@@ -924,6 +932,8 @@ def get_access_token(email: str = "", *, interactive: bool = False) -> str:
                 configured_secret = ""
                 if config.get("client_id") == creds.client_id:
                     configured_secret = str(config.get("client_secret") or "")
+                elif config.get("client_secret"):
+                    raise GmailAuthError("Google setup changed. Sign in again.", code="AUTH_REQUIRED")
                 _refresh_public_client_credentials(creds, configured_secret)
                 if getattr(creds, "id_token", None):
                     token_data["id_token"] = creds.id_token
@@ -973,6 +983,8 @@ def get_fresh_id_token(email: str = "") -> Optional[str]:
                 configured_secret = ""
                 if config.get("client_id") == creds.client_id:
                     configured_secret = str(config.get("client_secret") or "")
+                elif config.get("client_secret"):
+                    raise GmailAuthError("Google setup changed. Sign in again.", code="AUTH_REQUIRED")
                 _refresh_public_client_credentials(creds, configured_secret)
                 if getattr(creds, "id_token", None):
                     token_data["id_token"] = creds.id_token

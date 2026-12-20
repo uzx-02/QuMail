@@ -115,28 +115,43 @@ def get_vault_path() -> Path:
     """Canonical path to default user SQLite encrypted vault."""
     return get_user_data_dir() / "vault.sqlite"
 
-def validate_google_client_config(content: Any) -> tuple[bool, str, dict | None]:
-    """Validate a Google desktop OAuth client configuration.
-
-    A desktop OAuth client is a public client.  Older Google downloads include a
-    ``client_secret`` field and QuMail keeps accepting it for compatibility, but
-    authentication must not require that field to be present.
-    """
+def validate_google_client_config(content: Any, *, require_secret: bool = False) -> tuple[bool, str, dict | None]:
+    """Legacy ID-only records remain readable. New setup requires a Desktop pair."""
+    invalid = "Choose a valid Google Desktop setup file or check both sign-in details."
     if not isinstance(content, dict):
-        return False, "Invalid Google client secrets: root must be a JSON object.", None
-    cfg = content.get("installed") or content.get("web")
-    if not isinstance(cfg, dict):
-        return False, "Google client secret must contain an 'installed' or 'web' application block.", None
-    client_id = cfg.get("client_id")
-    if not client_id or not isinstance(client_id, str) or not client_id.strip():
-        return False, "Google client configuration missing 'client_id'.", None
-    if "client_secret" in cfg and not isinstance(cfg["client_secret"], str):
-        return False, "Google client configuration contains an invalid 'client_secret'.", None
+        return False, invalid, None
+    if "web" in content:
+        return False, "This is a Web client. Create a client of type Desktop app and download that file.", None
+    cfg = content.get("installed")
+    if not isinstance(cfg, dict) or "type" in content:
+        return False, invalid, None
+    client = cfg.get("client_id")
+    secret = cfg.get("client_secret")
+    if not isinstance(client, str) or not re.fullmatch(r"[a-zA-Z0-9_-]{1,200}\.apps\.googleusercontent\.com", client):
+        return False, invalid, None
+    if require_secret or "client_secret" in cfg:
+        if not isinstance(secret, str) or not re.fullmatch(r"[!-~]{1,1024}", secret):
+            return False, invalid, None
+    for key, allowed in {
+        "token_uri": ("https://oauth2.googleapis.com/token",),
+        "auth_uri": ("https://accounts.google.com/o/oauth2/auth", "https://accounts.google.com/o/oauth2/v2/auth"),
+    }.items():
+        if key in cfg and cfg[key] not in allowed:
+            return False, invalid, None
     return True, "Valid Google Client Configuration", cfg
 
 
-def load_google_client_config() -> tuple[dict | None, str, str | None]:
-    """Load a user override first, then the immutable release OAuth resource."""
+def load_google_client_config(*, allow_bundled: bool = True) -> tuple[dict | None, str, str | None]:
+    """Protected setup takes precedence, including an explicit signed-out record."""
+    from core import group_setup
+    if group_setup.path().exists():
+        try:
+            fields = group_setup.load()
+            if fields:
+                return {"client_id": fields[0], "client_secret": fields[1]}, "group", None
+            return None, "removed", group_setup.MISSING
+        except Exception:
+            return None, "unavailable", "Unlock Windows or replace your group setup."
     candidates = [
         Path(GMAIL_CLIENT_SECRETS_PATH),
         get_user_config_dir() / "gmail_client_secret.json",
@@ -150,10 +165,11 @@ def load_google_client_config() -> tuple[dict | None, str, str | None]:
                 valid, msg, cfg = validate_google_client_config(data)
                 if valid and cfg:
                     return cfg, str(p), None
+                return None, "invalid", msg
             except Exception as exc:
                 return None, str(p), str(exc)
     bundled = _bundled_resource_path("google_oauth_client.json")
-    if bundled:
+    if allow_bundled and bundled:
         try:
             with bundled.open("r", encoding="utf-8") as f:
                 data = json.load(f)
@@ -206,6 +222,13 @@ APP_VERSION      = "1.0.0"
 def get_directory_server_url() -> str:
     import json
     from urllib.parse import urlsplit
+    from core import group_setup
+    if group_setup.path().exists():
+        try:
+            fields = group_setup.load()
+            return (fields[2] or "") if fields else ""
+        except Exception:
+            return ""
     try:
         settings = json.loads((get_vault_path().parent / "settings.json").read_text(encoding="utf-8"))
         url = settings.get("directoryUrl", "").strip().rstrip("/")

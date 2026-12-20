@@ -53,11 +53,12 @@ if ((Test-Path $ResDirRoot) -and (-not (Test-Path $ResDirInternal))) {
     Copy-Item "$ResDirInternal\*" -Destination $ResDirRoot -Recurse -Force
 }
 
-$ResDir = if (Test-Path (Join-Path $ResDirInternal "google_oauth_client.json")) { $ResDirInternal } else { $ResDirRoot }
-if (-not (Test-Path (Join-Path $ResDir "google_oauth_client.json"))) {
-    Write-Host "ERROR: Bundled Google OAuth release configuration is missing." -ForegroundColor Red
-    exit 1
+foreach ($dir in @($ResDirInternal, $ResDirRoot)) {
+    if (Test-Path (Join-Path $dir "google_oauth_client.json")) {
+        throw "Unexpected Google sign-in file. Rebuild in a clean directory."
+    }
 }
+$ResDir = $ResDirRoot
 if (-not (Test-Path (Join-Path $ResDir "qumail.release.json"))) {
     Write-Host "ERROR: Bundled directory endpoint configuration is missing." -ForegroundColor Red
     exit 1

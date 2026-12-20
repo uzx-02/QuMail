@@ -19,21 +19,6 @@ added_files = [
     (str(REPO_ROOT / 'frontend' / 'dist-test'), 'frontend/dist'),
 ]
 
-# A distributable Desktop OAuth client is a public-client resource, not a
-# per-user setting.  The release engineer supplies its local, ignored JSON
-# path at build time; the file is embedded under a stable name without ever
-# being copied into the repository.  Refuse to produce a shareable build
-# without it, preventing the old first-run "import client_secret.json" trap.
-release_oauth_config = os.environ.get('QUMAIL_TEST_OAUTH_CONFIG', '').strip()
-if not release_oauth_config:
-    raise SystemExit(
-        'QUMAIL_TEST_OAUTH_CONFIG must point to the approved Desktop OAuth '
-        'client JSON for a distributable QuMail build.'
-    )
-release_oauth_path = Path(release_oauth_config).expanduser().resolve()
-if not release_oauth_path.is_file():
-    raise SystemExit(f'Release OAuth configuration not found: {release_oauth_path}')
-
 release_directory_url = ""
 
 # Create non-secret release metadata before Analysis so PyInstaller includes it
@@ -59,9 +44,6 @@ bitmap = struct.pack("<IiiHHIIiiII", 40, 48, 96, 1, 32, 0, len(pixels), 0, 0, 0,
 bitmap += pixels + bytes(8 * 48)
 header = struct.pack("<HHHBBBBHHII", 0, 1, 1, 48, 48, 0, 0, 1, 32, len(bitmap), 22)
 (release_resources_dir / "test.ico").write_bytes(header + bitmap)
-release_oauth_bundle_path = release_resources_dir / 'google_oauth_client.json'
-if release_oauth_path.resolve() != release_oauth_bundle_path.resolve():
-    shutil.copy2(release_oauth_path, release_oauth_bundle_path)
 release_metadata_path = release_resources_dir / 'qumail.release.json'
 release_metadata_path.write_text(
     json.dumps({'directory_url': release_directory_url}, indent=2), encoding='utf-8'
@@ -78,7 +60,6 @@ default_metadata_path.write_text(
     }, indent=2), encoding='utf-8'
 )
 added_files.extend([
-    (str(release_oauth_bundle_path), 'resources'),
     (str(release_metadata_path), 'resources'),
     (str(default_metadata_path), 'resources'),
 ])

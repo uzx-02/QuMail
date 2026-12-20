@@ -455,6 +455,8 @@ class QuMailJsApi:
         self.vault_state = "UNINITIALIZED" if not self.vault_path.is_file() else "LOCKED"
         self.active_account: Optional[Dict[str, Any]] = None
         self.last_error: Optional[Dict[str, Any]] = None
+        from core.setup_bridge import SetupBridge
+        self._group_setup = SetupBridge(self)
         self.account_email = account_email
         clean_email = account_email.strip().lower() if account_email else ""
         disp = account_display_name.strip() if account_display_name else ""
@@ -768,7 +770,9 @@ class QuMailJsApi:
                 data["account_avatars"] = avatars_map
                 data["account_avatar_url"] = getattr(self, "_account_avatar_url", "")
             else:
-                data.pop("account_avatar_url", None)
+                for key in ("account_avatar_url", "account_email", "account_display_name",
+                            "account_org", "account_issuer", "account_subject"):
+                    data.pop(key, None)
             st_path.write_text(json.dumps(data, indent=2), encoding="utf-8")
         except Exception as exc:
             logger.debug("Could not save account state: %s", exc)
@@ -1628,45 +1632,11 @@ class QuMailJsApi:
                 "authRequired": True,
             }
 
+    def groupSetup(self, action: str, data: Dict[str, Any]) -> Dict[str, Any]:
+        return self._group_setup.request(action, data)
+
     def selectGoogleClientSecret(self) -> Dict[str, Any]:
-        """Allow user to select client_secret JSON from Google Cloud Console."""
-        try:
-            window = webview.active_window()
-            if not window and webview.windows:
-                window = webview.windows[0]
-            if not window:
-                return {"success": False, "message": "No active window available."}
-
-            result = window.create_file_dialog(
-                webview.OPEN_DIALOG,
-                allow_multiple=False,
-                file_types=("JSON Files (*.json)", "All Files (*.*)"),
-            )
-            if not result or len(result) == 0:
-                return {"success": False, "message": "No file was selected."}
-
-            selected_path = Path(result[0])
-            with open(selected_path, "r", encoding="utf-8") as f:
-                content = json.load(f)
-
-            inst = content[0] if isinstance(content, list) and content else content
-            inst = inst.get("installed") or inst.get("web") or inst
-            cid = inst.get("client_id", "").strip()
-            if not cid:
-                return {"success": False, "message": "Selected JSON does not contain a valid desktop OAuth client ID."}
-
-            from core.config import get_google_client_secrets_path
-            target = get_google_client_secrets_path()
-            target.parent.mkdir(parents=True, exist_ok=True)
-            # Retain endpoint metadata from Google's download.  The optional
-            # client_secret is accepted only for legacy library compatibility;
-            # QuMail's desktop OAuth flow does not require it.
-            with open(target, "w", encoding="utf-8") as tf:
-                json.dump({"installed": inst}, tf, indent=2)
-
-            return {"success": True, "message": "Google Client Credentials verified and saved.", "clientId": cid}
-        except Exception as exc:
-            return {"success": False, "message": str(exc)}
+        return self.groupSetup("file", {})
 
     def exportIdentityFile(self, data: Dict[str, Any]) -> Dict[str, Any]:
         """Save formatted HTML/JSON public identity certificate using native OS Save File dialog."""
@@ -1816,28 +1786,16 @@ class QuMailJsApi:
             return {"success": False, "error": str(exc), "message": f"Failed to save attachment: {exc}"}
 
     def saveGoogleCredentials(self, client_id: str, client_secret: str = "") -> Dict[str, Any]:
-        """Manually save a public Google desktop client ID (legacy secret optional)."""
-        try:
-            cid = client_id.strip()
-            csec = client_secret.strip()
-            if not cid:
-                return {"success": False, "message": "A Google desktop Client ID is required."}
-
-            from core.config import get_google_client_secrets_path
-            target = get_google_client_secrets_path()
-            target.parent.mkdir(parents=True, exist_ok=True)
-            installed = {"client_id": cid}
-            if csec:
-                installed["client_secret"] = csec
-            with open(target, "w", encoding="utf-8") as tf:
-                json.dump({"installed": installed}, tf, indent=2)
-
-            return {"success": True, "message": "Google Client Credentials saved.", "clientId": cid}
-        except Exception as exc:
-            return {"success": False, "message": str(exc)}
+        return self.groupSetup("manual", {"clientId": client_id, "secret": client_secret})
 
     def connectGoogle(self) -> Dict[str, Any]:
         """Execute Google OAuth 2.0 flow using official InstalledAppFlow and restore account session."""
+        from core import group_setup
+        try:
+            if not group_setup.current():
+                return {"success": False, "message": group_setup.MISSING}
+        except Exception:
+            return {"success": False, "message": group_setup.MISSING}
         previous_session_state = self.session_state
         previous_account = (
             self.account_email,
@@ -1856,10 +1814,11 @@ class QuMailJsApi:
             from transport.oauth2_gmail import authorize_google_account
 
             logger.info("Initiating Google OAuth flow via InstalledAppFlow...")
-            if getattr(self, "_oauth_cancel_event", None) is None:
-                self._oauth_cancel_event = threading.Event()
-            self._oauth_cancel_event.clear()
-            auth_res = authorize_google_account(cancel_event=self._oauth_cancel_event)
+            attempt = threading.Event()
+            self._oauth_cancel_event = attempt
+            auth_res = authorize_google_account(cancel_event=attempt)
+            if attempt.is_set() or self._oauth_cancel_event is not attempt:
+                return {"success": False, "message": "Sign-in stopped. Your setup is saved."}
             user_email = auth_res["email"]
             raw_res_dn = auth_res.get("displayName") or ""
             display_name = raw_res_dn if (raw_res_dn and raw_res_dn != user_email.split("@")[0]) else user_email
@@ -1913,7 +1872,9 @@ class QuMailJsApi:
                 "messages": self.messages,
             }
         except Exception as exc:
-            logger.error("Google OAuth authentication error: %s", exc, exc_info=True)
+            if "attempt" in locals() and self._oauth_cancel_event is not attempt:
+                return {"success": False, "message": "Sign-in stopped. Your setup is saved."}
+            logger.warning("Google sign-in failed (%s)", type(exc).__name__)
             # A rejected/failed connection attempt must not replace an already
             # usable active account or its vault context.
             if previous_account[0]:
@@ -1932,10 +1893,17 @@ class QuMailJsApi:
                 self.session_state = previous_session_state
             else:
                 self.session_state = "ERROR"
-            self.last_error = {"code": "AUTH_FAILED", "message": str(exc), "timestamp": int(time.time())}
+            from transport.oauth2_gmail import SCOPE_ERROR
+            message = {
+                "PARTIAL_CONSENT": SCOPE_ERROR,
+                "CALLBACK_CANCELLED": "Sign-in stopped. Your setup is saved.",
+                "CALLBACK_TIMEOUT": "We didn’t hear back from Google in time. Close the old sign-in tab and try again.",
+                "BROWSER_LAUNCH": "We couldn’t open your browser. Check your default browser and try again.",
+            }.get(getattr(exc, "code", ""), "Google authentication was not completed.")
+            self.last_error = {"code": "AUTH_FAILED", "message": message, "timestamp": int(time.time())}
             return {
                 "success": False,
-                "message": str(exc),
+                "message": message,
                 "sessionStatus": self.getSessionStatus(),
             }
 
@@ -3835,7 +3803,7 @@ class QuMailJsApi:
             self.last_error = {"code": "UNLOCK_FAILED", "message": str(exc), "timestamp": int(time.time())}
             return {"success": False, "error": str(exc), "message": str(exc), "sessionStatus": self.getSessionStatus()}
 
-    def logout(self) -> Dict[str, Any]:
+    def logout(self, local_only: bool = False) -> Dict[str, Any]:
         """Sign out active user session and purge local token material."""
         departing_email = self.account_email
         self._advance_session_generation()
@@ -3855,7 +3823,8 @@ class QuMailJsApi:
 
         try:
             from transport.oauth2_gmail import revoke_token
-            revoke_token(departing_email)
+            if not local_only:
+                revoke_token(departing_email)
         except Exception as rev_err:
             logger.debug("Google token revocation note: %s", rev_err)
 
