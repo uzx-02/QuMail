@@ -11,6 +11,7 @@ import { MessageList } from './components/MessageList';
 import { ReadingPane } from './components/ReadingPane';
 import { ComposeModal } from './components/ComposeModal';
 import { SettingsModal } from './components/SettingsModal';
+import { FirstRun } from './components/FirstRun';
 import { SignInModal } from './components/SignInModal';
 import { OnboardingTour, shouldShowTour, resetTour, markTourCompleted } from './components/OnboardingTour';
 import { api } from './lib/api';
@@ -82,6 +83,8 @@ export const App: React.FC = () => {
   const [isComposeOpen, setIsComposeOpen] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [settingsInitialTab, setSettingsInitialTab] = useState<'general' | 'labels' | 'accounts' | 'security' | 'appearance' | 'accessibility' | 'offline_translation' | 'about'>('general');
+  const [groupMode, setGroupMode] = useState(false);
+  const [experimentalSignIn, setExperimentalSignIn] = useState(false);
   const [isSignInOpen, setIsSignInOpen] = useState(false);
   const [unlockPin, setUnlockPin] = useState('');
   const [unlockError, setUnlockError] = useState<string | null>(null);
@@ -946,6 +949,7 @@ export const App: React.FC = () => {
     setSyncStatus(`Connected as ${email}. Initializing post-quantum mailbox...`);
     try {
       const acc = await api.loginAccount(email, displayName, org);
+      if (!acc?.email) throw new Error("Account unavailable");
       setAccount(acc);
       // Run inbox sync in background so modals unblock and dismiss immediately
       api.fetchInbox().then((msgs) => {
@@ -956,16 +960,12 @@ export const App: React.FC = () => {
         setIsRefreshing(false);
         setSyncStatus(null);
       });
-      // Show onboarding tour ONLY on the app's first installation opening after login
-      if (shouldShowTour(settings)) {
-        markTourCompleted();
-        handleUpdateSettings({ tourCompleted: true });
-        setTimeout(() => setShowTour(true), 800);
-      }
+      setDismissedOAuthBanner(false);
     } catch (err: any) {
-      console.warn('Sign in account error:', err);
+      setToastNotice('Please try signing in again.');
       setIsRefreshing(false);
       setSyncStatus(null);
+      throw new Error("Sign-in failed");
     }
   }, [settings, handleUpdateSettings]);
 
@@ -1175,6 +1175,7 @@ export const App: React.FC = () => {
   // Keyboard Shortcuts & Lock-Screen / DevTools Hardening
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if (document.querySelector('dialog.first-run[open]')) return;
       // 1. Strict Lock-Screen Isolation: block all global shortcuts when session is locked
       if (isSessionLocked) {
         return;
@@ -1443,18 +1444,8 @@ export const App: React.FC = () => {
           </div>
           <div className="flex items-center space-x-2">
             <button
-              onClick={async () => {
-                const res = await api.signInWithGoogle();
-                if (res.success) {
-                  const updatedAcc = await api.getAccount();
-                  setAccount(updatedAcc);
-                  setDismissedOAuthBanner(false);
-                  handleRefresh();
-                } else if (res.message) {
-                  setToastNotice(res.message);
-                }
-              }}
-              className="px-3 py-1 bg-rose-600 hover:bg-rose-700 text-white rounded-md text-[11px] font-bold transition-colors cursor-pointer"
+              onClick={() => setIsSignInOpen(true)}
+                className="px-3 py-1 bg-rose-600 hover:bg-rose-700 text-white rounded-md text-[11px] font-bold transition-colors cursor-pointer"
             >
               Reconnect Google
             </button>
@@ -1710,6 +1701,12 @@ export const App: React.FC = () => {
           isDarkMode={isDarkMode}
           onToggleTheme={handleToggleTheme}
           onUpdateAccountEmail={handleUpdateAccountEmail}
+          onGroupSetup={() => {
+            if (pendingSend) { setToastNotice('Finish or undo the pending send before changing groups.'); return; }
+            setIsSettingsOpen(false);
+            setGroupMode(true);
+            setIsSignInOpen(true);
+          }}
           onLogoutAccount={handleLogout}
           onOpenSignIn={() => setIsSignInOpen(true)}
           settings={settings}
@@ -1739,13 +1736,18 @@ export const App: React.FC = () => {
         />
       )}
 
-      {/* Welcome / Sign In Modal */}
-      <SignInModal
-        isOpen={isSignInOpen}
-        onClose={() => setIsSignInOpen(false)}
-        onSignIn={handleSignIn}
-        allowClose={Boolean(account.email)}
-      />
+      {isSignInOpen && !isSessionLocked && (experimentalSignIn ?
+        <SignInModal isOpen onClose={() => {setExperimentalSignIn(false); setIsSignInOpen(false);}}
+          onSignIn={handleSignIn} allowClose /> :
+        <FirstRun settingsMode={groupMode} signedIn={Boolean(account.email)} language={settings.language}
+          onClose={() => {setIsSignInOpen(false); setGroupMode(false);}}
+          onSignIn={handleSignIn}
+          onReset={() => window.location.reload()}
+          onTour={() => {setIsSignInOpen(false); setGroupMode(false); handleReactivateTour();}}
+          onCompose={() => {setIsSignInOpen(false); setGroupMode(false); handleOpenCompose(); setComposeDefaults(d=>({...d,securityMode:"pq"}));}}
+          onExperimental={import.meta.env.DEV && import.meta.env.VITE_EXPERIMENTAL_ACCOUNTS === '1'
+            ? () => setExperimentalSignIn(true) : undefined}
+        />)}
 
       {/* First-Time Guided Onboarding Tour */}
       <OnboardingTour

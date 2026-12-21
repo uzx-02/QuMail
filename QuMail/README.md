@@ -1,10 +1,10 @@
 # QuMail 1.0 Stable Prototype
 
-[![Platform: Windows and Android](https://img.shields.io/badge/Platform-Windows%20%7C%20Android-blue.svg)](https://github.com/uzx-02/QuMail)
+**Windows first. Android needs an admin-built APK for now.**
 [![Version: 1.0.0 prototype](https://img.shields.io/badge/Version-1.0.0%20prototype-informational.svg)](version.json)
 [![Crypto: hybrid post-quantum](https://img.shields.io/badge/Crypto-ML--KEM--768%20%2B%20X25519%20%7C%20ML--DSA--65%20%2B%20Ed25519-success.svg)](native/)
 
-QuMail is a post-quantum encrypted email prototype for Windows and Android. It adds end-to-end PQ mail and zero-install encrypted WebLinks on top of Gmail OAuth or standard IMAP/SMTP accounts.
+QuMail protects Gmail messages on Windows. Android is an advanced custom build for group admins.
 
 Development of the 1.0 research prototype has concluded. The [repository overview](../README.md) explains the difference between the published test configuration and the locally built regular apps.
 
@@ -14,7 +14,7 @@ Development of the 1.0 research prototype has concluded. The [repository overvie
 - [Architecture and Crypto](#architecture-and-crypto)
 - [Security Model](#security-model)
 - [Hardware and QKD Demonstration](#hardware-and-qkd-demonstration)
-- [Android Application](#android-application)
+- [Android (advanced custom build)](#android-advanced-custom-build)
 - [Getting Started](#getting-started)
 - [Configuration](#configuration)
 - [Testing](#testing)
@@ -133,20 +133,20 @@ An ETSI GS QKD 014 client and a local simulator exist, but the current applicati
 
 ---
 
-### Android Application
+### Android (advanced custom build)
 
-The Android app is a companion client, not a full port of Desktop.
+Your admin builds this companion app for your group.
 
 | Area | Current state |
 |---|---|
-| Sign-in | Google OAuth and an app-password entry path |
+| Sign-in | Sign in with Google in the configured group build |
 | Mail | Gmail REST API for read and send |
 | PQ mail | Send and receive through the native Rust library |
 | WebLink | Create and open encrypted links |
 | Directory | Enrollment, lookup, and device management |
 | App lock | Biometrics and PIN |
 
-Android uses Gmail REST for mail transport. Other providers are planned. See the [Android test notes](docs/android-usability-test.md).
+Configured Android builds use Gmail. See the [Android test notes](docs/android-usability-test.md).
 
 ---
 
@@ -184,13 +184,13 @@ if ($LASTEXITCODE -eq 0) { python main.py }
 
 Run the backend against the Vite development server with `python main.py --dev`.
 
-#### Android from source
+#### Custom Android build for group admins
 
-See the [Android guide](../QuMail_App/README.md) and [test APK instructions](docs/android-usability-test.md). The custom crypto bridge requires a native build. The isolated APK uses `com.qumail.test` and requires a matching Google OAuth registration.
+See the [Android guide](../QuMail_App/README.md) and [test APK instructions](docs/android-usability-test.md). Build and sign the native APK with your own Google registration and group server address. The isolated APK uses `com.qumail.test` and requires a matching Google OAuth registration.
 
 #### Connecting accounts
 
-For Gmail OAuth, place an authorized desktop OAuth client file at `%LOCALAPPDATA%\QuMail-Test\config\google_client_secret.json`.
+Choose **Join a group** for an invitation, a Desktop app JSON file or both client details. Choose **Set up for my group** for the built-in guide. Windows includes no Google registration. See the [member guide](../docs/member/README.md).
 
 ---
 
@@ -201,7 +201,7 @@ For Gmail OAuth, place an authorized desktop OAuth client file at `%LOCALAPPDATA
 | `QUMAIL_DATA_DIR` | Local data directory | `%LOCALAPPDATA%\QuMail-Test` (published source) |
 | `QUMAIL_TEST_GMAIL_HISTORY` | Set to `1` for Gmail History sync | IMAP when unset in source runs |
 
-The Android directory URL is compiled into [MailTransport.ts](../QuMail_App/src/bridge/MailTransport.ts). Change it before building against a different Worker.
+Set `EXPO_PUBLIC_DIRECTORY_URL` and `EXPO_PUBLIC_TEST_ANDROID_CLIENT_ID` before building. A different group needs a new configured build.
 
 Enterprise policy keys live under `HKLM\Software\QuMail\Policy`: `AllowedDomains`, `BlockLegacySimulator`, and `LogLevel`.
 
@@ -252,7 +252,7 @@ The [technical proof report](research/validation/PROOF_REPORT.md) records packet
 | Area | Status |
 |---|---|
 | PQ email and WebLink workflows | Working |
-| Desktop and Android interoperability | Demonstrated |
+| Desktop and Android interoperability | Demonstrated on earlier test builds |
 | Cloud directory | Working development deployment |
 | Hardware entropy | Demonstration |
 | QKD | Not implemented |
@@ -274,7 +274,7 @@ Future work is prioritized in [docs/DEVELOPMENT_TRACKING.md](docs/DEVELOPMENT_TR
 | [docs/agents/issue-tracker.md](docs/agents/issue-tracker.md) | Issue tracking conventions |
 | [docs/agents/triage-labels.md](docs/agents/triage-labels.md) | Triage label definitions |
 | [docs/agents/domain.md](docs/agents/domain.md) | Domain documentation conventions |
-| [QuMail_App/README.md](../QuMail_App/README.md) | Android application guide |
+| [QuMail_App/README.md](../QuMail_App/README.md) | Advanced Android build guide |
 | [QuMail TRNG Demo Report](firmware/QuMail_TRNG_ESP32/QuMail%20TRNG%20Demo%20Report.md) | Authoritative hardware demonstration report |
 | [qumail_privacy_policy.md](qumail_privacy_policy.md) | Privacy policy |
 | [qumail_terms_and_conditions.md](qumail_terms_and_conditions.md) | Terms and conditions |

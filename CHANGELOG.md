@@ -4,6 +4,10 @@ All notable changes to QuMail are documented here using the [Keep a Changelog](h
 
 ## [Unreleased]
 
+- Windows now guides members and admins through group setup before signing in. Supply a private invitation, Desktop client file or both client details. Windows ships without a Google registration.
+- Compare the invitation confirmation code independently before accepting a server. Manage one group per Windows profile in Settings → Group setup. Android requires a group-specific build.
+- Web client files and incomplete Gmail permissions now block setup or sign-in with recovery guidance.
+
 ### Fixed
 
 - Concurrent Windows profile checks now use separate temporary files, preventing intermittent "QuMail Test profile unavailable" errors.

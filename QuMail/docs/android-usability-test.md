@@ -7,6 +7,8 @@ sync after a 15–20 minute pause and restart. These are user observations.
 
 ## Build and rollback
 
+Advanced custom builds require EXPO_PUBLIC_DIRECTORY_URL, a group Android ID from the build environment and a matching signing identity.
+
 Run `python tools/build_android_test.py --usability` from QuMail with the
 test Android OAuth ID in `EXPO_PUBLIC_TEST_ANDROID_CLIENT_ID`. The output
 is `dist/AndroidUsabilityTest/QuMail-Test.apk`. Verify the signing certificate

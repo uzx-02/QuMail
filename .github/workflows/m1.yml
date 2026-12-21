@@ -75,6 +75,8 @@ jobs:
           path: QuMail/bin
       - name: Verify downloaded providers
         run: python main.py --dev --check-provider
+      - name: Check first-run guide text
+        run: python ../tools/generate_first_run_docs.py --check
       - name: Desktop tests
         run: |
           $env:TEMP = $env:TMP = 'C:\Temp'
@@ -101,6 +103,8 @@ jobs:
           package-manager-cache: false
       - run: npm ci
       - run: npx tsc --noEmit
+      - if: matrix.project == 'QuMail/frontend'
+        run: node --test tests/first-run.test.mjs
       - if: matrix.project == 'QuMail_App'
         run: node --test tests/*.test.mjs
       - if: matrix.project == 'QuMail/cloud_directory'

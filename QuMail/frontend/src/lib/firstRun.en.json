@@ -1,0 +1,125 @@
+{
+  "welcome": "Send and read Gmail messages in QuMail.",
+  "protect": "Protect a message so only you and the people you choose can read it.",
+  "need": "The people you write to also need QuMail to read protected messages.",
+  "group": "A group is the people you want to exchange protected messages with, such as a team, family or club.",
+  "join": "Join a group",
+  "admin": "Set up for my group",
+  "connect": "Connect your group's Google sign-in",
+  "paste": "Paste invitation code",
+  "file": "Import Google setup file",
+  "manual": "Enter details by hand",
+  "request": "Hi! I’d like to join our group in QuMail. Please send me our invitation code privately. If it doesn’t include the group server address, please send that too. Which developer email should I expect to see on Google’s sign-in screen?",
+  "check": "I checked this code with my admin through another channel (a call or a different chat app)",
+  "why": "Someone could change the server address in an invitation and send you to their own server.",
+  "server": "Group server address",
+  "helper": "the web address your group admin gave you; it starts with https://",
+  "skip": "Ordinary Gmail works. You can’t send protected messages until you add the group server address in Settings → Group setup.",
+  "signed": "You're signed in. Ordinary Gmail works. Add your group server address in Settings → Group setup to send protected messages.",
+  "first": "Try a protected message. Ask another member to sign in first. Choose Compose, enter their Gmail address, select Quantum-Safe Private and send a short test. Ask them to open it and confirm they can read it.",
+  "warning": "Google may say it hasn't verified this app. That is expected for your group's own setup. Only continue if your group admin told you to expect it, and check the developer email shown is theirs.",
+  "steps": "If the developer email is missing or unfamiliar, stop and ask your admin. Otherwise, if you trust this setup, look for a link such as Advanced, then the option to continue to the app. Read the permissions and continue only if you agree. Never bypass a block.",
+  "permission": "Members will see a request for broad Gmail access, including permission to read, send and permanently delete mail.",
+  "scopes": [
+    "https://mail.google.com/",
+    "openid",
+    "https://www.googleapis.com/auth/userinfo.email",
+    "https://www.googleapis.com/auth/userinfo.profile"
+  ],
+  "safety": "Google treats desktop apps as public clients. Their client secret can’t be kept confidential. Your invitation includes that secret and may set your group server address. Share it only with your group through a channel you trust. Never post it publicly or commit it to GitHub.",
+  "share": "Invite your members",
+  "adminIntro": "Set up Google sign-in for yourself or your group. You’ll need a Google account and a browser. Your progress stays on this computer.",
+  "publish": "We recommend publishing for regular group use. Use Testing only for a short trial. In Testing, each member’s Gmail access expires after 7 days and they must sign in again.",
+  "limits": "Publishing doesn’t verify the app. Warn members about Google’s unverified-app screen and tell them which developer email to expect. Google limits projects showing that warning to 100 new users in total per project. Publishing doesn’t reset it. Testing separately allows up to 100 listed testers.",
+  "errors": {
+    "missing": "Before you sign in, add your group's invitation code or setup file, or enter the Client ID and Client secret.",
+    "invalid": "We couldn’t read this setup. Check the Client ID and Client secret or choose the file Google gave you for a Desktop app.",
+    "web": "This is a Web client. Create a client of type Desktop app and download that file.",
+    "code": "This code looks incomplete or mistyped. Ask your admin to send it again.",
+    "cancel": "Sign-in stopped. Your setup is saved.",
+    "timeout": "We didn’t hear back from Google in time. Close the old sign-in tab and try again.",
+    "unreachable": "We couldn’t reach your group server. Check your connection and the group server address.",
+    "tester": "Ask your admin to add your Gmail address as a tester.",
+    "organization": "Your organization does not allow this app. Use a personal Gmail account or ask your IT admin.",
+    "limit": "This group has reached Google's limit for unverified apps. Tell your admin.",
+    "partial": "QuMail needs every permission it asked for. Sign in again and leave every box ticked.",
+    "enrollment": "You’re signed in to Gmail, but this device hasn’t joined the group. Ask your group admin to check Google setup.",
+    "offline": "You’re offline. You can read the guide and save your setup. Connect to finish signing in.",
+    "generic": "Google authentication was not completed."
+  },
+  "chapters": [
+    {
+      "title": "Get Gmail ready for your group",
+      "items": [
+        [
+          "project",
+          "Open Google Cloud",
+          "Choose a project name. Select your organization and location if asked. Choose Create, then select the new project."
+        ],
+        [
+          "gmail",
+          "Open Gmail API",
+          "Check the project name on each Google page. Choose Enable. If already enabled, continue. You can also find Gmail API under APIs & Services → Library."
+        ]
+      ]
+    },
+    {
+      "title": "Choose who can sign in",
+      "items": [
+        [
+          "branding",
+          "Open Branding",
+          "Under Google Auth platform → Branding, choose Get started if asked. Enter App name and User support email. Select External for personal Gmail or Internal only for your eligible organization. Add contact information, review the policy and choose Continue and Create if you agree."
+        ],
+        [
+          "audience",
+          "Open Audience",
+          "During Testing, add yourself so you can test sign-in before publishing. Under Test users → Add users, enter your Gmail address and a second tester’s address. Choose Save. Internal accounts follow organization policy."
+        ]
+      ]
+    },
+    {
+      "title": "Choose what QuMail can do",
+      "items": [
+        [
+          "permissions",
+          "Open Data Access",
+          "Choose Add or Remove Scopes. Select all four Windows permissions below and save. Each member still decides whether to grant access."
+        ]
+      ]
+    },
+    {
+      "title": "Get your Windows sign-in file",
+      "items": [
+        [
+          "clients",
+          "Open Clients",
+          "Choose Create Client → Application type → Desktop app. Enter a name, then Create. Download the JSON file while the result is open. Keep it private. Import the file below."
+        ]
+      ]
+    },
+    {
+      "title": "Test sign-in and publish for your group",
+      "items": [
+        [
+          "audience",
+          "Open Audience",
+          "After testing with your own account, review who can join. Under Publishing status choose Publish app, confirm and check for In production. Sign in again after publishing."
+        ],
+        [
+          "limits",
+          "Review verification requirements",
+          "Review Google’s requirements before wider use. You may need to submit your app for verification."
+        ]
+      ]
+    }
+  ],
+  "serverSteps": [
+    "Set up a private Cloudflare Worker and an empty D1 database. Use a private checkout of QuMail/cloud_directory with Node installed. Verify a sender with Brevo for email codes. Never commit settings or secrets.",
+    "Run npm.cmd ci, then .\\node_modules\\.bin\\wrangler.cmd login. For each command below use that same wrangler.cmd executable. Confirm the account. Run d1 create my-group-db with a unique name.",
+    "In wrangler.toml use the top section, not env.dev. Set a unique Worker name. Keep binding DB and set database_name and database_id from creation. Set ENVIRONMENT to production, DEV_MOCK_OTP to false, GOOGLE_CLIENT_ID to your Desktop Client ID and BREVO_SENDER_EMAIL to your verified sender. Never use the Client secret here.",
+    "Only on the new empty database run d1 execute DB --remote --file schema.sql. Generate and back up a random 64-hex-character DIRECTORY_PEPPER. Run secret put DIRECTORY_PEPPER and secret put BREVO_API_KEY. Enter each value only at its prompt. Keep the pepper unchanged across upgrades.",
+    "Run deploy. Copy the returned HTTPS address without any path. Use Check and continue to test it. Confirm device registration and exchange a harmless protected message with a second tester before inviting others. Back up D1 and review migrations before updates. Never reinitialize a live database.",
+    "Windows first. Android is advanced / custom build only. If you build and sign an APK for your group, register its package and signing fingerprint separately and add that Client ID to GOOGLE_CLIENT_ID, separated by a comma."
+  ]
+}

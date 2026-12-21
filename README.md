@@ -1,7 +1,8 @@
 # QuMail
 
 QuMail protects email before it leaves your device.<br>
-It works with your existing Gmail account on Windows and Android.<br>
+Use your existing Gmail account on Windows.<br>
+**Windows first. Android needs an admin-built APK for now.**<br>
 Your recipient opens the message and checks who signed it.
 
 **Research preview** for small groups testing with non-sensitive messages. Gmail only at launch.
@@ -26,9 +27,9 @@ Outlook and other mail providers are planned. See the [roadmap](docs/ROADMAP.md)
 
 ## Technical background
 
-QuMail is a Windows and Android research prototype for sending signed, encrypted email through an existing mailbox. The sender encrypts the message locally, the mail provider carries an OpenPGP/MIME envelope, and the recipient decrypts it and verifies the signature on their device. No mailbox migration or mail-server modification is required.
+QuMail is a Windows-first research preview for sending signed, encrypted Gmail messages. Windows ships without Google registration. [Join a group](docs/member/README.md) or [set up your own](docs/group-admin/README.md). The sender encrypts the message locally, the mail provider carries an OpenPGP/MIME envelope, and the recipient decrypts it and verifies the signature on their device. No mailbox migration or mail-server modification is required.
 
-**Project status** — Development of the 1.0 prototype has concluded. The published source uses the isolated **QuMail Test** configuration. The regular Windows and Android packages were built locally with separate app identities. Keep existing profiles until you have verified access to older encrypted messages. Installing another build does not transfer private keys.
+**Project status** — Development of the 1.0 prototype has concluded. The published source uses the isolated **QuMail Test** configuration. Earlier Android packages were local test builds. Ask your group admin whether a custom build is available. Keep existing profiles until you have verified access to older encrypted messages. Installing another build does not transfer private keys.
 
 ## Sending a message
 
@@ -43,7 +44,7 @@ PQ Mail uses ML-KEM-768 + X25519 for key establishment, ML-DSA-65 + Ed25519 for 
 ## Clients and infrastructure
 
 - [Windows desktop](QuMail/README.md) supports Gmail OAuth, SMTP submission, IMAP retrieval, optional Gmail History sync, and an encrypted local cache.
-- [Android](QuMail_App/README.md) uses the Gmail API and a native Rust cryptography bridge. It supports incremental refresh, replies, and delayed sending.
+- The optional [custom Android build](QuMail_App/README.md) uses the Gmail API and a native Rust bridge. Refresh, replies and delayed sending depend on a working group build.
 - [Directory and WebLink service](QuMail/cloud_directory/) uses a Cloudflare Worker and D1 for device enrollment, public-key discovery, and encrypted WebLink storage.
 
 Mail providers can still observe routing addresses, timing, and approximate message sizes. Mailbox filtering limits what the client retrieves while OAuth permissions remain broad. Both clients rely on the directory for key discovery.
@@ -56,4 +57,4 @@ See the [architecture](QuMail/docs/ARCHITECTURE.md), [mailbox privacy checks](Qu
 
 ## Build from source
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for prerequisites and local checks, [Windows providers](QuMail/native/CONTEXT.md) for the native toolchain and [Android JNI libraries](QuMail_App/README.md#build-the-jni-libraries-unverified) for the mobile build.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for prerequisites and local checks, [Windows providers](QuMail/native/CONTEXT.md) for the native toolchain and [Advanced Android build for group admins](QuMail_App/README.md#build-the-jni-libraries-unverified) for the mobile build.

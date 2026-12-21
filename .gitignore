@@ -6,7 +6,10 @@
 _git_archive/
 
 # Root-level development leftovers and private backups
-/Docs/
+# Windows also matches lowercase docs. Keep non-Markdown backups ignored.
+/Docs/**
+!/docs/**/
+!/docs/**/*.md
 /.vscode/
 /.wrangler/
 /.cloudflare/

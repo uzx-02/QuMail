@@ -1,6 +1,6 @@
-# QuMail Android
+# QuMail Android — advanced custom build
 
-Android companion client for the QuMail 1.0 Stable Prototype. It provides post-quantum encrypted email and encrypted WebLinks on a mobile device and interoperates with the Windows Desktop client.
+**Windows first. Android needs an admin-built APK for now.** Your group admin builds, signs and tests this app. Earlier test builds exchanged protected messages with Windows.
 
 This is a demonstration application. It is not production-grade or independently audited.
 
@@ -20,16 +20,16 @@ This is a demonstration application. It is not production-grade or independently
 
 | Capability | State | Implementation |
 |---|---|---|
-| Google sign-in | Working | `expo-auth-session` with the Gmail modify and send scopes |
+| Google sign-in | Requires group registration and signing key | `expo-auth-session` with the Gmail modify and send scopes |
 | Gmail receive | Working | Gmail REST API |
 | Gmail send | Working | Gmail REST API |
-| Directory enrollment | Working | Challenge, ML-DSA proof of possession, Google token, device record |
+| Directory enrollment | Requires configured group server | Challenge, ML-DSA proof of possession, Google token, device record |
 | PQ mail send | Working | Native seal to up to four recipient certificates |
 | PQ mail receive | Working | Native open and signature verification |
 | WebLink create | Working | AES-256-GCM through the native bridge |
 | WebLink access | Working | Recipient opens the link in a browser with the fragment key |
 | App lock | Working | Biometrics or PIN |
-| Cross-platform PQ mail | Demonstrated | Desktop to Android and Android to Desktop messages exchanged |
+| Cross-platform PQ mail | Demonstrated with earlier test builds | Desktop to Android and Android to Desktop messages exchanged |
 
 The app uses Expo SDK 58, React Native 0.88, the New Architecture, and a custom Expo module that loads the shared Rust crypto library built for Android.
 
@@ -65,7 +65,7 @@ The cryptographic format matches the Desktop profile: an OpenPGP v6 certificate 
 
 ### Setup
 
-Prerequisites: Node.js, Android Studio, Android SDK, and a device or emulator.
+Prerequisites: Node.js, Android Studio, Android SDK, and a device or emulator. Admins also need a group server address, matching Android client, signing key and physical phone for verification.
 
 ```powershell
 npm install
@@ -76,7 +76,7 @@ npx expo-doctor
 ```
 
 ```powershell
-npx expo run:android
+npx expo run:android  # Development only
 ```
 
 The native crypto module requires a development build. Expo Go cannot load `libqumail_crypto.so`.
@@ -95,9 +95,9 @@ Run `node --test tests/*.test.mjs` for the Android tests.
 
 | Setting | Location | Notes |
 |---|---|---|
-| Directory endpoint | [MailTransport.ts](src/bridge/MailTransport.ts) | Set EXPO_PUBLIC_DIRECTORY_URL to your own HTTPS directory origin before building. Without it, protected mail is unavailable. |
-| Google OAuth client | [app.json](app.json) scheme and [types](src/types/index.ts) default client ID | Replace with your own client configuration for a distributable build. |
-| Android package | `com.qumail` | Set in [app.json](app.json). |
+| Directory endpoint | [MailTransport.ts](src/bridge/MailTransport.ts) | Set EXPO_PUBLIC_DIRECTORY_URL to your own HTTPS directory origin before building. Do not distribute without both group settings. |
+| Google OAuth client | [app.json](app.json) scheme and build environment | Set EXPO_PUBLIC_TEST_ANDROID_CLIENT_ID. Confirm the browser returns to the installed app. |
+| Android preview package | `com.qumail.test` | Register this package and its actual signer. |
 | Native crypto library | [modules/android-bridge](modules/android-bridge) | Built from the Desktop Rust crypto core. |
 
 Do not commit OAuth secrets or directory secrets. The app uses public client identifiers only.
@@ -128,7 +128,7 @@ Full details and priorities are in the Desktop repository's development register
 
 ### Known Limitations
 
-- Android is a companion client. Some Desktop features are not present.
+- This group-specific companion has fewer features than Windows.
 Gmail only at launch. Outlook and other providers are planned.
 - PQ sends are capped at four recipient certificates by the shared crypto format.
 - iOS is untested.
@@ -142,7 +142,7 @@ These limitations are acceptable for the 1.0 demonstration and are tracked for t
 
 ### Project Status
 
-QuMail Android 1.0 is part of the QuMail 1.0 Stable Prototype. It demonstrates mobile accessibility to the PQ mail and WebLink workflows and has exchanged encrypted mail with the Desktop client in both directions.
+This optional companion has fewer features than Windows. Demonstrations used specific test versions.
 
 It is not production software.
 

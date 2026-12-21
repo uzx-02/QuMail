@@ -24,6 +24,11 @@ declare global {
         loginAccount: (email: string, displayName?: string, organization?: string) => Promise<any>;
         logoutAccount: () => Promise<boolean>;
         lockVault: () => Promise<boolean>;
+        groupSetup: (action: string, data: Record<string, unknown>) => Promise<{
+          success: boolean; message?: string; configured?: boolean; clientId?: string;
+          server?: string; name?: string; handle?: string; ready?: boolean;
+          invitation?: string; checksum?: string; notice?: string; signedOut?: boolean;
+        }>;
         googleAuth: () => Promise<any>;
         connectGoogle: () => Promise<any>;
         getSessionStatus: () => Promise<{
@@ -516,8 +521,8 @@ class ApiService {
           return { success: true, account: this.account };
         }
         return res;
-      } catch (e: any) {
-        return { success: false, message: e?.message || 'Google OAuth failed' };
+      } catch {
+        return { success: false, message: 'Google authentication was not completed.' };
       }
     }
     return { success: false, message: 'Google Auth requires the QuMail desktop environment.' };
