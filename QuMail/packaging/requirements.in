@@ -13,4 +13,4 @@ pillow==13.0.0
 pyasn1==0.6.5
 requests==2.33.0
 ctranslate2>=4.0.0
-sentencepiece>=0.2.0
+sentencepiece>=0.2.3
