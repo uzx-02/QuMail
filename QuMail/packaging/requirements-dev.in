@@ -1,10 +1,10 @@
 -r requirements.in
-pytest==9.0.3
+pytest==9.2.0
 defusedxml==0.7.1
 # Legacy portal characterization only; not a mandatory client backend.
-google-cloud-firestore==2.20.2
+google-cloud-firestore==2.34.3
 # Research only. Import exclusively through crypto.legacy_provider.
 liboqs-python==0.16.0.1
 # Explicit native build tools, never installed by the application.
-cmake==3.31.6
-ninja==1.11.1.3
+cmake==3.31.10
+ninja==1.13.2
